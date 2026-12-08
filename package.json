@@ -3,7 +3,7 @@
   "type": "commonjs",
   "displayName": "Calliope - Hybrid Markdown Editor",
   "description": "Ulysses-style inline Markdown rendering. Write in Markdown, see it rendered — syntax hides until you need it.",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "publisher": "vikgamov",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -203,7 +203,6 @@
     "mock-require": "^3.0.3",
     "ovsx": "^1.4.0",
     "sinon": "^22.1.0",
-    "ts-node": "^10.9.2",
     "typescript": "^7.0.2"
   },
   "dependencies": {

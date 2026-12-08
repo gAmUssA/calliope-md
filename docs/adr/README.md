@@ -28,6 +28,7 @@ These were reconstructed from the `openspec/` change archive and verified agains
 | [0020](0020-publish-with-github-actions-trusted-identity.md) | Publish one VSIX through GitHub Actions trusted identity | Accepted | 2026-12-07 |
 | [0021](0021-review-pull-requests-with-codex-policy.md) | Review pull requests against coding-policy with Codex | Accepted | 2026-12-07 |
 | [0022](0022-share-yaml-and-toml-frontmatter-detection.md) | Share YAML and TOML frontmatter detection | Accepted | 2026-12-07 |
+| [0023](0023-type-check-with-typescript-7.md) | Type-check with TypeScript 7 | Accepted | 2026-12-08 |
 
 ## Threads worth following
 
