@@ -5,6 +5,12 @@ All notable changes to the Calliope extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.1] - 2026-12-08
+
+### Build
+
+- Upgrade TypeScript to 7.0.2, explicitly include Node ambient types, and remove unused `ts-node`. Keep esbuild's CommonJS output and the VS Code 1.96 baseline. See [ADR-0023](docs/adr/0023-type-check-with-typescript-7.md).
+
 ## [0.11.0] - 2026-12-07
 
 ### Added
