@@ -24,11 +24,12 @@ These were reconstructed from the `openspec/` change archive and verified agains
 | [0016](0016-image-previews-augment-rather-than-replace-syntax.md) | Inline image previews augment the source instead of replacing it | Accepted | 2026-03-16 |
 | [0017](0017-route-diagnostics-to-an-output-channel.md) | Route diagnostics to a Calliope output channel instead of the console | Accepted | 2026-07-06 |
 | [0019](0019-scope-mermaid-caches-by-document-and-theme.md) | Key mermaid caches by document, theme and content | Accepted | 2026-07-06 |
-| [0018](0018-bundle-one-copy-of-beautiful-mermaid.md) | Load beautiful-mermaid through a single specifier and minify on prepublish | Accepted | 2026-08-20 |
+| [0018](0018-bundle-one-copy-of-beautiful-mermaid.md) | Load beautiful-mermaid through a single specifier and minify on prepublish | Superseded by ADR-0024 | 2026-08-20 |
 | [0020](0020-publish-with-github-actions-trusted-identity.md) | Publish one VSIX through GitHub Actions trusted identity | Accepted | 2026-12-07 |
 | [0021](0021-review-pull-requests-with-codex-policy.md) | Review pull requests against coding-policy with Codex | Accepted | 2026-12-07 |
 | [0022](0022-share-yaml-and-toml-frontmatter-detection.md) | Share YAML and TOML frontmatter detection | Accepted | 2026-12-07 |
 | [0023](0023-type-check-with-typescript-7.md) | Type-check with TypeScript 7 | Accepted | 2026-12-08 |
+| [0024](0024-import-mermaid-esm-renderers.md) | Import both Mermaid renderers from the ESM entry | Accepted | 2026-12-08 |
 
 ## Threads worth following
 

@@ -73,11 +73,8 @@ export function clearMermaidCaches(): void {
  */
 async function renderMermaidToSVG(code: string): Promise<string> {
   try {
-    // Lazy require so mermaid is not loaded until a diagram is first rendered.
-    // Must match the require() in renderMermaidToAscii below: this package's
-    // exports map sends import/require to separate files (index.js/index.cjs),
-    // so mixing the two forms bundles ~190KB of duplicate library.
-    const { renderMermaid } = require('beautiful-mermaid');
+    // Both renderers import the ESM entry; esbuild bundles one lazily initialized copy.
+    const { renderMermaid } = await import('beautiful-mermaid');
     
     // Detect if we're in dark mode
     const isDarkMode = vscode.window.activeColorTheme.kind === vscode.ColorThemeKind.Dark ||
@@ -112,12 +109,11 @@ async function renderMermaidToSVG(code: string): Promise<string> {
 }
 
 /**
- * Render mermaid code to ASCII art synchronously
+ * Load the ESM renderer before producing ASCII art.
  */
-function renderMermaidToAscii(code: string): string {
+async function renderMermaidToAscii(code: string): Promise<string> {
   try {
-    // Synchronous require since renderMermaidAscii is sync (see note above)
-    const { renderMermaidAscii } = require('beautiful-mermaid');
+    const { renderMermaidAscii } = await import('beautiful-mermaid');
     
     // Render the diagram with compact options to fit in hover tooltips
     const ascii = renderMermaidAscii(code, { 
@@ -163,7 +159,7 @@ async function renderMermaidWithCache(code: string, key: string): Promise<{ data
   try {
     if (mode === 'ascii') {
       // ASCII mode only
-      const ascii = renderMermaidToAscii(code);
+      const ascii = await renderMermaidToAscii(code);
       asciiCache.set(key, ascii);
       capCache(asciiCache);
       return { ascii };
@@ -188,7 +184,7 @@ async function renderMermaidWithCache(code: string, key: string): Promise<{ data
         // SVG failed, try ASCII fallback
         getLogger().warn(`Mermaid SVG rendering failed, falling back to ASCII: ${svgError}`);
         try {
-          const ascii = renderMermaidToAscii(code);
+          const ascii = await renderMermaidToAscii(code);
           asciiCache.set(key, ascii);
           capCache(asciiCache);
           return { ascii };
