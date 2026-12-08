@@ -7,6 +7,7 @@ import type { Node, Parent } from 'unist';
 import { splitSentences } from './sentenceSplitter';
 import { formatAsciidocOspl } from './asciidocOspl';
 import { detectFrontmatter, maskFrontmatter } from '../parser/frontmatter';
+import { parseWikiLinks } from '../parser/wikiLinks';
 
 interface MdastNode extends Node {
   position?: {
@@ -268,6 +269,10 @@ function splitSentencesWithMarkup(segments: Segment[]): string[] {
       atomicRanges.push({ start: offset, end: offset + seg.content.length });
     }
     offset += seg.content.length;
+  }
+
+  for (const link of parseWikiLinks(fullText)) {
+    atomicRanges.push({ start: link.range.start.offset, end: link.range.end.offset });
   }
 
   // Find sentence boundaries in the full text

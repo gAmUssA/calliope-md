@@ -31,6 +31,7 @@ Calliope brings Ulysses-style hybrid WYSIWYG editing to VS Code. Write in Markdo
 | `` `code` ``         | `code` with background                 |
 | `` `ts:code` ``      | TypeScript-highlighted code            |
 | `[link](url)`        | [link](#) (clickable, URL hidden)      |
+| `[[note]]` / `[[note\|Label]]` | Clickable note name or label, brackets hidden |
 | `- [ ] task`         | ☐ task (clickable checkbox)            |
 | `- [x] done`         | ☑ ~~done~~ (strikethrough)             |
 | `> blockquote`       | Italic prose behind a bar, `>` hidden  |
@@ -46,6 +47,24 @@ Calliope brings Ulysses-style hybrid WYSIWYG editing to VS Code. Write in Markdo
 1. **Rendered** — Cursor elsewhere: syntax completely hidden
 2. **Ghost** — Cursor on line: syntax at 30% opacity (hint it exists)
 3. **Raw** — Cursor inside: full syntax visible for editing
+
+### Wikilinks
+
+Use `[[note-1|First Note]]` to display **First Note** and open `note-1.md`, or
+`[[About]]` to display **About**. Ctrl/Cmd-click the label to open the note.
+The existing `calliope.renderLinks` setting controls styling and syntax hiding.
+
+Notes resolve relative to the current file, then the current workspace root.
+Include folders for other locations: `[[notes/My Note]]`. The `.md` extension
+is optional. Exact filenames win; a unique case-insensitive match lets
+`[[About]]` find `about.md`. Ambiguous matches are not guessed. Missing notes
+retain their relative target path; Calliope does not create files automatically.
+Save an untitled document before following relative note links.
+
+Wikilinks stay intact during One Sentence Per Line formatting. Code, frontmatter,
+HTML, existing Markdown links and image embeds are excluded. This release supports
+basic note links and aliases; Obsidian embeds, heading/block references, automatic
+completion and recursive vault-wide lookup are not implemented.
 
 ## Installation
 

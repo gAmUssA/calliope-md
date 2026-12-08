@@ -31,6 +31,7 @@ showcase.md
 samples/**
 test/**
 out/parser/**
+out/providers/**
 out/decorations/**
 1.flink.sql
 Makefile

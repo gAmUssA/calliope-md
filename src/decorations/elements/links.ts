@@ -24,7 +24,6 @@ export function createLinkDecorations(
   for (const link of links) {
     const visibility = getVisibilityState(cursorPositions, link.range, link.textRange);
 
-    // Link text decoration (underline and link color)
     const textRange = new vscode.Range(
       link.textRange.start.line - 1,
       link.textRange.start.column - 1,
@@ -34,7 +33,6 @@ export function createLinkDecorations(
 
     result.linkText.push({ range: textRange });
 
-    // Opening bracket [
     const openBracketRange = new vscode.Range(
       link.openBracketRange.start.line - 1,
       link.openBracketRange.start.column - 1,
@@ -42,7 +40,6 @@ export function createLinkDecorations(
       link.openBracketRange.end.column - 1
     );
 
-    // Closing part ](url)
     const urlPartRange = new vscode.Range(
       link.closeBracketRange.start.line - 1,
       link.closeBracketRange.start.column - 1,
@@ -67,5 +64,4 @@ export function applyLinkDecorations(
   decorations: LinkDecorations
 ): void {
   editor.setDecorations(types.linkText, decorations.linkText);
-  // Note: syntaxHidden and syntaxGhost are combined with other element types in the manager
 }

@@ -30,6 +30,7 @@ These were reconstructed from the `openspec/` change archive and verified agains
 | [0022](0022-share-yaml-and-toml-frontmatter-detection.md) | Share YAML and TOML frontmatter detection | Accepted | 2026-12-07 |
 | [0023](0023-type-check-with-typescript-7.md) | Type-check with TypeScript 7 | Accepted | 2026-12-08 |
 | [0024](0024-import-mermaid-esm-renderers.md) | Import both Mermaid renderers from the ESM entry | Accepted | 2026-12-08 |
+| [0025](0025-render-and-resolve-basic-wikilinks.md) | Render and resolve basic Wikilinks through the link pipeline | Accepted | 2026-12-08 |
 
 ## Threads worth following
 
