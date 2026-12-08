@@ -100,11 +100,8 @@ main() {
   local summary findings_count blocking_count advisory_count
   summary=$(jq -r '.summary // ""' "$result")
   findings_count=$(jq '(.findings // []) | length' "$result")
-  # Only a well-formed advisory finding (every schema field present and typed,
-  # line a 1-indexed integer) is non-gating. A missing or unknown severity, or
-  # any malformed field, counts as blocking — fail safe: never let an
-  # unclassified finding slip through. One predicate drives the count and both
-  # rendered sections, so the body lists every finding under its real tier.
+  # Malformed findings block; only complete, typed advisory findings do not.
+  # Share the predicate between counts and rendered sections.
   local advisory_def='def is_advisory: .severity == "advisory"
     and (.path | type == "string") and (.rule | type == "string") and (.message | type == "string")
     and (.line | type == "number" and . == floor and . >= 1);'
@@ -131,9 +128,8 @@ main() {
     body="${body}"$'\n\n'"## Advisory findings (do not gate)"$'\n'"${advisory_md}"
   fi
 
-  # A pass is APPROVE when the token can approve (a GitHub App); a token that
-  # cannot approve (github-actions[bot] — HTTP 422) falls back to COMMENT so the
-  # verdict is never lost. The output reports the event actually posted.
+  # GitHub bots that cannot APPROVE fall back to COMMENT on HTTP 422.
+  # Report the event actually posted.
   local live_head
   if ! live_head=$(gh api --hostname github.com "repos/${owner}/${repo}/pulls/${pr}" --jq '.head.sha'); then
     echo "error: could not read the current pull request head — retry the review when GitHub is reachable" >&2

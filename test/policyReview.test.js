@@ -41,9 +41,10 @@ esac
 
   afterEach(() => fs.rmSync(directory, { recursive: true, force: true }));
 
-  function run(script, args) {
+  function run(script, args, cwd) {
     const result = spawnSync('bash', [path.join(__dirname, '../.github/codex-review', script), ...args], {
       encoding: 'utf8',
+      cwd,
       env: { ...process.env, PATH: `${directory}${path.delimiter}${process.env.PATH}`, REVIEW_TEST_CAPTURE: capturePath, REVIEW_TEST_HEAD: liveHead, REVIEW_TEST_REJECT_APPROVAL: String(rejectApproval) }
     });
     if (result.error) throw result.error;
@@ -77,6 +78,36 @@ exit ${exitCode}
       if (exitCode !== 0) assert.match(result.stderr, /raw output is withheld/);
     });
   }
+
+  it('can review a branch after its base has advanced', () => {
+    const upstream = path.join(directory, 'upstream');
+    const checkout = path.join(directory, 'checkout');
+    fs.mkdirSync(upstream);
+    function git(args, cwd) {
+      const result = spawnSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+        '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...args], { cwd, encoding: 'utf8' });
+      assert.strictEqual(result.status, 0, result.stderr);
+    }
+    git(['init', '--initial-branch=main'], upstream);
+    git(['commit', '--allow-empty', '-m', 'base'], upstream);
+    git(['checkout', '-b', 'feature'], upstream);
+    git(['commit', '--allow-empty', '-m', 'feature'], upstream);
+    git(['checkout', 'main'], upstream);
+    git(['commit', '--allow-empty', '-m', 'advanced base'], upstream);
+    git(['clone', '--branch', 'feature', upstream, checkout], directory);
+    fs.writeFileSync(path.join(directory, 'codex'), '#!/bin/sh\nset -eu\ncat >/dev/null\ngit diff origin/main...HEAD >/dev/null\n', { mode: 0o700 });
+    const result = run('run-review.sh', ['main', 'rules', path.join(__dirname, '../.github/codex-review'), path.join(directory, 'output')], checkout);
+    assert.strictEqual(result.status, 0, result.stderr);
+  });
+
+  it('does not invoke Codex when the merge base is unavailable', () => {
+    fs.writeFileSync(path.join(directory, 'git'), '#!/bin/sh\ncase "$1" in fetch) exit 0 ;; *) exit 1 ;; esac\n', { mode: 0o700 });
+    fs.writeFileSync(path.join(directory, 'codex'), '#!/bin/sh\ncat > "$REVIEW_TEST_CAPTURE"\n', { mode: 0o700 });
+    const result = run('run-review.sh', ['main', 'rules', path.join(__dirname, '../.github/codex-review'), path.join(directory, 'output')]);
+    assert.strictEqual(result.status, 1);
+    assert.match(result.stderr, /common ancestor/);
+    assert.strictEqual(fs.existsSync(capturePath), false);
+  });
 
   it('allows credential-free review output', () => {
     const result = run('assert-no-secret-leak.sh', [authPath, resultPath]);

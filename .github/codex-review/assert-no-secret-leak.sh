@@ -34,10 +34,8 @@ main() {
   local tokens out_contents
   tokens=$(jq -r '.. | strings' "$auth") \
     || { echo "error: could not parse ${auth} as JSON to extract secret strings" >&2; exit 2; }
-  # post-review.sh posts DECODED string values (and may render a malformed
-  # finding's keys via tojson), so a credential written with JSON escapes
-  # (\u0073k-...) is invisible in the raw bytes. Scan the raw file plus every
-  # decoded string value and object key; output that is not JSON fails closed.
+  # Scan decoded strings and keys as well as raw text to catch JSON escapes.
+  # Invalid JSON fails closed.
   local decoded
   decoded=$(jq -r '(.. | strings), (.. | objects | keys_unsorted[])' "$out") \
     || { echo "error: could not parse ${out} as JSON — cannot verify the decoded review output is credential-free; failing closed" >&2; exit 2; }

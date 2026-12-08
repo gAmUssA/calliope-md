@@ -13,7 +13,11 @@ main() {
   umask 077
   mkdir -p "$output_dir"
   chmod 700 "$output_dir"
-  git fetch --no-tags --depth=1 origin "$base_ref"
+  git fetch --no-tags origin "$base_ref"
+  if ! git merge-base "origin/$base_ref" HEAD >/dev/null; then
+    echo "error: cannot resolve the common ancestor with origin/$base_ref — check out full history and rerun the review" >&2
+    return 1
+  fi
   if ! {
     { printf 'Environment: RULES_DIR=%s BASE_REF=%s\n\n' "$rules_dir" "$base_ref"; cat "$review_dir/prompt.md"; } \
       | codex exec --json --skip-git-repo-check \
