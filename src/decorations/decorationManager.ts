@@ -357,7 +357,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
     clearTableDecorations(editor, decorationTypes);
   }
 
-  // Metadata (YAML frontmatter)
+  // Metadata (YAML or TOML frontmatter)
   if (config.renderMetadata) {
     const metadataDecos = createMetadataDecorations(
       filterByVisibleRange(parsed.metadata, visibleRange),

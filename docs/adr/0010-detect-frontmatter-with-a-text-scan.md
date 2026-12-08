@@ -1,6 +1,6 @@
 # 10. Detect YAML frontmatter with a text scan, not a remark plugin
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR-0022
 - **Date:** 2026-02-09
 
 ## Context

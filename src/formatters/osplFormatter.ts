@@ -6,6 +6,7 @@ import { visitParents } from 'unist-util-visit-parents';
 import type { Node, Parent } from 'unist';
 import { splitSentences } from './sentenceSplitter';
 import { formatAsciidocOspl } from './asciidocOspl';
+import { detectFrontmatter, maskFrontmatter } from '../parser/frontmatter';
 
 interface MdastNode extends Node {
   position?: {
@@ -44,20 +45,6 @@ function collectParagraphTargets(tree: MdastNode, frontmatterEndLine: number): P
   });
 
   return targets;
-}
-
-/**
- * Detect frontmatter end line (1-indexed). Returns 0 if no frontmatter.
- */
-function detectFrontmatterEndLine(text: string): number {
-  if (!text.startsWith('---')) return 0;
-  const lines = text.split('\n');
-  for (let i = 1; i < lines.length; i++) {
-    if (lines[i].trim() === '---') {
-      return i + 1; // 1-indexed
-    }
-  }
-  return 0;
 }
 
 /**
@@ -326,8 +313,9 @@ function splitSentencesWithMarkup(segments: Segment[]): string[] {
  */
 export function formatOsplInDocument(document: vscode.TextDocument): vscode.TextEdit[] {
   const sourceText = document.getText();
-  const tree = markdownParser.parse(sourceText) as MdastNode;
-  const frontmatterEndLine = detectFrontmatterEndLine(sourceText);
+  const frontmatter = detectFrontmatter(sourceText);
+  const tree = markdownParser.parse(maskFrontmatter(sourceText, frontmatter)) as MdastNode;
+  const frontmatterEndLine = frontmatter?.range.end.line ?? 0;
 
   const targets = collectParagraphTargets(tree, frontmatterEndLine);
 
