@@ -1,5 +1,7 @@
 # Calliope - Hybrid Markdown Editor
 
+Visit [the Calliope writing room](https://gamov.io/calliope/) or bring its paper-and-ink palette into VS Code with the standalone [Calliope Paper theme](themes/calliope-paper/README.md).
+
 [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/vikgamov.calliope-md?style=flat-square&label=VS%20Code&color=6366f1)](https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md)
 [![Open VSX](https://img.shields.io/open-vsx/v/vikgamov/calliope-md?style=flat-square&label=Open%20VSX&color=6366f1)](https://open-vsx.org/extension/vikgamov/calliope-md)
 [![Installs](https://img.shields.io/visual-studio-marketplace/i/vikgamov.calliope-md?style=flat-square&color=6366f1)](https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md)

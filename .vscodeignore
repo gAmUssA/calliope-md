@@ -41,3 +41,4 @@ images/demo.gif
 *.vsix.zip
 .github/**
 out/formatters/**
+themes/**
