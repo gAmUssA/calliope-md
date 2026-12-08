@@ -21,6 +21,8 @@ structured review. A posted blocking finding prevents an agent-driven merge;
 a successful workflow without a posted verdict is not approval.
 Check out the event's head SHA, attach that SHA to the posted review, and refuse
 to post if the live PR head has advanced.
+Capture raw agent output in private runner files, publish only the scanned verdict,
+and remove credentials and review output on success or failure.
 
 ## Consequences
 

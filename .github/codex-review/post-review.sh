@@ -88,11 +88,8 @@ main() {
     exit 1
   fi
 
-  # Valid JSON is not a verdict: `{}` would default to zero findings and APPROVE.
-  # Require the schema's shape (schema.json), including the summary's load
-  # indicator with a positive count and a named source — without it nothing
-  # shows the policy was read. The count and path are not matched against
-  # RULES_DIR: the model's wording of both varies on genuine reviews.
+  # Require a positive policy-load count, named source, and finding objects.
+  # Valid JSON alone must never become an approval.
   if ! jq -e '(.summary | type == "string" and test("^Policy loaded: [1-9][0-9]* rule files from \\S"))
               and (.findings | type == "array")
               and all(.findings[]; type == "object")' "$result" >/dev/null; then

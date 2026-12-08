@@ -50,6 +50,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
 
       # The policy itself. Tracks main so every review uses the current rules;
       # the checkout lands inside the workspace and is excluded from the diff.
@@ -58,6 +59,7 @@ jobs:
           repository: gAmUssA/coding-policy
           ref: main
           path: .coding-policy
+          persist-credentials: false
 
       - uses: actions/setup-node@v7
         with:
@@ -89,21 +91,12 @@ jobs:
         env:
           BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: |
-          set -euo pipefail
-          git fetch --no-tags --depth=1 origin "$BASE_REF"
-          { printf 'Environment: RULES_DIR=%s BASE_REF=%s\n\n' "$RULES_DIR" "$BASE_REF"; cat "$REVIEW_DIR/prompt.md"; } \
-            | codex exec \
-                --json \
-                --skip-git-repo-check \
-                --dangerously-bypass-approvals-and-sandbox \
-                --output-schema "$REVIEW_DIR/schema.json" \
-                --output-last-message /tmp/codex-final.json \
-                -
+          bash "$REVIEW_DIR/run-review.sh" "$BASE_REF" "$RULES_DIR" "$REVIEW_DIR" "$RUNNER_TEMP/calliope-policy-review"
 
       - name: Guard against credential leakage, then drop the token
         run: |
           set -euo pipefail
-          bash "$REVIEW_DIR/assert-no-secret-leak.sh" "$HOME/.codex/auth.json" /tmp/codex-final.json
+          bash "$REVIEW_DIR/assert-no-secret-leak.sh" "$HOME/.codex/auth.json" "$RUNNER_TEMP/calliope-policy-review/final.json"
           rm -f "$HOME/.codex/auth.json"
 
       - name: Post the review
@@ -116,4 +109,9 @@ jobs:
             "${{ github.event.repository.name }}" \
             "${{ github.event.pull_request.number }}" \
             "$REVIEWED_HEAD" \
-            /tmp/codex-final.json
+            "$RUNNER_TEMP/calliope-policy-review/final.json"
+
+      - name: Remove credential and private review output
+        if: always()
+        run: |
+          rm -f "$HOME/.codex/auth.json" "$RUNNER_TEMP/calliope-policy-review/process.log" "$RUNNER_TEMP/calliope-policy-review/final.json"

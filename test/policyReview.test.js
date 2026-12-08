@@ -56,6 +56,28 @@ esac
     assert.strictEqual(result.stdout, `::add-mask::${credential}\n`);
   });
 
+  for (const exitCode of [0, 1]) {
+    it(`withholds raw agent output when Codex exits ${exitCode}`, () => {
+      const reviewDir = path.join(__dirname, '../.github/codex-review');
+      const outputDir = path.join(directory, 'output');
+      fs.writeFileSync(path.join(directory, 'git'), '#!/bin/sh\nexit 0\n', { mode: 0o700 });
+      fs.writeFileSync(path.join(directory, 'codex'), `#!/bin/sh
+cat >/dev/null
+printf '%s\\n' '${credential}'
+printf '%s\\n' '${credential}' >&2
+exit ${exitCode}
+`, { mode: 0o700 });
+      const result = run('run-review.sh', ['main', 'rules', reviewDir, outputDir]);
+      assert.strictEqual(result.status, exitCode, result.stderr);
+      assert.strictEqual(result.stdout.includes(credential), false);
+      assert.strictEqual(result.stderr.includes(credential), false);
+      const logPath = path.join(outputDir, 'process.log');
+      assert.ok(fs.readFileSync(logPath, 'utf8').includes(credential));
+      assert.strictEqual(fs.statSync(logPath).mode & 0o777, 0o600);
+      if (exitCode !== 0) assert.match(result.stderr, /raw output is withheld/);
+    });
+  }
+
   it('allows credential-free review output', () => {
     const result = run('assert-no-secret-leak.sh', [authPath, resultPath]);
     assert.strictEqual(result.status, 0, result.stderr);
