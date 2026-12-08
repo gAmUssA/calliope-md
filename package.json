@@ -202,7 +202,7 @@
     "ovsx": "^1.4.0",
     "sinon": "^22.1.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "beautiful-mermaid": "^0.1.3",
