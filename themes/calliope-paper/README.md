@@ -12,7 +12,7 @@ Requires VS Code 1.96 or later. The theme works on its own or with [Calliope](ht
 
 ## Customize and build
 
-The editable source is [themes/calliope-paper-color-theme.json](themes/calliope-paper-color-theme.json). The website also offers that JSON for customization; install the VSIX to use the theme directly.
+The editable source is [calliope-paper-color-theme.json](https://github.com/gAmUssA/calliope-md/blob/main/themes/calliope-paper/themes/calliope-paper-color-theme.json). The website also offers that JSON for customization; install the VSIX to use the theme directly.
 
 From the repository root, using Node 22:
 
