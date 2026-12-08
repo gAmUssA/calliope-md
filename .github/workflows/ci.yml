@@ -39,3 +39,14 @@ jobs:
           name: calliope-md-vsix
           path: calliope-md.vsix
           retention-days: 14
+
+      - name: Package Calliope Paper theme
+        run: npm run package:theme
+
+      - name: Upload theme artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: calliope-paper-vsix
+          path: calliope-paper.vsix
+          if-no-files-found: error
+          retention-days: 14

@@ -192,6 +192,7 @@
     "compile:ospl": "esbuild src/formatters/asciidocOspl.ts --bundle --outfile=out/formatters/asciidocOspl.js --format=cjs --platform=node",
     "watch": "npm run compile -- --watch",
     "package": "vsce package",
+    "package:theme": "cd themes/calliope-paper && vsce package --out ../../calliope-paper.vsix",
     "pretest": "npm run compile && npm run compile:parser && npm run compile:decorations && npm run compile:images && npm run compile:blockquotes && npm run compile:splitter && npm run compile:tables && npm run compile:ospl && npm run compile:metadata && npm run compile:ospl-markdown && npm run compile:mermaid && npm run compile:providers && npm run compile:links && npm run compile:callouts",
     "test": "mocha 'test/**/*.test.js' --exit",
     "compile:metadata": "esbuild src/decorations/elements/metadata.ts --bundle --outfile=out/decorations/metadata.js --external:vscode --format=cjs --platform=node",
