@@ -5,10 +5,13 @@ All notable changes to the Calliope extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.10.1] - 2026-12-07
 
 ### Build
 
+- Update build, test and publishing dependencies, refresh the lockfile, and add weekly Dependabot checks. Keep VS Code API types pinned to the supported 1.96.0 baseline.
+- Add a GitHub Actions workflow that validates by default and explicitly publishes one tested VSIX to Marketplace and/or Open VSX using trusted identity, with no stored publishing PATs. Makefile publishing commands now dispatch that workflow from `main`; combined bump-and-publish shortcuts are removed. See [ADR-0020](docs/adr/0020-publish-with-github-actions-trusted-identity.md) and the [setup runbook](docs/publishing.md).
+- Exclude generated agent configuration and skill directories from the VSIX, avoiding a packaging failure when the secret scanner encounters skill symlinks.
 - Add a Codex policy reviewer for same-repository pull requests, with credential masking and review-output scanning. See [ADR-0021](docs/adr/0021-review-pull-requests-with-codex-policy.md). Keep generated agent configuration and reviewer setup files out of the VSIX.
 
 ## [0.10.0] - 2026-08-25

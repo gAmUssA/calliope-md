@@ -1,0 +1,92 @@
+name: Publish extension
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the built VSIX (main branch only)
+        type: boolean
+        default: false
+      registry:
+        description: Registry to publish to
+        type: choice
+        options: [vscode, openvsx, both]
+        default: vscode
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-extension-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install tsc --noEmit
+      - run: npm test
+      - run: npm run package -- --out calliope-md.vsix
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-vsix
+          path: calliope-md.vsix
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-vscode:
+    needs: build
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish &&
+      github.ref == 'refs/heads/main' &&
+      (inputs.registry == 'vscode' || inputs.registry == 'both')
+    runs-on: ubuntu-latest
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-vsix
+          path: release
+      - name: Publish to Visual Studio Marketplace with OIDC
+        run: npx --no-install vsce publish --oidc --packagePath release/calliope-md.vsix
+
+  publish-openvsx:
+    needs: build
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish &&
+      github.ref == 'refs/heads/main' &&
+      (inputs.registry == 'openvsx' || inputs.registry == 'both')
+    runs-on: ubuntu-latest
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-vsix
+          path: release
+      - name: Publish to Open VSX with OIDC
+        run: npx --no-install ovsx publish release/calliope-md.vsix --trusted-publishing
