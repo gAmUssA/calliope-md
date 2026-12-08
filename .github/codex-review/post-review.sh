@@ -19,7 +19,7 @@
 # from approving (`github-actions[bot]` — HTTP 422) falls back to COMMENT on a
 # clean pass, so the verdict is never lost.
 #
-# Usage: post-review.sh <owner> <repo> <pr-number> <result-json-file>
+# Usage: post-review.sh <owner> <repo> <pr-number> <reviewed-head-sha> <result-json-file>
 # Out:   one JSON object on stdout:
 #          {"state":"posted","event":"...","findings":N,"blocking":N,"advisory":N}
 # Exit:  0 on success; non-zero with a stderr diagnostic on failure.
@@ -39,13 +39,13 @@ if ! command -v jq >/dev/null 2>&1; then
 fi
 
 # Submit ONE review event to the PR, retrying transient failures with backoff.
-# Args: <owner> <repo> <pr> <event> <body>
+# Args: <owner> <repo> <pr> <head> <event> <body>
 # Return: 0 posted; 22 the event was rejected as unprocessable (HTTP 422 — e.g.
 #   an APPROVE from a token that cannot approve); 1 other failure after retries.
 submit_review() {
-  local owner="$1" repo="$2" pr="$3" event="$4" body="$5"
+  local owner="$1" repo="$2" pr="$3" head="$4" event="$5" body="$6"
   local payload attempt=0 max=3 err
-  payload=$(jq -n --arg event "$event" --arg body "$body" '{event: $event, body: $body}')
+  payload=$(jq -n --arg event "$event" --arg body "$body" --arg head "$head" '{event: $event, body: $body, commit_id: $head}')
   while :; do
     attempt=$((attempt + 1))
     # Capture stderr (stdout discarded) so a non-retryable 422 can be told apart
@@ -69,11 +69,15 @@ submit_review() {
 }
 
 main() {
-  if [[ $# -ne 4 ]]; then
-    echo "usage: $0 <owner> <repo> <pr-number> <result-json-file>" >&2
+  if [[ $# -ne 5 ]]; then
+    echo "usage: $0 <owner> <repo> <pr-number> <reviewed-head-sha> <result-json-file>" >&2
     exit 2
   fi
-  local owner="$1" repo="$2" pr="$3" result="$4"
+  local owner="$1" repo="$2" pr="$3" head="$4" result="$5"
+  if ! [[ "$head" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "error: reviewed head must be a full commit SHA — pass the pull request head from the review event" >&2
+    exit 2
+  fi
 
   if [[ ! -f "$result" ]]; then
     echo "error: result file not found: ${result} — codex exec did not write its --output-last-message file; check the review step logs" >&2
@@ -133,12 +137,22 @@ main() {
   # A pass is APPROVE when the token can approve (a GitHub App); a token that
   # cannot approve (github-actions[bot] — HTTP 422) falls back to COMMENT so the
   # verdict is never lost. The output reports the event actually posted.
+  local live_head
+  if ! live_head=$(gh api --hostname github.com "repos/${owner}/${repo}/pulls/${pr}" --jq '.head.sha'); then
+    echo "error: could not read the current pull request head — retry the review when GitHub is reachable" >&2
+    exit 1
+  fi
+  if [[ "$live_head" != "$head" ]]; then
+    echo "error: pull request head changed — refusing to post a stale review; rerun against the current head" >&2
+    exit 1
+  fi
+
   local posted="$event" rc=0
-  submit_review "$owner" "$repo" "$pr" "$event" "$body" || rc=$?
+  submit_review "$owner" "$repo" "$pr" "$head" "$event" "$body" || rc=$?
   if (( rc == 22 )) && [[ "$event" == "APPROVE" ]]; then
     echo "post-review: APPROVE rejected as unprocessable (HTTP 422) — this token cannot approve; posting COMMENT instead" >&2
     posted="COMMENT"
-    submit_review "$owner" "$repo" "$pr" "COMMENT" "$body" || exit 1
+    submit_review "$owner" "$repo" "$pr" "$head" "COMMENT" "$body" || exit 1
   elif (( rc != 0 )); then
     exit 1
   fi

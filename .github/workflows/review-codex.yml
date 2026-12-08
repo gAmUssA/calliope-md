@@ -49,6 +49,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
 
       # The policy itself. Tracks main so every review uses the current rules;
       # the checkout lands inside the workspace and is excluded from the diff.
@@ -108,9 +109,11 @@ jobs:
       - name: Post the review
         env:
           GH_TOKEN: ${{ github.token }}
+          REVIEWED_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           bash "$REVIEW_DIR/post-review.sh" \
             "${{ github.repository_owner }}" \
             "${{ github.event.repository.name }}" \
             "${{ github.event.pull_request.number }}" \
+            "$REVIEWED_HEAD" \
             /tmp/codex-final.json

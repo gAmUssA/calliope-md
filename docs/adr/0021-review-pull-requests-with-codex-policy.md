@@ -19,6 +19,8 @@ encrypted `CODEX_AUTH_JSON` Actions secret. Fork pull requests do not receive it
 Use the generated secret-masking and output-scanning helpers before posting a
 structured review. A posted blocking finding prevents an agent-driven merge;
 a successful workflow without a posted verdict is not approval.
+Check out the event's head SHA, attach that SHA to the posted review, and refuse
+to post if the live PR head has advanced.
 
 ## Consequences
 
@@ -26,3 +28,5 @@ Policy checks run on each PR update and can block releases. The subscription
 credential must be renewed when it expires. The workflow has permission to post
 reviews and is limited to same-repository PRs. Local agent instructions install
 from `tessl.json`; generated files stay out of git and the published VSIX.
+The local posting helper adds commit binding to the upstream scaffold; upgrades
+must preserve it and pass the command-boundary tests.

@@ -9,6 +9,9 @@ describe('policy review command boundaries', () => {
   let authPath;
   let resultPath;
   let capturePath;
+  let liveHead;
+  let rejectApproval;
+  const reviewedHead = '1234567890abcdef1234567890abcdef12345678';
   const credential = 'fixture-credential-for-testing-only';
   const summary = 'Policy loaded: 30 rule files from .coding-policy/rules. Checked.';
 
@@ -17,9 +20,23 @@ describe('policy review command boundaries', () => {
     authPath = path.join(directory, 'auth.json');
     resultPath = path.join(directory, 'result.json');
     capturePath = path.join(directory, 'request.json');
+    liveHead = reviewedHead;
+    rejectApproval = false;
     fs.writeFileSync(authPath, JSON.stringify({ tokens: { access_token: credential } }));
     fs.writeFileSync(resultPath, JSON.stringify({ summary, findings: [] }));
-    fs.writeFileSync(path.join(directory, 'gh'), '#!/bin/sh\ncat > "$REVIEW_TEST_CAPTURE"\n', { mode: 0o700 });
+    fs.writeFileSync(path.join(directory, 'gh'), `#!/bin/sh
+case "$*" in
+  *--method*POST*)
+    payload=$(cat)
+    if [ "$REVIEW_TEST_REJECT_APPROVAL" = true ] && [ "$(printf '%s' "$payload" | jq -r .event)" = APPROVE ]; then
+      echo 'HTTP 422' >&2
+      exit 1
+    fi
+    printf '%s' "$payload" > "$REVIEW_TEST_CAPTURE"
+    ;;
+  *) printf '%s\\n' "$REVIEW_TEST_HEAD" ;;
+esac
+`, { mode: 0o700 });
   });
 
   afterEach(() => fs.rmSync(directory, { recursive: true, force: true }));
@@ -27,7 +44,7 @@ describe('policy review command boundaries', () => {
   function run(script, args) {
     const result = spawnSync('bash', [path.join(__dirname, '../.github/codex-review', script), ...args], {
       encoding: 'utf8',
-      env: { ...process.env, PATH: `${directory}${path.delimiter}${process.env.PATH}`, REVIEW_TEST_CAPTURE: capturePath }
+      env: { ...process.env, PATH: `${directory}${path.delimiter}${process.env.PATH}`, REVIEW_TEST_CAPTURE: capturePath, REVIEW_TEST_HEAD: liveHead, REVIEW_TEST_REJECT_APPROVAL: String(rejectApproval) }
     });
     if (result.error) throw result.error;
     return result;
@@ -58,10 +75,11 @@ describe('policy review command boundaries', () => {
   });
 
   it('posts an approval for a valid clean review', () => {
-    const result = run('post-review.sh', ['owner', 'repo', '1', resultPath]);
+    const result = run('post-review.sh', ['owner', 'repo', '1', reviewedHead, resultPath]);
     assert.strictEqual(result.status, 0, result.stderr);
     const request = JSON.parse(fs.readFileSync(capturePath, 'utf8'));
     assert.strictEqual(request.event, 'APPROVE');
+    assert.strictEqual(request.commit_id, reviewedHead);
     assert.ok(request.body.includes(summary));
   });
 
@@ -69,15 +87,46 @@ describe('policy review command boundaries', () => {
     fs.writeFileSync(resultPath, JSON.stringify({ summary, findings: [{
       path: 'example.js', line: 1, rule: 'error-handling', severity: 'blocking', message: 'Handle the failure.'
     }] }));
-    const result = run('post-review.sh', ['owner', 'repo', '1', resultPath]);
+    const result = run('post-review.sh', ['owner', 'repo', '1', reviewedHead, resultPath]);
     assert.strictEqual(result.status, 0, result.stderr);
     assert.strictEqual(JSON.parse(fs.readFileSync(capturePath, 'utf8')).event, 'REQUEST_CHANGES');
   });
 
+  it('keeps the reviewed commit attached when approval falls back to a comment', () => {
+    rejectApproval = true;
+    const result = run('post-review.sh', ['owner', 'repo', '1', reviewedHead, resultPath]);
+    assert.strictEqual(result.status, 0, result.stderr);
+    const request = JSON.parse(fs.readFileSync(capturePath, 'utf8'));
+    assert.strictEqual(request.event, 'COMMENT');
+    assert.strictEqual(request.commit_id, reviewedHead);
+  });
+
   it('rejects malformed results without calling GitHub', () => {
     fs.writeFileSync(resultPath, '{}');
-    const result = run('post-review.sh', ['owner', 'repo', '1', resultPath]);
+    const result = run('post-review.sh', ['owner', 'repo', '1', reviewedHead, resultPath]);
     assert.strictEqual(result.status, 1);
+    assert.strictEqual(fs.existsSync(capturePath), false);
+  });
+
+  it('rejects a review when the live PR head has advanced', () => {
+    liveHead = 'abcdef1234567890abcdef1234567890abcdef12';
+    const result = run('post-review.sh', ['owner', 'repo', '1', reviewedHead, resultPath]);
+    assert.strictEqual(result.status, 1);
+    assert.match(result.stderr, /head changed/);
+    assert.strictEqual(fs.existsSync(capturePath), false);
+  });
+
+  it('fails closed when GitHub cannot confirm the live head', () => {
+    fs.writeFileSync(path.join(directory, 'gh'), '#!/bin/sh\nexit 1\n', { mode: 0o700 });
+    const result = run('post-review.sh', ['owner', 'repo', '1', reviewedHead, resultPath]);
+    assert.strictEqual(result.status, 1);
+    assert.match(result.stderr, /could not read/);
+    assert.strictEqual(fs.existsSync(capturePath), false);
+  });
+
+  it('rejects an invalid reviewed commit without posting', () => {
+    const result = run('post-review.sh', ['owner', 'repo', '1', 'main', resultPath]);
+    assert.strictEqual(result.status, 2);
     assert.strictEqual(fs.existsSync(capturePath), false);
   });
 });

@@ -50,11 +50,8 @@ main() {
   # material. Short strings (field names, "chatgpt", timestamps) are ignored so
   # ordinary review prose never trips the guard.
   #
-  # No pipeline: `grep -q` exits at the first match, which under `set -o
-  # pipefail` would SIGPIPE a `printf | grep` producer and report the pipeline
-  # non-zero even on a MATCH — collapsing "leak found" into "clean". A
-  # here-string has no producer, so grep's own rc is authoritative: 0 match
-  # (leak), 1 no match (clean), >1 a grep fault we fail CLOSED on.
+  # A here-string preserves grep's exit status without producer SIGPIPEs.
+  # Treat 0 as a leak, 1 as clean, and any other status as a failed check.
   local s grc
   while IFS= read -r s; do
     (( ${#s} >= 16 )) || continue
