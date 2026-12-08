@@ -278,7 +278,8 @@ function updateDecorations(editor: vscode.TextEditor): void {
     const blockquoteDecos = createBlockquoteDecorations(
       filterByVisibleRange(parsed.blockquotes, visibleRange),
       editor,
-      config.italicBlockquotes
+      config.italicBlockquotes,
+      config.renderCallouts
     );
     applyBlockquoteDecorations(editor, decorationTypes, blockquoteDecos);
     allSyntaxHidden.push(...blockquoteDecos.syntaxHidden);
@@ -434,6 +435,7 @@ function clearAllDecorations(editor: vscode.TextEditor): void {
   editor.setDecorations(decorationTypes.blockquoteBorder, emptyArray);
   editor.setDecorations(decorationTypes.blockquoteMarkerDim, emptyArray);
   editor.setDecorations(decorationTypes.blockquoteIndent, emptyArray);
+  for (const kind of ['calloutTitle', 'calloutNote', 'calloutTip', 'calloutImportant', 'calloutWarning', 'calloutCaution'] as const) editor.setDecorations(decorationTypes[kind], []);
   editor.setDecorations(decorationTypes.blockquoteItalic, emptyArray);
   editor.setDecorations(decorationTypes.horizontalRule, emptyArray);
   editor.setDecorations(decorationTypes.codeFenceDim, emptyArray);
@@ -499,6 +501,7 @@ function clearBlockquoteDecorations(editor: vscode.TextEditor): void {
   editor.setDecorations(decorationTypes.blockquoteBorder, []);
   editor.setDecorations(decorationTypes.blockquoteMarkerDim, []);
   editor.setDecorations(decorationTypes.blockquoteIndent, []);
+  for (const kind of ['calloutTitle', 'calloutNote', 'calloutTip', 'calloutImportant', 'calloutWarning', 'calloutCaution'] as const) editor.setDecorations(decorationTypes[kind], []);
   editor.setDecorations(decorationTypes.blockquoteItalic, []);
 }
 

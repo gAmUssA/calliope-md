@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { registerCalloutFolding, refreshCalloutFolding } from './providers/calloutFolding';
 import {
   initializeDecorations,
   disposeDecorations,
@@ -62,6 +63,8 @@ export function activate(context: vscode.ExtensionContext): void {
   setCursorChangeCallback((editor) => {
     updateDecorationsImmediate(editor);
   });
+
+  registerCalloutFolding(context);
 
   // Initial decoration for active editor
   if (vscode.window.activeTextEditor?.document.languageId === 'markdown') {
@@ -175,6 +178,7 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.commands.registerCommand('calliope.toggle', () => {
       const newState = toggleEnabled();
+      refreshCalloutFolding();
       vscode.window.showInformationMessage(
         `Calliope inline rendering ${newState ? 'enabled' : 'disabled'}`
       );

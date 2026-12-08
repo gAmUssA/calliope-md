@@ -5,6 +5,14 @@ All notable changes to the Calliope extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-12-08
+
+### Added
+
+- Render NOTE, TIP, IMPORTANT, WARNING and CAUTION callouts with icons, custom/default titles, theme-aware borders and upright bodies. Support nested callouts and reveal header syntax while editing. The new `calliope.renderCallouts` setting defaults to true.
+- Fold callout bodies using VS Code's native gutter and commands. Apply `-` initial collapse once per document per session, preserve manual choices, and leave selected bodies open. Respect disabled/indentation folding. See [ADR-0026](docs/adr/0026-render-callouts-with-native-folding.md).
+- Preserve callout headers while One Sentence Per Line formats body paragraphs independently.
+
 ## [0.12.0] - 2026-12-08
 
 ### Added

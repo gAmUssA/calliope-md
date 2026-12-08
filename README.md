@@ -66,6 +66,34 @@ HTML, existing Markdown links and image embeds are excluded. This release suppor
 basic note links and aliases; Obsidian embeds, heading/block references, automatic
 completion and recursive vault-wide lookup are not implemented.
 
+### Callouts
+
+Start a quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, or
+`[!CAUTION]` (case-insensitive). Each type gets an icon, bold title, colored
+border and theme-aware background. Add a title after the marker or use the
+default type name. The header syntax reappears when you edit its line.
+
+```markdown
+> [!WARNING]- Check before deploying
+> Keep a rollback ready.
+>
+> > [!TIP]+ Details
+> > Test the package locally first.
+```
+
+Use VS Code's gutter arrows or **Fold / Unfold** commands to collapse the body
+while keeping the title visible. A `-` marker starts collapsed once per document
+per editor session; `+` and unmarked callouts start expanded. Later edits and
+revisits preserve your manual fold choices. A selected body stays open so the
+caret does not move. Native folding must be enabled with the automatic strategy.
+Calliope never changes your folding settings or Markdown to fold a callout.
+
+Set `calliope.renderCallouts` to `false` for ordinary blockquote rendering.
+Disabling blockquotes or inline rendering also disables callout styling and its
+folding provider. Unknown types remain ordinary quotes; code and frontmatter
+are excluded. One Sentence Per Line preserves callout headers and formats their
+bodies separately. Custom types and inline collapse buttons are not supported.
+
 ## Installation
 
 ### From VS Code Marketplace
@@ -78,7 +106,7 @@ completion and recursive vault-wide lookup are not implemented.
 ### From VSIX
 
 ```bash
-code --install-extension calliope-md-0.4.3.vsix
+code --install-extension calliope-md-0.13.0.vsix
 ```
 
 ## Commands
@@ -101,6 +129,7 @@ code --install-extension calliope-md-0.4.3.vsix
 | `calliope.renderLinks`           | `true`  | Render links with hidden URLs                     |
 | `calliope.renderInlineCode`      | `true`  | Render inline code with background                |
 | `calliope.renderBlockquotes`     | `true`  | Render blockquotes with left border               |
+| `calliope.renderCallouts`        | `true`  | Style callouts and provide native folding          |
 | `calliope.italicBlockquotes`     | `true`  | Set quoted text in italics                        |
 | `calliope.renderHorizontalRules` | `true`  | Render horizontal rules as separators             |
 | `calliope.renderCodeBlocks`      | `true`  | Style fenced code block delimiters                |

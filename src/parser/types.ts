@@ -61,6 +61,13 @@ export interface LinkElement extends ParsedElement {
 
 export interface BlockquoteElement extends ParsedElement {
   type: 'blockquote';
+  callout?: {
+    kind: 'note' | 'tip' | 'important' | 'warning' | 'caution';
+    title: string;
+    markerRange: SourceRange;
+    titleRange: SourceRange;
+    collapsed: boolean;
+  };
   markerRanges: SourceRange[];    // The > markers for each line
   contentRange: SourceRange;      // The blockquote content
 }
