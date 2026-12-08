@@ -104,7 +104,14 @@ skipped.
 
 For an authentication failure, compare the registered owner, repository, filename
 and environment against the table, and confirm the publishing job received
-`id-token: write`. Do not fall back to a retired PAT. After a successful OIDC
+`id-token: write`. Open VSX compares the workflow path case-sensitively: enter
+the owner as **`gAmUssA`**, not `gamussa`, even though both spellings resolve on
+GitHub. A registration with the wrong capitalization can be saved but fails with
+"No trusted publisher matches the presented token." Recreate that registration
+with the exact spelling, then re-run only the failed job. See the
+[Open VSX identity matcher](https://github.com/eclipse-openvsx/openvsx/blob/main/server/src/main/java/org/eclipse/openvsx/trustedpublishing/github/GitHubTrustedPublishingProviderSupport.java).
+
+Do not fall back to a retired PAT. After a successful OIDC
 release, remove obsolete publishing secrets and revoke unused tokens in their
 issuer account. Correct a defective release with a new patch version.
 
