@@ -44,10 +44,8 @@ main() {
     || { echo "error: could not read ${out} — cannot verify the review output is credential-free; failing closed" >&2; exit 2; }
   out_contents="${raw}"$'\n'"${decoded}"
 
-  # Every string value >= 16 chars anywhere in auth.json is treated as secret
-  # material. Short strings (field names, "chatgpt", timestamps) are ignored so
-  # ordinary review prose never trips the guard.
-  #
+  # Treat every auth string of at least 16 characters as secret material.
+  # Exclude short values so ordinary review prose does not trigger the guard.
   # A here-string preserves grep's exit status without producer SIGPIPEs.
   # Treat 0 as a leak, 1 as clean, and any other status as a failed check.
   local s grc

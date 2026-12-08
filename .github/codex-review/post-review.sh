@@ -26,11 +26,8 @@
 
 set -euo pipefail
 
-# Review-lane marker: the body's first line, an HTML comment GitHub does not
-# render. The release skill's lane classifier (skills/release/review-lanes.sh,
-# CODEX_POLICY_MARKER) reads it to tell this reviewer's reviews from another
-# reviewer posting under the same login (docs/adr/0010-review-lanes.md).
-# Consumers carry this file without the classifier, so the value is literal.
+# The release skill's lane classifier requires this literal body marker.
+# It distinguishes reviews posted by the same GitHub bot login.
 REVIEW_LANE_MARKER="<!-- coding-policy:codex-policy-review:v1 -->"
 
 if ! command -v jq >/dev/null 2>&1; then
