@@ -1,23 +1,25 @@
 ---
 # vscode-calliope-md-5sxb
 title: Build Calliope marketing page at gamov.io/calliope
-status: in-progress
+status: completed
 type: feature
 priority: normal
 created_at: 2026-12-08T05:50:44Z
-updated_at: 2026-12-08T06:17:50Z
+updated_at: 2026-12-08T06:40:45Z
 ---
 
-Create a writing-inspired one-page marketing site in the gamov.io source repository. Validate responsive layout and product claims, then ship through the existing site workflow.
+Build a writing-inspired one-page marketing website at https://gamov.io/calliope/ in the existing Hugo repository.
 
 - [x] Inspect site conventions and design the page
 - [x] Implement and validate desktop/mobile behavior
-- [ ] Merge, deploy and verify the live route
+- [x] Merge, deploy and verify the live route
 
-Implementation is isolated in gamussa.github.com worktree /Users/vikgamov/.worktrees/gamov-calliope on feat/calliope-page. Existing locked Tempus worktree preserved. User chose antislop during. Product-page layout follows the existing Hugo pattern with scoped CSS and a small progressive demo script.
+## Summary of Changes
 
-Pinned Hugo production build passes. Real Chromium checks at 320/390/768/1024/1440/1920px, 200% text, keyboard and JavaScript-disabled mode pass. All links exercised; 72 text contrast checks pass (minimum 5.22:1); every control has 44px targets. Desktop/mobile screenshots inspected and Safari preview opened. Full design and delivery evidence is in the website docs/calliope-page.md.
+The page uses paper, ink, terracotta and forest green, with a rendered/Markdown demo, folding callout, Wikilink example, writing-loop diagram and sourced poetic origin for Calliope. The agent-written specification example includes PRD, Design and Tasks sections, two completed tasks with checked boxes and strikethrough, and matching expandable Markdown source. Calliope Paper theme downloads and installation steps are on the same page.
 
-PR #55 deployed successfully (run 47999465154), but live mobile verification caught whitespace lost around hidden line breaks after minification. A follow-up replaces those breaks with natural CSS wrapping; production HTML assertions pass; the browser fixture is being isolated from the dev server before rerunning the minified-build check. Awaiting the corrective deployment before closing this bean.
+Website PRs 55 and 56 shipped the initial page and a production-minification spacing correction. PR 57 adds the specification, completed tasks, public-copy review and theme downloads. Final deployment: https://github.com/gAmUssA/gamussa.github.com/actions/runs/48003734252.
 
-User additions: include a poetic origin note for Calliope and a third workflow example showing Mermaid diagrams. Production-minified browser checks now pass at six widths, 200% text and without JavaScript; corrective deployment remains pending.
+Validation covers six viewport widths, 200% text, keyboard controls, no-JavaScript behavior, source disclosures, and download checksums. The final copy passed the blog-writer mechanical sweep and manual anti-pattern/author-preservation review; antislop delivery reports and the retained theme README sentence-length finding are documented in the website's docs/calliope-page.md. Personal voice calibration is not applicable; conversation instructions supply the assignment evidence. The unrelated locked Tempus worktree was preserved.
+
+Live verification passed after deployment 48003734252: six viewport widths, completed-task strikethrough, all source disclosures, keyboard, 200% text and no-JavaScript behavior; no browser errors or failed requests. Both downloads were clicked on the public site and matched the expected SHA-256 values. The installed anti-slop 4.1.0 package was confirmed against miqdadbadjuber/anti-slop; its contrast-check.py also passes the core text/background pairings.
