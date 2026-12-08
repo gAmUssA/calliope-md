@@ -1,0 +1,9 @@
+{
+  "name": "calliope-md",
+  "mode": "vendored",
+  "dependencies": {
+    "gamussa/coding-policy": {
+      "version": "latest"
+    }
+  }
+}

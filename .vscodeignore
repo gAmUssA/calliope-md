@@ -11,6 +11,16 @@ tsconfig.json
 openspec/**
 docs/**
 .claude/**
+.agents/**
+.codex/**
+.cursor/**
+.gemini/**
+.tessl/**
+.mcp.json
+AGENTS.md
+CLAUDE.md
+tessl.json
+.env.example
 .beans/**
 .beans.yml
 .history/**
