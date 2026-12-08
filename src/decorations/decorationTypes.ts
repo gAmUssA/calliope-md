@@ -34,6 +34,12 @@ export interface DecorationTypes {
   blockquoteMarkerDim: vscode.TextEditorDecorationType;
   blockquoteIndent: vscode.TextEditorDecorationType;
   blockquoteItalic: vscode.TextEditorDecorationType;
+  calloutTitle: vscode.TextEditorDecorationType;
+  calloutNote: vscode.TextEditorDecorationType;
+  calloutTip: vscode.TextEditorDecorationType;
+  calloutImportant: vscode.TextEditorDecorationType;
+  calloutWarning: vscode.TextEditorDecorationType;
+  calloutCaution: vscode.TextEditorDecorationType;
 
   // Phase 2: Horizontal rules
   horizontalRule: vscode.TextEditorDecorationType;
@@ -69,6 +75,47 @@ export interface DecorationTypes {
 
 export function createDecorationTypes(ghostOpacity: number): DecorationTypes {
   return {
+    calloutTitle: vscode.window.createTextEditorDecorationType({ fontWeight: 'bold' }),
+    calloutNote: vscode.window.createTextEditorDecorationType({
+      isWholeLine: true,
+      fontStyle: 'normal',
+      borderWidth: '0 0 0 3px',
+      borderStyle: 'solid',
+      borderColor: new vscode.ThemeColor('editorInfo.foreground'),
+      backgroundColor: new vscode.ThemeColor('textBlockQuote.background'),
+    }),
+    calloutTip: vscode.window.createTextEditorDecorationType({
+      isWholeLine: true,
+      fontStyle: 'normal',
+      borderWidth: '0 0 0 3px',
+      borderStyle: 'solid',
+      borderColor: new vscode.ThemeColor('testing.iconPassed'),
+      backgroundColor: new vscode.ThemeColor('textBlockQuote.background'),
+    }),
+    calloutImportant: vscode.window.createTextEditorDecorationType({
+      isWholeLine: true,
+      fontStyle: 'normal',
+      borderWidth: '0 0 0 3px',
+      borderStyle: 'solid',
+      borderColor: new vscode.ThemeColor('symbolIcon.keywordForeground'),
+      backgroundColor: new vscode.ThemeColor('textBlockQuote.background'),
+    }),
+    calloutWarning: vscode.window.createTextEditorDecorationType({
+      isWholeLine: true,
+      fontStyle: 'normal',
+      borderWidth: '0 0 0 3px',
+      borderStyle: 'solid',
+      borderColor: new vscode.ThemeColor('editorWarning.foreground'),
+      backgroundColor: new vscode.ThemeColor('textBlockQuote.background'),
+    }),
+    calloutCaution: vscode.window.createTextEditorDecorationType({
+      isWholeLine: true,
+      fontStyle: 'normal',
+      borderWidth: '0 0 0 3px',
+      borderStyle: 'solid',
+      borderColor: new vscode.ThemeColor('editorError.foreground'),
+      backgroundColor: new vscode.ThemeColor('textBlockQuote.background'),
+    }),
     // Headers - clear size progression for readable hierarchy
     h1Content: vscode.window.createTextEditorDecorationType({
       fontWeight: 'bold',

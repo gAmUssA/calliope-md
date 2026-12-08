@@ -450,7 +450,25 @@ function extractBlockquote(node: MdastNode, text: string, blockquotes: Blockquot
     currentLine++;
   }
 
+  const first = lines[0].replace(/\r$/, '');
+  const header = node.children?.[0]?.type === 'paragraph'
+    ? first.match(/^([ \t]*>[ \t]*)\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]([+-]?)(?:[ \t]+(.*))?$/i)
+    : null;
+  const point = (column: number) => ({
+    line: pos.start.line,
+    column: pos.start.column + column,
+    offset: pos.start.offset + column,
+  });
+  const callout = header ? {
+    kind: header[2].toLowerCase() as NonNullable<BlockquoteElement['callout']>['kind'],
+    title: header[4]?.trim() || header[2][0].toUpperCase() + header[2].slice(1).toLowerCase(),
+    markerRange: { start: point(header[1].length), end: point(first.length - (header[4]?.length ?? 0)) },
+    titleRange: { start: point(first.length - (header[4]?.length ?? 0)), end: point(first.length) },
+    collapsed: header[3] === '-',
+  } : undefined;
+
   blockquotes.push({
+    callout,
     type: 'blockquote',
     range: {
       start: { line: pos.start.line, column: pos.start.column, offset: pos.start.offset },

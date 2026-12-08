@@ -8,6 +8,7 @@ import { splitSentences } from './sentenceSplitter';
 import { formatAsciidocOspl } from './asciidocOspl';
 import { detectFrontmatter, maskFrontmatter } from '../parser/frontmatter';
 import { parseWikiLinks } from '../parser/wikiLinks';
+import { parseMarkdown } from '../parser/markdownParser';
 
 interface MdastNode extends Node {
   position?: {
@@ -319,7 +320,14 @@ function splitSentencesWithMarkup(segments: Segment[]): string[] {
 export function formatOsplInDocument(document: vscode.TextDocument): vscode.TextEdit[] {
   const sourceText = document.getText();
   const frontmatter = detectFrontmatter(sourceText);
-  const tree = markdownParser.parse(maskFrontmatter(sourceText, frontmatter)) as MdastNode;
+  let parsingText = maskFrontmatter(sourceText, frontmatter);
+  const headers = parseMarkdown(sourceText).blockquotes.filter(block => block.callout);
+  for (const block of headers) {
+    const start = block.callout!.markerRange.start.offset;
+    const end = block.callout!.titleRange.end.offset;
+    parsingText = parsingText.slice(0, start) + ' '.repeat(end - start) + parsingText.slice(end);
+  }
+  const tree = markdownParser.parse(parsingText) as MdastNode;
   const frontmatterEndLine = frontmatter?.range.end.line ?? 0;
 
   const targets = collectParagraphTargets(tree, frontmatterEndLine);

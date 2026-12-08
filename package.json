@@ -2,8 +2,8 @@
   "name": "calliope-md",
   "type": "commonjs",
   "displayName": "Calliope - Hybrid Markdown Editor",
-  "description": "Ulysses-style inline Markdown rendering. Write in Markdown, see it rendered — syntax hides until you need it.",
-  "version": "0.12.0",
+  "description": "Ulysses-style inline Markdown rendering. Write in Markdown, see it rendered \u2014 syntax hides until you need it.",
+  "version": "0.13.0",
   "publisher": "vikgamov",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -170,6 +170,11 @@
           "type": "boolean",
           "default": true,
           "description": "Show a 'Copy code' link in the hover tooltip when hovering over fenced code blocks"
+        },
+        "calliope.renderCallouts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Style note, tip, important, warning and caution callouts and enable native callout folding"
         }
       }
     }
@@ -187,13 +192,14 @@
     "compile:ospl": "esbuild src/formatters/asciidocOspl.ts --bundle --outfile=out/formatters/asciidocOspl.js --format=cjs --platform=node",
     "watch": "npm run compile -- --watch",
     "package": "vsce package",
-    "pretest": "npm run compile && npm run compile:parser && npm run compile:decorations && npm run compile:images && npm run compile:blockquotes && npm run compile:splitter && npm run compile:tables && npm run compile:ospl && npm run compile:metadata && npm run compile:ospl-markdown && npm run compile:mermaid && npm run compile:providers && npm run compile:links",
+    "pretest": "npm run compile && npm run compile:parser && npm run compile:decorations && npm run compile:images && npm run compile:blockquotes && npm run compile:splitter && npm run compile:tables && npm run compile:ospl && npm run compile:metadata && npm run compile:ospl-markdown && npm run compile:mermaid && npm run compile:providers && npm run compile:links && npm run compile:callouts",
     "test": "mocha 'test/**/*.test.js' --exit",
     "compile:metadata": "esbuild src/decorations/elements/metadata.ts --bundle --outfile=out/decorations/metadata.js --external:vscode --format=cjs --platform=node",
     "compile:ospl-markdown": "esbuild src/formatters/osplFormatter.ts --bundle --outfile=out/formatters/osplFormatter.js --external:vscode --format=cjs --platform=node",
     "compile:mermaid": "esbuild src/decorations/elements/mermaidDiagrams.ts --bundle --outfile=out/decorations/mermaidDiagrams.js --external:vscode --format=cjs --platform=node",
     "compile:providers": "esbuild src/providers/linkProvider.ts src/providers/hoverProvider.ts --bundle --outdir=out/providers --external:vscode --format=cjs --platform=node",
-    "compile:links": "esbuild src/decorations/elements/links.ts --bundle --outfile=out/decorations/links.js --external:vscode --format=cjs --platform=node"
+    "compile:links": "esbuild src/decorations/elements/links.ts --bundle --outfile=out/decorations/links.js --external:vscode --format=cjs --platform=node",
+    "compile:callouts": "esbuild src/providers/calloutFolding.ts --bundle --outfile=out/providers/calloutFolding.js --external:vscode --format=cjs --platform=node"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",

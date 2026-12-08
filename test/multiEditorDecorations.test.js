@@ -84,6 +84,7 @@ function makeVscodeMock(state) {
       executeCommand: sinon.stub().resolves(),
     },
     languages: {
+      registerFoldingRangeProvider: () => ({ dispose() {} }),
       registerHoverProvider: () => ({ dispose() {} }),
       registerDocumentLinkProvider: () => ({ dispose() {} }),
       registerCodeLensProvider: () => ({ dispose() {} }),
