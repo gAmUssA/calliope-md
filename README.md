@@ -38,7 +38,7 @@ Calliope brings Ulysses-style hybrid WYSIWYG editing to VS Code. Write in Markdo
 | `` ```lang ``        | Dimmed fence markers, preserved syntax |
 | `![alt](img)`        | Inline thumbnail preview (200px)       |
 | `- item` / `1. item` | Styled bullets (•) and numbers         |
-| `---`/YAML/`---`     | Dimmed frontmatter block               |
+| `---`/YAML/`---` or `+++`/TOML/`+++` | Dimmed frontmatter block |
 | `` ```mermaid ``     | Inline diagram (SVG or ASCII art)      |
 
 ### Three-State Visibility
@@ -87,7 +87,7 @@ code --install-extension calliope-md-0.4.3.vsix
 | `calliope.renderCodeBlocks`      | `true`  | Style fenced code block delimiters                |
 | `calliope.renderImages`          | `false` | Render inline image previews (opt-in — resolves files from disk and fetches remote URLs) |
 | `calliope.renderLists`           | `true`  | Render list markers with bullet styling           |
-| `calliope.renderMetadata`        | `true`  | Dim YAML frontmatter blocks                       |
+| `calliope.renderMetadata`        | `true`  | Dim YAML and TOML frontmatter blocks                       |
 | `calliope.renderTables`          | `false` | **Experimental.** Render tables with styled headers, hidden pipes and alignment indicators |
 | `calliope.codeBlockCopyButton`   | `true`  | Show a "Copy code" link when hovering a fenced code block |
 | `calliope.renderMermaidDiagrams` | `false` | **[EXPERIMENTAL]** Render mermaid diagrams inline |

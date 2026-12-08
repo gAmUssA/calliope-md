@@ -5,6 +5,17 @@ All notable changes to the Calliope extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-12-07
+
+### Added
+
+- Dim TOML frontmatter enclosed by matching `+++` lines using the existing `calliope.renderMetadata` setting and cursor visibility behavior. Closes [#4](https://github.com/gAmUssA/calliope-md/issues/4).
+
+### Fixed
+
+- Preserve YAML and TOML metadata during One Sentence Per Line formatting, including body text immediately after the closing delimiter.
+- Keep Markdown-looking metadata out of the Markdown AST so images, lists, tables and code inside frontmatter cannot produce body decorations. Require a complete opening delimiter line and preserve source positions for LF and CRLF documents. See [ADR-0022](docs/adr/0022-share-yaml-and-toml-frontmatter-detection.md).
+
 ## [0.10.1] - 2026-12-07
 
 ### Build

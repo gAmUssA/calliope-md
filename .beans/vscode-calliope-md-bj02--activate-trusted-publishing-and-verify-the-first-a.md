@@ -5,16 +5,16 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-08T03:40:24Z
-updated_at: 2026-12-08T04:14:34Z
+updated_at: 2026-12-08T04:23:13Z
 ---
 
 The local dependency/publishing change prepares 0.10.1 and .github/workflows/publish.yml; account-side activation and a real GitHub run are still required. See docs/publishing.md and ADR-0020.
 
-- [ ] Merge the prepared change through a PR and verify GitHub checks
+- [x] Merge the prepared change through a PR and verify GitHub checks
 - [x] Create the marketplace GitHub environment restricted to branch main
 - [x] Register Marketplace trust for gAmUssA/calliope-md, publish.yml, environment marketplace
-- [ ] Register Open VSX trust for vikgamov.calliope-md using the same workflow identity
-- [ ] Dispatch validation-only and smoke-test its VSIX in VS Code
+- [x] Register Open VSX trust for vikgamov.calliope-md using the same workflow identity
+- [x] Dispatch validation-only workflow; smoke-test the 0.11.0 release VSIX in VS Code
 - [ ] Publish the selected registries and verify the exact release version
 - [ ] Remove obsolete publishing credentials after successful OIDC publication
 
@@ -34,3 +34,7 @@ Marketplace environment created with a single main branch deployment policy. PR 
 PR #7 merged with a clean policy verdict and 143 passing tests. Rebased PR #6 onto that setup, preserving both ADRs and all VSIX exclusions. The reviewer now evaluates the publishing migration.
 
 The policy reviewer found the refreshed lockfile missing required .gitattributes metadata. Added linguist-generated=true and merge=ours, verified with git check-attr, and excluded .gitattributes from the VSIX. A clean re-review is required before merging.
+
+PRs #7 and #6 merged. Main CI 47985347802 and validation-only workflow 47985400401 passed at 75b0814; both publishing jobs were skipped. User now authorizes implementing #4 and publishing both registries, and confirms Open VSX trusted publishing is registered. Release target advances to 0.11.0 for the new feature.
+
+The 0.11.0 packaged extension passed real VS Code extension-host activation, formatting, and rendering-toggle smoke checks. GitHub has no obsolete publishing secrets (only CODEX_AUTH_JSON); revocation of any old issuer-side PAT remains account-owner work.
