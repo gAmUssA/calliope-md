@@ -126,6 +126,11 @@ Calliope preserves:
 
 Issues and PRs welcome at [GitHub](https://github.com/gAmUssA/calliope-md).
 
+Run `npm ci` and `npm test` to validate changes. The policy-review command tests
+also require Bash and jq, which are available on the GitHub Ubuntu runner.
+Same-repository pull requests receive an automated Codex policy review; see
+[ADR-0021](docs/adr/0021-review-pull-requests-with-codex-policy.md).
+
 ## License
 
 MIT

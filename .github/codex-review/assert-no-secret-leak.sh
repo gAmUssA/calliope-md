@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Refuse to let the Codex review output carry the subscription credential.
+#
+# A pull request can edit the reviewed rules/ or the review prompt to try to
+# make Codex echo the token from ~/.codex/auth.json into its review output.
+# This fails the run — before the verdict is posted — if any secret string from
+# the auth file appears verbatim in the review output. (A collaborator editing
+# the workflow itself is out of scope: same-repo PRs require write access, which
+# GitHub already treats as trusted.)
+#
+# Usage: assert-no-secret-leak.sh <auth-json> <review-output-json>
+# Exit:  0 clean; 1 the output contains credential material; 2 arg/tool error
+#        or a missing input (no verdict reachable).
+
+set -euo pipefail
+
+if ! command -v jq >/dev/null 2>&1; then
+  echo "error: jq is not installed; install with 'brew install jq' (macOS) or 'apt install jq' (Debian/Ubuntu) and re-run" >&2
+  exit 2
+fi
+
+main() {
+  if [[ $# -ne 2 ]]; then
+    echo "usage: $0 <auth-json> <review-output-json>" >&2
+    exit 2
+  fi
+  local auth="$1" out="$2"
+  # A missing input means no verdict can be reached: fail closed, never clean.
+  local f
+  for f in "$auth" "$out"; do
+    [[ -f "$f" ]] || { echo "error: ${f} not found — cannot verify the review output is credential-free; check the auth-seed and review steps' logs" >&2; exit 2; }
+  done
+
+  local tokens out_contents
+  tokens=$(jq -r '.. | strings' "$auth") \
+    || { echo "error: could not parse ${auth} as JSON to extract secret strings" >&2; exit 2; }
+  # Scan decoded strings and keys as well as raw text to catch JSON escapes.
+  # Invalid JSON fails closed.
+  local decoded
+  decoded=$(jq -r '(.. | strings), (.. | objects | keys_unsorted[])' "$out") \
+    || { echo "error: could not parse ${out} as JSON — cannot verify the decoded review output is credential-free; failing closed" >&2; exit 2; }
+  local raw
+  raw=$(cat "$out") \
+    || { echo "error: could not read ${out} — cannot verify the review output is credential-free; failing closed" >&2; exit 2; }
+  out_contents="${raw}"$'\n'"${decoded}"
+
+  # Treat every auth string of at least 16 characters as secret material.
+  # Exclude short values so ordinary review prose does not trigger the guard.
+  # A here-string preserves grep's exit status without producer SIGPIPEs.
+  # Treat 0 as a leak, 1 as clean, and any other status as a failed check.
+  local s grc
+  while IFS= read -r s; do
+    (( ${#s} >= 16 )) || continue
+    grc=0
+    grep -qF -- "$s" <<< "$out_contents" || grc=$?
+    case "$grc" in
+      0) echo "SECURITY: review output contains credential material from ${auth} — refusing to post" >&2; exit 1 ;;
+      1) ;;  # no match: clean, keep scanning
+      *) echo "error: grep failed (rc=${grc}) scanning the review output — cannot verify the output is credential-free; failing closed" >&2; exit 2 ;;
+    esac
+  done <<< "$tokens"
+}
+
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+  main "$@"
+fi
