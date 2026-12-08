@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-08T03:40:24Z
-updated_at: 2026-12-08T03:50:47Z
+updated_at: 2026-12-08T03:56:14Z
 ---
 
 The local dependency/publishing change prepares 0.10.1 and .github/workflows/publish.yml; account-side activation and a real GitHub run are still required. See docs/publishing.md and ADR-0020.
@@ -21,3 +21,12 @@ The local dependency/publishing change prepares 0.10.1 and .github/workflows/pub
 Local proof: 128 tests, type checking, packaging on Node 22 and actionlint passed. A local run cannot validate the registry trust exchange.
 
 User confirmed creating the Marketplace trust registration. This stage configures GitHub, ships the workflow and validates it without publishing.
+
+User requested installing the policy reviewer before merging PR #6.
+
+- [ ] Install and configure the Codex policy reviewer
+- [ ] Obtain its review verdict on PR #6
+
+PR #6 CI and validation-only packaging passed at 95bb8ba. The downloaded VSIX contains 0.10.1 and eight expected files; both publishing jobs were skipped.
+
+Marketplace environment created with a single main branch deployment policy. PR #6 is open with CI and packaging checks green. The user selected installing the policy reviewer instead of a CI-only merge exception; onboarding is isolated in PR #7, tracked by vscode-calliope-md-1sfx. CODEX_AUTH_JSON is configured and the first reviewer run is in progress.
