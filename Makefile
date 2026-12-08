@@ -1,4 +1,4 @@
-.PHONY: all build watch clean package install icon publish publish-ovsx publish-all help bump-patch bump-minor bump-major
+.PHONY: all build watch clean package install icon publish publish-vscode publish-ovsx publish-all help bump-patch bump-minor bump-major
 
 # Default target
 all: build
@@ -37,14 +37,7 @@ icon: images/icon-source.png
 
 # Package the extension as .vsix
 package: build icon
-	@if ! command -v vsce >/dev/null 2>&1; then \
-		echo "Installing vsce..."; \
-		npm install -g @vscode/vsce; \
-	fi
-	vsce package
-
-# Get the current .vsix filename
-VSIX_FILE = $(shell ls -t *.vsix 2>/dev/null | head -1)
+	npm run package
 
 # ============================================
 # Version Bumping
@@ -69,49 +62,24 @@ bump-major:
 # VS Code Marketplace
 # ============================================
 
-# Publish to VS Code Marketplace (requires VSCE_PAT env var or prior login)
-publish-vscode: package
-	@if ! command -v vsce >/dev/null 2>&1; then \
-		echo "Installing vsce..."; \
-		npm install -g @vscode/vsce; \
-	fi
-	vsce publish
-
-# Publish with specific version bump
-publish-vscode-patch: build icon
-	vsce publish patch
-
-publish-vscode-minor: build icon
-	vsce publish minor
-
-publish-vscode-major: build icon
-	vsce publish major
+# Publishes the version committed to main, using the registry trust policy.
+publish-vscode:
+	gh workflow run publish.yml --ref main -f publish=true -f registry=vscode
 
 # ============================================
 # Open VSX Registry
 # ============================================
 
-# Publish to Open VSX (requires OVSX_PAT env var)
-publish-ovsx: package
-	@if ! command -v ovsx >/dev/null 2>&1; then \
-		echo "Installing ovsx..."; \
-		npm install -g ovsx; \
-	fi
-	@if [ -z "$(OVSX_PAT)" ]; then \
-		echo "Error: OVSX_PAT environment variable not set"; \
-		echo "Get your token from: https://open-vsx.org/user-settings/tokens"; \
-		echo "Then run: export OVSX_PAT=your_token"; \
-		exit 1; \
-	fi
-	ovsx publish $(VSIX_FILE) -p $(OVSX_PAT)
+publish-ovsx:
+	gh workflow run publish.yml --ref main -f publish=true -f registry=openvsx
 
 # ============================================
 # Publish to Both Marketplaces
 # ============================================
 
 # Publish to both VS Code Marketplace and Open VSX
-publish-all: publish-vscode publish-ovsx
-	@echo "Published to both VS Code Marketplace and Open VSX!"
+publish-all:
+	gh workflow run publish.yml --ref main -f publish=true -f registry=both
 
 # Alias for backwards compatibility
 publish: publish-vscode
@@ -157,21 +125,19 @@ help:
 	@echo "  make bump-major    - Bump major version (x.0.0)"
 	@echo ""
 	@echo "Publishing - VS Code Marketplace:"
-	@echo "  make publish-vscode          - Publish to VS Code Marketplace"
-	@echo "  make publish-vscode-patch    - Publish with patch version bump"
-	@echo "  make publish-vscode-minor    - Publish with minor version bump"
-	@echo "  make publish-vscode-major    - Publish with major version bump"
+	@echo "  make publish-vscode          - Dispatch trusted publishing from main"
 	@echo ""
 	@echo "Publishing - Open VSX:"
-	@echo "  make publish-ovsx            - Publish to Open VSX Registry"
-	@echo "                                 (requires OVSX_PAT env var)"
+	@echo "  make publish-ovsx            - Dispatch Open VSX publishing from main"
 	@echo ""
 	@echo "Publishing - Both:"
 	@echo "  make publish-all             - Publish to both marketplaces"
 	@echo ""
-	@echo "Environment Variables:"
-	@echo "  VSCE_PAT  - VS Code Marketplace token (or use 'vsce login')"
-	@echo "  OVSX_PAT  - Open VSX token (https://open-vsx.org/user-settings/tokens)"
+	@echo "Publishing setup:"
+	@echo "  Requires authenticated gh CLI and registry trust registrations."
+	@echo "  Bump and merge the version first; publish commands use main."
+	@echo "  Commands dispatch a workflow; watch its result in GitHub Actions."
+	@echo "  See docs/publishing.md for setup, validation and recovery."
 	@echo ""
 	@echo "Icon Generation (requires one of):"
 	@echo "  brew install librsvg         # rsvg-convert"

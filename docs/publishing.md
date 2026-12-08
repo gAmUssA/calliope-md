@@ -1,0 +1,119 @@
+# Publish Calliope with GitHub Actions
+
+Calliope's release workflow is `.github/workflows/publish.yml`. It installs the
+lockfile, type-checks, runs tests and packages one VSIX. Separate publishing jobs
+upload that artifact to Visual Studio Marketplace and Open VSX. Pull requests and
+manual runs with `publish=false` only validate and retain the VSIX for 14 days.
+Publishing runs only for an explicit dispatch from `main`.
+
+## Why replace the local publish commands?
+
+Microsoft says global Azure DevOps PATs retired on December 1, 2026. Its recommended
+GitHub Actions flow uses trusted publishing: Marketplace exchanges GitHub's OIDC
+identity for a short-lived publishing credential. `vsce publish --oidc` performs
+the exchange; no `VSCE_PAT` secret or Azure app registration is needed for this
+flow. Azure Pipelines with Entra ID is an alternative, but Calliope already uses
+GitHub Actions. See [Microsoft's publishing guide](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)
+and its [source](https://github.com/microsoft/vscode-docs/blob/main/api/working-with-extensions/publishing-extension.md).
+
+## One-time account setup
+
+Merge the workflow before attempting to dispatch it from `main`.
+
+In [GitHub Environments](https://github.com/gAmUssA/calliope-md/settings/environments),
+create `marketplace`. Under deployment branches and tags, choose selected branches
+and tags and allow **branch `main` only**. This binds registry access to the release
+branch as well as the workflow's own conditions.
+
+In [Marketplace publisher management](https://marketplace.visualstudio.com/manage),
+open publisher `vikgamov`, select **Trusted Publishing**, then **Create**:
+
+| Field | Value |
+|---|---|
+| Policy name | `Calliope GitHub release` |
+| Repository owner | `gAmUssA` |
+| Repository | `calliope-md` |
+| Workflow | `publish.yml` |
+| Environment | `marketplace` |
+
+The workflow grants `id-token: write` only to publishing jobs. Copy the workflow
+filename and environment exactly; renaming either requires updating the policy.
+
+For Open VSX, open [Trusted Publishers](https://open-vsx.org/user-settings/trusted-publishers),
+choose namespace `vikgamov`, extension `calliope-md`, and provider GitHub Actions.
+Use the same owner, repository, workflow filename and environment from the table.
+Registration requires namespace ownership, a signed publisher agreement and an
+existing active extension. Calliope already had an active 0.10.0 version when this
+workflow was prepared; account permissions still need checking in the UI.
+The CLI uses `--trusted-publishing`; do not provide `OVSX_PAT`, which takes
+precedence over OIDC. See [Open VSX trusted publishing](https://github.com/eclipse-openvsx/openvsx/wiki/Trusted-Publishing).
+
+Both registrations are account-side configuration. Committing this workflow does
+not create them. There are no required publishing secrets in this workflow.
+
+## Validate, then publish
+
+Use Node 22.12 or newer for local tooling; CI uses Node 22. The extension still
+supports VS Code 1.96.0, so its API and Node type definitions stay on that baseline.
+
+```sh
+npm ci
+npx --no-install tsc --noEmit
+npm test
+npm run package
+```
+
+Once merged, run a validation-only build:
+
+```sh
+gh workflow run publish.yml --ref main -f publish=false
+```
+
+Open the resulting run in Actions and confirm the build succeeded and both publish
+jobs were skipped. Download `release-vsix` and smoke-test it in VS Code: activate
+on Markdown, edit headings and links, and enable Mermaid to check SVG and ASCII.
+
+Before a release, bump `package.json` and its lockfile together with
+`npm version patch --no-git-tag-version`, update CHANGELOG, and merge those changes.
+This dependency update already prepares **0.10.1**; do not bump it again just to
+use the new workflow. Confirm the version is unused on each selected registry.
+
+After registering Marketplace trust, the first publish can target it alone:
+
+```sh
+gh workflow run publish.yml --ref main -f publish=true -f registry=vscode
+```
+
+After both registrations are ready, choose `registry=both`. The Makefile shortcuts
+are `make publish-vscode`, `make publish-ovsx`, and `make publish-all`. They dispatch
+the version on remote `main`, not local edits, and return before publishing finishes.
+The old combined bump-and-publish targets are removed: version changes go through
+review first.
+
+## Verify and recover
+
+Watch the specific dispatched run and verify its commit before treating it as a
+release. Confirm the new version on [Marketplace](https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md)
+and, when selected, [Open VSX](https://open-vsx.org/extension/vikgamov/calliope-md).
+
+If one registry fails, use **Re-run failed jobs** on that same run within the
+artifact retention window. It reuses the original VSIX while leaving the successful
+publish job alone. A new dispatch rebuilds from current `main`; it is not an
+artifact-preserving retry. Duplicate-version failures are surfaced, not silently
+skipped.
+
+For an authentication failure, compare the registered owner, repository, filename
+and environment against the table, and confirm the publishing job received
+`id-token: write`. Do not fall back to a retired PAT. After a successful OIDC
+release, remove obsolete publishing secrets and revoke unused tokens in their
+issuer account. Correct a defective release with a new patch version.
+
+## Dependency maintenance
+
+Dependabot checks npm dependencies and GitHub Actions weekly. VS Code and Node
+types require a deliberate baseline change. Mermaid 1.x removes the CommonJS
+export used by ADR-0018; its migration and TypeScript 7 are separate work.
+With CI's npm 10, five moderate audit findings remain in development-only
+glob/minimatch paths through Mocha, vsce and ovsx; the production audit is clean.
+These are tracked in bean
+`vscode-calliope-md-3bcs`, rather than forcing incompatible transitive versions.

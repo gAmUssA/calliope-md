@@ -131,6 +131,9 @@ also require Bash and jq, which are available on the GitHub Ubuntu runner.
 Same-repository pull requests receive an automated Codex policy review; see
 [ADR-0021](docs/adr/0021-review-pull-requests-with-codex-policy.md).
 
+For development requirements, release validation, and publishing without personal
+access tokens, see the [publishing runbook](docs/publishing.md).
+
 ## License
 
 MIT

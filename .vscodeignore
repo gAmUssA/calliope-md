@@ -4,6 +4,7 @@
 src/**
 node_modules/**
 .gitignore
+.gitattributes
 tsconfig.json
 **/*.ts
 **/*.map
