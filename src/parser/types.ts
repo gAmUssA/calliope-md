@@ -49,11 +49,12 @@ export interface InlineCodeElement extends ParsedElement {
 
 export interface LinkElement extends ParsedElement {
   type: 'link';
+  syntax?: 'markdown' | 'wiki';
   url: string;
   textRange: SourceRange;         // The link text
-  openBracketRange: SourceRange;  // [
-  closeBracketRange: SourceRange; // ]
-  urlPartRange: SourceRange;      // (url)
+  openBracketRange: SourceRange;  // Syntax before the label, including a Wikilink target/alias separator
+  closeBracketRange: SourceRange; // Syntax after the label
+  urlPartRange: SourceRange;      // (url), or an empty range for Wikilinks
 }
 
 // Phase 2 Elements

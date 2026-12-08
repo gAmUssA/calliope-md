@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm';
 import { visit, SKIP } from 'unist-util-visit';
 import type { Node, Parent } from 'unist';
 import { detectFrontmatter, maskFrontmatter } from './frontmatter';
+import { parseWikiLinks, type OffsetRange } from './wikiLinks';
 import type {
   ParsedDocument,
   HeaderElement,
@@ -50,13 +51,22 @@ export function parseMarkdown(text: string): ParsedDocument {
     metadata.push(frontmatter);
   }
 
-  const tree = parser.parse(maskFrontmatter(text, frontmatter)) as MdastNode;
+  const markdownText = maskFrontmatter(text, frontmatter);
+  const tree = parser.parse(markdownText) as MdastNode;
+  const excluded: OffsetRange[] = [];
+  visit(tree, (node: MdastNode) => {
+    if (node.position && ['code', 'inlineCode', 'html', 'link', 'linkReference', 'image', 'imageReference', 'definition'].includes(node.type)) {
+      excluded.push({ start: node.position.start.offset, end: node.position.end.offset });
+      return SKIP;
+    }
+  });
+  const wikiLinks = parseWikiLinks(markdownText, excluded);
 
   const headers: HeaderElement[] = [];
   const emphasis: EmphasisElement[] = [];
   const taskLists: TaskListElement[] = [];
   const inlineCodes: InlineCodeElement[] = [];
-  const links: LinkElement[] = [];
+  const links: LinkElement[] = [...wikiLinks];
   const blockquotes: BlockquoteElement[] = [];
   const horizontalRules: HorizontalRuleElement[] = [];
   const fencedCodes: FencedCodeElement[] = [];
@@ -71,6 +81,7 @@ export function parseMarkdown(text: string): ParsedDocument {
 
   visit(tree, (node: MdastNode, _index, parent: Parent | undefined) => {
     if (!node.position) return;
+    if (wikiLinks.some(link => node.position!.start.offset >= link.range.start.offset && node.position!.end.offset <= link.range.end.offset)) return SKIP;
 
     switch (node.type) {
       case 'heading':
@@ -121,7 +132,7 @@ export function parseMarkdown(text: string): ParsedDocument {
     emphasis,
     taskLists,
     inlineCodes,
-    links,
+    links: links.sort((a, b) => a.range.start.offset - b.range.start.offset),
     blockquotes,
     horizontalRules,
     fencedCodes,

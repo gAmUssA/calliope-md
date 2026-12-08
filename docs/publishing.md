@@ -75,8 +75,8 @@ on Markdown, edit headings and links, and enable Mermaid to check SVG and ASCII.
 
 Before a release, bump `package.json` and its lockfile together with
 `npm version patch --no-git-tag-version`, update CHANGELOG, and merge those changes.
-The TOML frontmatter release prepares **0.11.0**, including the dependency and
-publishing changes from 0.10.1; do not bump it again just to use the workflow. Confirm the version is unused on each selected registry.
+The release version is recorded in `package.json` and its lockfile. Do not bump
+it again just to dispatch the workflow. Confirm it is unused on each selected registry.
 
 After registering Marketplace trust, the first publish can target it alone:
 

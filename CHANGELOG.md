@@ -5,6 +5,13 @@ All notable changes to the Calliope extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-08
+
+### Added
+
+- Support basic `[[note]]` and `[[note|Label]]` Wikilinks with hidden syntax, cursor-aware visibility, plain-text target hovers and Ctrl/Cmd-click navigation. Resolve Markdown files relative to the document or workspace root, preferring exact names and then unique case-insensitive matches. Closes [#5](https://github.com/gAmUssA/calliope-md/issues/5). See [ADR-0025](docs/adr/0025-render-and-resolve-basic-wikilinks.md).
+- Preserve Wikilink note names and aliases during One Sentence Per Line formatting. Keep code, frontmatter, HTML, existing Markdown links and embeds outside Wikilink parsing.
+
 ## [0.11.2] - 2026-12-08
 
 ### Build
