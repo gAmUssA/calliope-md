@@ -118,8 +118,8 @@ issuer account. Correct a defective release with a new patch version.
 ## Dependency maintenance
 
 Dependabot checks npm dependencies and GitHub Actions weekly. VS Code and Node
-types require a deliberate baseline change. Mermaid 1.x removes the CommonJS
-export used by ADR-0018; its migration is separate work. TypeScript 7 now checks
+types require a deliberate baseline change. Mermaid 1.x is bundled from its ESM
+entry for both render modes (ADR-0024). TypeScript 7 now checks
 types with explicit Node globals; esbuild still creates the CommonJS bundle.
 With CI's npm 10, five moderate audit findings remain in development-only
 glob/minimatch paths through Mocha, vsce and ovsx; the production audit is clean.

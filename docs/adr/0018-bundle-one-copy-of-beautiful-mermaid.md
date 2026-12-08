@@ -1,6 +1,6 @@
 # 18. Load beautiful-mermaid through a single specifier and minify on prepublish
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR-0024
 - **Date:** 2026-08-20
 
 ## Context
