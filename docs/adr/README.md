@@ -15,7 +15,7 @@ These were reconstructed from the `openspec/` change archive and verified agains
 | [0007](0007-mermaid-via-beautiful-mermaid-data-uris.md) | Render Mermaid diagrams with beautiful-mermaid as SVG data URIs | Superseded by 0009, reinstated by 0011; load mechanism by 0018 | 2026-02-02 |
 | [0008](0008-error-surfacing-policy.md) | Surface presentation-mode failures as notifications, keep render failures on the console | Accepted, render half superseded by 0017 | 2026-02-02 |
 | [0009](0009-mermaid-via-mermaid-js-in-a-webview.md) | Render Mermaid with upstream mermaid.js in a hidden webview | Superseded by 0011 | 2026-02-09 |
-| [0010](0010-detect-frontmatter-with-a-text-scan.md) | Detect YAML frontmatter with a text scan, not a remark plugin | Accepted | 2026-02-09 |
+| [0010](0010-detect-frontmatter-with-a-text-scan.md) | Detect YAML frontmatter with a text scan, not a remark plugin | Superseded by ADR-0022 | 2026-02-09 |
 | [0011](0011-revert-mermaid-to-beautiful-mermaid.md) | Revert Mermaid rendering to beautiful-mermaid data URIs | Accepted, amended by 0018 and 0019 | 2026-02-09 |
 | [0012](0012-heading-sizes-in-em-via-textdecoration.md) | Size headings in em units through the textDecoration CSS hack | Accepted | 2026-02-12 |
 | [0013](0013-inline-gfm-tables-without-width-collapsing.md) | Render GFM tables inline with per-row visibility and no width-collapsing decorations | Accepted, superseded in part by 0014 | 2026-02-17 |
@@ -27,6 +27,7 @@ These were reconstructed from the `openspec/` change archive and verified agains
 | [0018](0018-bundle-one-copy-of-beautiful-mermaid.md) | Load beautiful-mermaid through a single specifier and minify on prepublish | Accepted | 2026-08-20 |
 | [0020](0020-publish-with-github-actions-trusted-identity.md) | Publish one VSIX through GitHub Actions trusted identity | Accepted | 2026-12-07 |
 | [0021](0021-review-pull-requests-with-codex-policy.md) | Review pull requests against coding-policy with Codex | Accepted | 2026-12-07 |
+| [0022](0022-share-yaml-and-toml-frontmatter-detection.md) | Share YAML and TOML frontmatter detection | Accepted | 2026-12-07 |
 
 ## Threads worth following
 

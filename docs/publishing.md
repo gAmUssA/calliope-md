@@ -75,8 +75,8 @@ on Markdown, edit headings and links, and enable Mermaid to check SVG and ASCII.
 
 Before a release, bump `package.json` and its lockfile together with
 `npm version patch --no-git-tag-version`, update CHANGELOG, and merge those changes.
-This dependency update already prepares **0.10.1**; do not bump it again just to
-use the new workflow. Confirm the version is unused on each selected registry.
+The TOML frontmatter release prepares **0.11.0**, including the dependency and
+publishing changes from 0.10.1; do not bump it again just to use the workflow. Confirm the version is unused on each selected registry.
 
 After registering Marketplace trust, the first publish can target it alone:
 
@@ -104,7 +104,14 @@ skipped.
 
 For an authentication failure, compare the registered owner, repository, filename
 and environment against the table, and confirm the publishing job received
-`id-token: write`. Do not fall back to a retired PAT. After a successful OIDC
+`id-token: write`. Open VSX compares the workflow path case-sensitively: enter
+the owner as **`gAmUssA`**, not `gamussa`, even though both spellings resolve on
+GitHub. A registration with the wrong capitalization can be saved but fails with
+"No trusted publisher matches the presented token." Recreate that registration
+with the exact spelling, then re-run only the failed job. See the
+[Open VSX identity matcher](https://github.com/eclipse-openvsx/openvsx/blob/main/server/src/main/java/org/eclipse/openvsx/trustedpublishing/github/GitHubTrustedPublishingProviderSupport.java).
+
+Do not fall back to a retired PAT. After a successful OIDC
 release, remove obsolete publishing secrets and revoke unused tokens in their
 issuer account. Correct a defective release with a new patch version.
 
