@@ -1,0 +1,10 @@
+schemaVersion: 13
+agents:
+    - claude-code
+    - codex
+    - copilot
+    - cursor
+freshness: none
+dependencies:
+    - source: github:gamussa/coding-policy
+      requested: latest
