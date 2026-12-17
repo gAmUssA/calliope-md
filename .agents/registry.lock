@@ -3,11 +3,11 @@ dependencies:
     - source: github:gamussa/coding-policy
       requested: latest
       kind: release
-      releaseId: 484393664
-      tag: v3.21.0
-      commit: 1dfd852a80ddd1ccd61cbeb0929621d1488326b2
-      packageVersion: 3.21.0
-      contentHash: sha256:6445fa79b9f9d77ca1218fb98f0c21bef5881c70b1648dce1c68a2c72686bed7
+      releaseId: 486800335
+      tag: v4.1.0
+      commit: d3ae299879608e7aac922f6d63cc822799362089
+      packageVersion: 4.1.0
+      contentHash: sha256:b49456220156e429e464e047d8a8c0aa44d2abfe6dd0d26f048ffc4140b6065f
 realization:
     schemaVersion: 1
     targets:
@@ -55,12 +55,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:4a3f15bde6cb7ccf06d3040cfc077edc98785023ef52cbde4606ce80ee8937a3
+              managedHash: sha256:c00d0753629bb6cfe0586b4e659ec048660baf3f66663064f63f96804d678dcb
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/SKILL.md
           excluded: true
           mode: 420
-          outputHash: sha256:4a3f15bde6cb7ccf06d3040cfc077edc98785023ef52cbde4606ce80ee8937a3
+          outputHash: sha256:c00d0753629bb6cfe0586b4e659ec048660baf3f66663064f63f96804d678dcb
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__onboard-repo/SKILL.md
         - entries:
@@ -81,12 +81,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:446c0eb8211ce300564d872a4d60bb8f630daf09054ec6cce0637162fe9cb475
+              managedHash: sha256:7dc5a1dc3d2b58b307d429792e46bdf4e5e67316a27dddd74e362167d90be3b6
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/references/rules/context-artifacts.md
           excluded: true
           mode: 420
-          outputHash: sha256:446c0eb8211ce300564d872a4d60bb8f630daf09054ec6cce0637162fe9cb475
+          outputHash: sha256:7dc5a1dc3d2b58b307d429792e46bdf4e5e67316a27dddd74e362167d90be3b6
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__onboard-repo/references/rules/context-artifacts.md
         - entries:
@@ -94,12 +94,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:066ed957d0787fbb5ef8890490cbbae84f1ef89d2960b119789d667e856192b7
+              managedHash: sha256:5dfd666112669b804efc386e1020da9daa1237edb1e100be0370a2c5a3a3a6ae
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/references/rules/skill-authoring.md
           excluded: true
           mode: 420
-          outputHash: sha256:066ed957d0787fbb5ef8890490cbbae84f1ef89d2960b119789d667e856192b7
+          outputHash: sha256:5dfd666112669b804efc386e1020da9daa1237edb1e100be0370a2c5a3a3a6ae
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__onboard-repo/references/rules/skill-authoring.md
         - entries:
@@ -120,12 +120,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:5afd0711616028e013866e44919bdcd85c68bf67cc367f4f2c23f0e155b52bd7
+              managedHash: sha256:cbe78ecadf5d2e581c428861829c0e968260887c640632028c0881f97136ea83
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/setup.sh
           excluded: true
           mode: 493
-          outputHash: sha256:5afd0711616028e013866e44919bdcd85c68bf67cc367f4f2c23f0e155b52bd7
+          outputHash: sha256:cbe78ecadf5d2e581c428861829c0e968260887c640632028c0881f97136ea83
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__onboard-repo/setup.sh
         - entries:
@@ -224,6 +224,19 @@ realization:
               adapterVersion: 1.0.6
               artifactId: onboard-repo
               artifactKind: file
+              managedHash: sha256:d8930e2731b657cee5b708fb13f50fee8b9062a1b406508b9f423c135ecd58a3
+              source: github:gamussa/coding-policy
+              sourcePath: skills/onboard-repo/templates/rex-policy.md
+          excluded: true
+          mode: 420
+          outputHash: sha256:d8930e2731b657cee5b708fb13f50fee8b9062a1b406508b9f423c135ecd58a3
+          ownership: generated-only
+          path: .claude/skills/acr__gamussa__coding-policy__onboard-repo/templates/rex-policy.md
+        - entries:
+            - adapter: claude-code
+              adapterVersion: 1.0.6
+              artifactId: onboard-repo
+              artifactKind: file
               managedHash: sha256:2ceed74dcfa486226d30bc5579b78ba42ebc9fd379e3c8c315d660032a306c6f
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/templates/schema.json
@@ -232,19 +245,6 @@ realization:
           outputHash: sha256:2ceed74dcfa486226d30bc5579b78ba42ebc9fd379e3c8c315d660032a306c6f
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__onboard-repo/templates/schema.json
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
-              artifactId: onboard-repo
-              artifactKind: file
-              managedHash: sha256:c8e72ccaea3b2b65a697e4a186b70d3b5ba04b34aa886f3f95414906bcc9e29f
-              source: github:gamussa/coding-policy
-              sourcePath: skills/onboard-repo/tessl-hygiene.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:c8e72ccaea3b2b65a697e4a186b70d3b5ba04b34aa886f3f95414906bcc9e29f
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__onboard-repo/tessl-hygiene.sh
         - entries:
             - adapter: claude-code
               adapterVersion: 1.0.6
@@ -328,38 +328,25 @@ realization:
               adapterVersion: 1.0.6
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:0bee26199a093ab1c32c369a4caff76a3ceada49d530fb38c108d44d973d9869
+              managedHash: sha256:a6f94cabc41d006a97a3da2aac3fac656ddff9ed87ae7ceddebdb69b99df2d2b
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/tests/test_setup.sh
           excluded: true
           mode: 420
-          outputHash: sha256:0bee26199a093ab1c32c369a4caff76a3ceada49d530fb38c108d44d973d9869
+          outputHash: sha256:a6f94cabc41d006a97a3da2aac3fac656ddff9ed87ae7ceddebdb69b99df2d2b
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__onboard-repo/tests/test_setup.sh
         - entries:
             - adapter: claude-code
               adapterVersion: 1.0.6
-              artifactId: onboard-repo
-              artifactKind: file
-              managedHash: sha256:ede8448da1b2c3dd5f0fb796e977d32d7d1c1b4380dafab57f0ebced1ba37477
-              source: github:gamussa/coding-policy
-              sourcePath: skills/onboard-repo/tests/test_tessl_hygiene.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:ede8448da1b2c3dd5f0fb796e977d32d7d1c1b4380dafab57f0ebced1ba37477
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__onboard-repo/tests/test_tessl_hygiene.sh
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:21bf085e0aebf5ff699d009d9dfc04eb266a450d2bbdedce6488dce072857254
+              managedHash: sha256:24b890ed0d7afa433ec924093ea3521cac201a1ca405a9ae519b4b48354a5fb6
               source: github:gamussa/coding-policy
               sourcePath: skills/release/REVIEW_DETAILS.md
           excluded: true
           mode: 420
-          outputHash: sha256:21bf085e0aebf5ff699d009d9dfc04eb266a450d2bbdedce6488dce072857254
+          outputHash: sha256:24b890ed0d7afa433ec924093ea3521cac201a1ca405a9ae519b4b48354a5fb6
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/REVIEW_DETAILS.md
         - entries:
@@ -367,12 +354,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:5dced739e9f11d2a7776cb23cbede34729b34b075ae53c6e9775bc308bc41102
+              managedHash: sha256:d56622daaf35f0baa928f13770abc9648f173bc1fb6e0829672aa37e450f92c8
               source: github:gamussa/coding-policy
               sourcePath: skills/release/SKILL.md
           excluded: true
           mode: 420
-          outputHash: sha256:5dced739e9f11d2a7776cb23cbede34729b34b075ae53c6e9775bc308bc41102
+          outputHash: sha256:d56622daaf35f0baa928f13770abc9648f173bc1fb6e0829672aa37e450f92c8
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/SKILL.md
         - entries:
@@ -388,19 +375,6 @@ realization:
           outputHash: sha256:5d304b538c0fe449b1c6c97439422328a31e0e2b37c46d6e7d7ed4b8b9c9b014
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/assigned-version.sh
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:fcda912623298de986bf7eef63f03cd34fbf1ffda87879b37f70e6c57f0c3092
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/capture-registry-baseline.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:fcda912623298de986bf7eef63f03cd34fbf1ffda87879b37f70e6c57f0c3092
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__release/capture-registry-baseline.sh
         - entries:
             - adapter: claude-code
               adapterVersion: 1.0.6
@@ -445,12 +419,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:c20db2b9275b7d033778a57befcfdb7dc271b5b30a086bde25397fc86d7fbb21
+              managedHash: sha256:f17528bb55a3611ccc1b0f5acb76605de9f14bf4056c1b7931d6e6f16ee9f4c6
               source: github:gamussa/coding-policy
               sourcePath: skills/release/poll-pr-reviews.sh
           excluded: true
           mode: 493
-          outputHash: sha256:c20db2b9275b7d033778a57befcfdb7dc271b5b30a086bde25397fc86d7fbb21
+          outputHash: sha256:f17528bb55a3611ccc1b0f5acb76605de9f14bf4056c1b7931d6e6f16ee9f4c6
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/poll-pr-reviews.sh
         - entries:
@@ -471,14 +445,27 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:3ca0e8727b4a62a864373280b6845984edc060dfa02d4badc3ed63c249b209b2
+              managedHash: sha256:d71270357ae907a0727c0295c54f938aa80e3f34f56b26ec4f50617491f29eb7
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/ci-safety-details.md
           excluded: true
           mode: 420
-          outputHash: sha256:3ca0e8727b4a62a864373280b6845984edc060dfa02d4badc3ed63c249b209b2
+          outputHash: sha256:d71270357ae907a0727c0295c54f938aa80e3f34f56b26ec4f50617491f29eb7
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/references/ci-safety-details.md
+        - entries:
+            - adapter: claude-code
+              adapterVersion: 1.0.6
+              artifactId: release
+              artifactKind: file
+              managedHash: sha256:9b5bd05d8266c9b7e5eb093a7ddf6294a53f8340bc719e03f1a6999ecaf94a79
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/references/rex-review.md
+          excluded: true
+          mode: 420
+          outputHash: sha256:9b5bd05d8266c9b7e5eb093a7ddf6294a53f8340bc719e03f1a6999ecaf94a79
+          ownership: generated-only
+          path: .claude/skills/acr__gamussa__coding-policy__release/references/rex-review.md
         - entries:
             - adapter: claude-code
               adapterVersion: 1.0.6
@@ -523,12 +510,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:77c3a54be55dc7bb777c97ca131401b1ef67f9509026e13bd03bbf4c5541ea89
+              managedHash: sha256:f317b945bb8a85267b0a4758d911391d39a4595df95f44464bad489a3cca0ffe
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/rules/ci-safety.md
           excluded: true
           mode: 420
-          outputHash: sha256:77c3a54be55dc7bb777c97ca131401b1ef67f9509026e13bd03bbf4c5541ea89
+          outputHash: sha256:f317b945bb8a85267b0a4758d911391d39a4595df95f44464bad489a3cca0ffe
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/references/rules/ci-safety.md
         - entries:
@@ -601,12 +588,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:0f0195ba8289bc774e0639fcd76a7ea8c294d699c4c0ac2b18b32d0f50914e9a
+              managedHash: sha256:10c7f96ddd9045eb25d5621764ccd39d9b81bb5a6a953bf8a5fca956ed7b3ab4
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/rules/dependency-management.md
           excluded: true
           mode: 420
-          outputHash: sha256:0f0195ba8289bc774e0639fcd76a7ea8c294d699c4c0ac2b18b32d0f50914e9a
+          outputHash: sha256:10c7f96ddd9045eb25d5621764ccd39d9b81bb5a6a953bf8a5fca956ed7b3ab4
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/references/rules/dependency-management.md
         - entries:
@@ -796,12 +783,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:a52a1a0e1e0f3d8b16e8ff1f5ee2d050fcb7909d6b6e48dece535d799a1e7d4d
+              managedHash: sha256:d0079e4097fb4aa53b6eefc2c31cabe76b2320bef84753ef76552933f83a0d80
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/rules/testing-standards.md
           excluded: true
           mode: 420
-          outputHash: sha256:a52a1a0e1e0f3d8b16e8ff1f5ee2d050fcb7909d6b6e48dece535d799a1e7d4d
+          outputHash: sha256:d0079e4097fb4aa53b6eefc2c31cabe76b2320bef84753ef76552933f83a0d80
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/references/rules/testing-standards.md
         - entries:
@@ -835,19 +822,6 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:d41dedcc1a3ed636b33a2f07a70f007af9dd61f193f6106e22ffedf0a552ed27
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/registry-version.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:d41dedcc1a3ed636b33a2f07a70f007af9dd61f193f6106e22ffedf0a552ed27
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__release/registry-version.sh
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
-              artifactId: release
-              artifactKind: file
               managedHash: sha256:2440eb1276d900cf12fd97d2ec790dbbd7dc864d7f1af1f92da9e8ad0ede337b
               source: github:gamussa/coding-policy
               sourcePath: skills/release/resolve-publish-run.sh
@@ -874,6 +848,19 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
+              managedHash: sha256:2bbbee986d2c9e790c85e08e821c225be2558dfc6630ada701a6b8bd66172d1f
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/rex-review.py
+          excluded: true
+          mode: 493
+          outputHash: sha256:2bbbee986d2c9e790c85e08e821c225be2558dfc6630ada701a6b8bd66172d1f
+          ownership: generated-only
+          path: .claude/skills/acr__gamussa__coding-policy__release/rex-review.py
+        - entries:
+            - adapter: claude-code
+              adapterVersion: 1.0.6
+              artifactId: release
+              artifactKind: file
               managedHash: sha256:89cdc2ec7e8ddb6760a6876ce4212df64e26a139a4b506445eb7f278b733fe9d
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/gh_pin_gate.sh
@@ -895,19 +882,6 @@ realization:
           outputHash: sha256:d4b1d35987b32eb2b8cb97b503adfc8d1d5d8acc8d7833cf1807ace03ab618e1
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_assigned_version.sh
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:0e700c9876c82b4bc3f775c6ab1dac23110035311b02cd58a26e398578af8886
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_capture_registry_baseline.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:0e700c9876c82b4bc3f775c6ab1dac23110035311b02cd58a26e398578af8886
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_capture_registry_baseline.sh
         - entries:
             - adapter: claude-code
               adapterVersion: 1.0.6
@@ -952,12 +926,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:521b6e3ff571c5737f4f73c52c80fc8334ac424af0844da54bbd9a7e8f789e39
+              managedHash: sha256:f88ba8cb64e10e8a07508876b0556d59bd026d4df6b70a53c8e66a055ce2bdd1
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/test_poll_pr_reviews.sh
           excluded: true
           mode: 493
-          outputHash: sha256:521b6e3ff571c5737f4f73c52c80fc8334ac424af0844da54bbd9a7e8f789e39
+          outputHash: sha256:f88ba8cb64e10e8a07508876b0556d59bd026d4df6b70a53c8e66a055ce2bdd1
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_poll_pr_reviews.sh
         - entries:
@@ -978,19 +952,6 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:24203c31522d20ae3366cef8773b5cd0a947a058d5ca930ef6c7883e3ad13c60
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_registry_version.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:24203c31522d20ae3366cef8773b5cd0a947a058d5ca930ef6c7883e3ad13c60
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_registry_version.sh
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
-              artifactId: release
-              artifactKind: file
               managedHash: sha256:149be94f0f3bd79abca904e0ad2a2dadaf9a13c8c04326c201020efa7fdd9e0c
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/test_resolve_publish_run.sh
@@ -1004,14 +965,40 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:1f56dc80ef11e5366d6f15db33622767763078180dd844fd51b4d54b925a8fde
+              managedHash: sha256:8335c890b98d27899ff7fde5ed9cf1ac7f01c067b3b499af8abceaded289f415
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/test_review_lanes.sh
           excluded: true
           mode: 420
-          outputHash: sha256:1f56dc80ef11e5366d6f15db33622767763078180dd844fd51b4d54b925a8fde
+          outputHash: sha256:8335c890b98d27899ff7fde5ed9cf1ac7f01c067b3b499af8abceaded289f415
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_review_lanes.sh
+        - entries:
+            - adapter: claude-code
+              adapterVersion: 1.0.6
+              artifactId: release
+              artifactKind: file
+              managedHash: sha256:23de1defae3554fae8992e127745148f4407268b1fc0f3cc32a8b2d6be8ad43e
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/tests/test_rex_review.py
+          excluded: true
+          mode: 420
+          outputHash: sha256:23de1defae3554fae8992e127745148f4407268b1fc0f3cc32a8b2d6be8ad43e
+          ownership: generated-only
+          path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_rex_review.py
+        - entries:
+            - adapter: claude-code
+              adapterVersion: 1.0.6
+              artifactId: release
+              artifactKind: file
+              managedHash: sha256:c18cdd4304c4aa0e8dcbba48b6605fe71bca7a453949f620626b9f1638ac9938
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/tests/test_rex_review.sh
+          excluded: true
+          mode: 420
+          outputHash: sha256:c18cdd4304c4aa0e8dcbba48b6605fe71bca7a453949f620626b9f1638ac9938
+          ownership: generated-only
+          path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_rex_review.sh
         - entries:
             - adapter: claude-code
               adapterVersion: 1.0.6
@@ -1038,32 +1025,6 @@ realization:
           outputHash: sha256:30822c2b609bde0c8bf01dfdd68582303187889bbbfa7c2d68549096d1840c53
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_verify_merge_ci.sh
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:04ab5f0f61dd08be969240af9e7204f88348c01ba12421d808653d36ff08aea2
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_verify_moderation_cleared.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:04ab5f0f61dd08be969240af9e7204f88348c01ba12421d808653d36ff08aea2
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_verify_moderation_cleared.sh
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:a8bdaa9344b1aaa2dbff808f7d5bf50b176aa41e745679f1d18845313b0672ca
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_verify_publish_landed.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:a8bdaa9344b1aaa2dbff808f7d5bf50b176aa41e745679f1d18845313b0672ca
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__release/tests/test_verify_publish_landed.sh
         - entries:
             - adapter: claude-code
               adapterVersion: 1.0.6
@@ -1121,32 +1082,6 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:688e0d7e4bb9c9a3ef0e2d2c4746e29a990659474cd74398db0f6ee17c39fd6b
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/verify-moderation-cleared.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:688e0d7e4bb9c9a3ef0e2d2c4746e29a990659474cd74398db0f6ee17c39fd6b
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__release/verify-moderation-cleared.sh
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:6eec7254f0ebe9a78ed2c0db2af3504c1cca711af49bfa320cba1c149c653275
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/verify-publish-landed.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:6eec7254f0ebe9a78ed2c0db2af3504c1cca711af49bfa320cba1c149c653275
-          ownership: generated-only
-          path: .claude/skills/acr__gamussa__coding-policy__release/verify-publish-landed.sh
-        - entries:
-            - adapter: claude-code
-              adapterVersion: 1.0.6
-              artifactId: release
-              artifactKind: file
               managedHash: sha256:13b9cdaaa91f68a126328fcd8bc7c827a82c8e6222711ff3df8f3ad4ce60e979
               source: github:gamussa/coding-policy
               sourcePath: skills/release/version-compare.sh
@@ -1160,12 +1095,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: release
               artifactKind: file
-              managedHash: sha256:48d55f7098bdb8c25abc7077bb54a20aa186ddc51b02acf47cd5dbffceff26f0
+              managedHash: sha256:e8c56a39182bab7515833b3db4227e16107b2db72b133b99ddbd49904e9b64cb
               source: github:gamussa/coding-policy
               sourcePath: skills/release/watch-pr-reviews.sh
           excluded: true
           mode: 493
-          outputHash: sha256:48d55f7098bdb8c25abc7077bb54a20aa186ddc51b02acf47cd5dbffceff26f0
+          outputHash: sha256:e8c56a39182bab7515833b3db4227e16107b2db72b133b99ddbd49904e9b64cb
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__release/watch-pr-reviews.sh
         - entries:
@@ -1173,12 +1108,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:5b351045f9104c22961130ea07ba4f419015736b07b7bb59e6d1a64d42e496d5
+              managedHash: sha256:ca25ca576017c57de4d12b45293cb71fbf8db86ac07c095cc85dc83c33086e58
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/SKILL.md
           excluded: true
           mode: 420
-          outputHash: sha256:5b351045f9104c22961130ea07ba4f419015736b07b7bb59e6d1a64d42e496d5
+          outputHash: sha256:ca25ca576017c57de4d12b45293cb71fbf8db86ac07c095cc85dc83c33086e58
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/SKILL.md
         - entries:
@@ -1186,12 +1121,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:98fd48fe485c1deb0f5a32ee835b3ce44962bea127604db023e377c17a0c9f36
+              managedHash: sha256:030780209620f186bc58c84025899f0e50b77c19d3ba62ce9b5babd38491e170
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/build-rexlead.sh
           excluded: true
           mode: 420
-          outputHash: sha256:98fd48fe485c1deb0f5a32ee835b3ce44962bea127604db023e377c17a0c9f36
+          outputHash: sha256:030780209620f186bc58c84025899f0e50b77c19d3ba62ce9b5babd38491e170
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/build-rexlead.sh
         - entries:
@@ -1199,12 +1134,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:57454e49de671cc8175e6cb49a96c1c0a543df7674f71aa212062f1490221250
+              managedHash: sha256:dfe56b6e9bbc7cc6c503097540aaf6e7edbcb853157f0a1a788ac04f88577147
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/decision-advice.sh
           excluded: true
           mode: 493
-          outputHash: sha256:57454e49de671cc8175e6cb49a96c1c0a543df7674f71aa212062f1490221250
+          outputHash: sha256:dfe56b6e9bbc7cc6c503097540aaf6e7edbcb853157f0a1a788ac04f88577147
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/decision-advice.sh
         - entries:
@@ -1251,12 +1186,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:1529c4ee20218f9b172ffcedfd9d843a3c91ed9aff1a64718dd57409061a8bdb
+              managedHash: sha256:f330c15fd9acfaddeefcdd3bd6d69ef975a5d0c69a6fc6f7a8050ffb151ba2dd
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/board.md
           excluded: true
           mode: 420
-          outputHash: sha256:1529c4ee20218f9b172ffcedfd9d843a3c91ed9aff1a64718dd57409061a8bdb
+          outputHash: sha256:f330c15fd9acfaddeefcdd3bd6d69ef975a5d0c69a6fc6f7a8050ffb151ba2dd
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/references/board.md
         - entries:
@@ -1264,12 +1199,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:5da0b0dad78eb6e7010502537dab77cb9d375e14dfcaa6760cceca2395b52990
+              managedHash: sha256:a48e6170f0ae49f81428724f681d7a903557a97f5e01534af66f769ccb565a31
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/commands.md
           excluded: true
           mode: 420
-          outputHash: sha256:5da0b0dad78eb6e7010502537dab77cb9d375e14dfcaa6760cceca2395b52990
+          outputHash: sha256:a48e6170f0ae49f81428724f681d7a903557a97f5e01534af66f769ccb565a31
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/references/commands.md
         - entries:
@@ -1290,12 +1225,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:f544348202609df32c7f0ea793b002570da188972093d8012f4b4b801135db47
+              managedHash: sha256:b1e9206c7a58f79726327b21e541f470c65c3e6f2b8a7fc4624d368f56107224
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/decision-advice.md
           excluded: true
           mode: 420
-          outputHash: sha256:f544348202609df32c7f0ea793b002570da188972093d8012f4b4b801135db47
+          outputHash: sha256:b1e9206c7a58f79726327b21e541f470c65c3e6f2b8a7fc4624d368f56107224
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/references/decision-advice.md
         - entries:
@@ -1329,12 +1264,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:4b45d2f9000d3c2c835b263cec8a87676b8fe6463dd538d2316e5a1380f9b817
+              managedHash: sha256:9ad9b34e0d88335fcb3df2f10350bddc774e30e518b8447b8f0a3559f62e4bcf
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/rules/agent-team-operation.md
           excluded: true
           mode: 420
-          outputHash: sha256:4b45d2f9000d3c2c835b263cec8a87676b8fe6463dd538d2316e5a1380f9b817
+          outputHash: sha256:9ad9b34e0d88335fcb3df2f10350bddc774e30e518b8447b8f0a3559f62e4bcf
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/references/rules/agent-team-operation.md
         - entries:
@@ -1368,12 +1303,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:d6b5ffae3623deefa067273fca623bdc13f57df08011677b50e160d0452c94a1
+              managedHash: sha256:09ea49b8f98f8ffe59f84531c63e7e372b1b1f69ed748a97d0abb464c80a478f
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rex-team.sh
           excluded: true
           mode: 493
-          outputHash: sha256:d6b5ffae3623deefa067273fca623bdc13f57df08011677b50e160d0452c94a1
+          outputHash: sha256:09ea49b8f98f8ffe59f84531c63e7e372b1b1f69ed748a97d0abb464c80a478f
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rex-team.sh
         - entries:
@@ -1420,12 +1355,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:2425dfe6bf503f94ab2bf0a9aa235802043f0143f6d761e022810eaeb5ea48e2
+              managedHash: sha256:ccd7424af7e3b30873d4819cadd24cca2f8c0023f4cd9d36a4f1510a42ea0426
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/board.rs
           excluded: true
           mode: 420
-          outputHash: sha256:2425dfe6bf503f94ab2bf0a9aa235802043f0143f6d761e022810eaeb5ea48e2
+          outputHash: sha256:ccd7424af7e3b30873d4819cadd24cca2f8c0023f4cd9d36a4f1510a42ea0426
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/board.rs
         - entries:
@@ -1433,12 +1368,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:9c31f894702f1c4cb76b992ac04d3677dbcdf6075db6c8023b50b12220974f1d
+              managedHash: sha256:5d7a40e45d41d5bf4835bef4ca928504d3626f1f9f44229a33df07522cf2592e
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/cli.rs
           excluded: true
           mode: 420
-          outputHash: sha256:9c31f894702f1c4cb76b992ac04d3677dbcdf6075db6c8023b50b12220974f1d
+          outputHash: sha256:5d7a40e45d41d5bf4835bef4ca928504d3626f1f9f44229a33df07522cf2592e
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/cli.rs
         - entries:
@@ -1446,12 +1381,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:72f753b599ef5865cce14e7efbeb76b12d39828c621e47a01db8251a2b5cd766
+              managedHash: sha256:6ac338e242ce05df69bbb7726174865ff314022260bd2c7831e963d246adaa79
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/commands/gate.rs
           excluded: true
           mode: 420
-          outputHash: sha256:72f753b599ef5865cce14e7efbeb76b12d39828c621e47a01db8251a2b5cd766
+          outputHash: sha256:6ac338e242ce05df69bbb7726174865ff314022260bd2c7831e963d246adaa79
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/commands/gate.rs
         - entries:
@@ -1472,12 +1407,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:b2042a31d1f509f9a02e67256733d37b0503e308a2ee122dc97c2769cac74eb9
+              managedHash: sha256:dd290263846fc93ef9e47912e30a4eb30778b32959ea224e7be5a24ca634cdf5
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/commands/gate/check.rs
           excluded: true
           mode: 420
-          outputHash: sha256:b2042a31d1f509f9a02e67256733d37b0503e308a2ee122dc97c2769cac74eb9
+          outputHash: sha256:dd290263846fc93ef9e47912e30a4eb30778b32959ea224e7be5a24ca634cdf5
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/commands/gate/check.rs
         - entries:
@@ -1732,12 +1667,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:e021884f2e6deb039e497c95f62fb80e0f42298a55071d49d27bf48d78e33258
+              managedHash: sha256:3b8a30af825f8ef03dd2a57a830d297e8964b12b43d3a81f2abeadf289d2207a
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/lib.rs
           excluded: true
           mode: 420
-          outputHash: sha256:e021884f2e6deb039e497c95f62fb80e0f42298a55071d49d27bf48d78e33258
+          outputHash: sha256:3b8a30af825f8ef03dd2a57a830d297e8964b12b43d3a81f2abeadf289d2207a
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/lib.rs
         - entries:
@@ -1818,6 +1753,19 @@ realization:
           outputHash: sha256:280351627c37f9f6a891802cdb81ae7f0afa12f4d74a46b4d8547a1f7474736e
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/regular.rs
+        - entries:
+            - adapter: claude-code
+              adapterVersion: 1.0.6
+              artifactId: rex-teamlead
+              artifactKind: file
+              managedHash: sha256:0da1357a0a77a1500d8d19d0ebdb425807bc8c475badde905228f1e44fab4d1c
+              source: github:gamussa/coding-policy
+              sourcePath: skills/rex-teamlead/rexlead/src/round_view.rs
+          excluded: true
+          mode: 420
+          outputHash: sha256:0da1357a0a77a1500d8d19d0ebdb425807bc8c475badde905228f1e44fab4d1c
+          ownership: generated-only
+          path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/round_view.rs
         - entries:
             - adapter: claude-code
               adapterVersion: 1.0.6
@@ -1914,12 +1862,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:e8cddf30eab353fea968b0aa71172cf194f384d4f7cacb68c9793a4de202cf99
+              managedHash: sha256:dc2db1c9cb10686865422e45ee6d42a397d36418a6fe83452dd65581e6ef58e3
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/tests/check.rs
           excluded: true
           mode: 420
-          outputHash: sha256:e8cddf30eab353fea968b0aa71172cf194f384d4f7cacb68c9793a4de202cf99
+          outputHash: sha256:dc2db1c9cb10686865422e45ee6d42a397d36418a6fe83452dd65581e6ef58e3
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/tests/check.rs
         - entries:
@@ -1927,12 +1875,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:4772e8edf691e969108339780b10968a3b9db81387eefd1a89bfdeb7d8372d34
+              managedHash: sha256:d989b999cf1b184223592935da502c2d248c87106c597ebf167ddeb17e82fa26
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/tests/cli.rs
           excluded: true
           mode: 420
-          outputHash: sha256:4772e8edf691e969108339780b10968a3b9db81387eefd1a89bfdeb7d8372d34
+          outputHash: sha256:d989b999cf1b184223592935da502c2d248c87106c597ebf167ddeb17e82fa26
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/tests/cli.rs
         - entries:
@@ -2057,12 +2005,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:334041eb5e5b79e2feb8730b4cbd56d37c8653ab6422f117926e6be6c971408e
+              managedHash: sha256:5c8fad06283ea6a0d4797902c1ab73cb4a29d20ac5ac0400727ec784501e18f5
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/tests/registered.rs
           excluded: true
           mode: 420
-          outputHash: sha256:334041eb5e5b79e2feb8730b4cbd56d37c8653ab6422f117926e6be6c971408e
+          outputHash: sha256:5c8fad06283ea6a0d4797902c1ab73cb4a29d20ac5ac0400727ec784501e18f5
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/tests/registered.rs
         - entries:
@@ -2187,12 +2135,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:c241341b6649482d2041f257a37b71cf7da496b5c3072770cc6bd609863d5836
+              managedHash: sha256:2b66e8de94aa84701b45a120080b3d55b91e280ab2c9c281e2b65e4fca31364c
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/state-schema.md
           excluded: true
           mode: 420
-          outputHash: sha256:c241341b6649482d2041f257a37b71cf7da496b5c3072770cc6bd609863d5836
+          outputHash: sha256:2b66e8de94aa84701b45a120080b3d55b91e280ab2c9c281e2b65e4fca31364c
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/state-schema.md
         - entries:
@@ -2304,12 +2252,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:410333eb2a4297206d89147d2895ffa358ed635036fd2ed823eedfc5133e5939
+              managedHash: sha256:8c843d736639d703cec1d64027064847aaa54bae0832acfb858846ede501304e
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/tests/test_build_rexlead.sh
           excluded: true
           mode: 420
-          outputHash: sha256:410333eb2a4297206d89147d2895ffa358ed635036fd2ed823eedfc5133e5939
+          outputHash: sha256:8c843d736639d703cec1d64027064847aaa54bae0832acfb858846ede501304e
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/tests/test_build_rexlead.sh
         - entries:
@@ -2317,12 +2265,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:96141915c2e9e3230c2ab4c139677bde06ffcfdb8cc9cd73f14c7ce0b2070ed6
+              managedHash: sha256:2f2a95ae651321baee2fd11b22a1fd3fbef1a153a26b5308e75d8612933211e2
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/tests/test_decision_advice.sh
           excluded: true
           mode: 493
-          outputHash: sha256:96141915c2e9e3230c2ab4c139677bde06ffcfdb8cc9cd73f14c7ce0b2070ed6
+          outputHash: sha256:2f2a95ae651321baee2fd11b22a1fd3fbef1a153a26b5308e75d8612933211e2
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/tests/test_decision_advice.sh
         - entries:
@@ -2356,12 +2304,12 @@ realization:
               adapterVersion: 1.0.6
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:d9d8c4d81da181c92449ec6526e6b25e8e4476140c41eb5e1fec021cf2e1d91d
+              managedHash: sha256:67abbf243cb81b9317c67da710f98bdf4dacb5e411742add4cc06bc70b290252
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/tests/test_rex_team_launcher.sh
           excluded: true
           mode: 420
-          outputHash: sha256:d9d8c4d81da181c92449ec6526e6b25e8e4476140c41eb5e1fec021cf2e1d91d
+          outputHash: sha256:67abbf243cb81b9317c67da710f98bdf4dacb5e411742add4cc06bc70b290252
           ownership: generated-only
           path: .claude/skills/acr__gamussa__coding-policy__rex-teamlead/tests/test_rex_team_launcher.sh
         - entries:
@@ -2408,12 +2356,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:4a3f15bde6cb7ccf06d3040cfc077edc98785023ef52cbde4606ce80ee8937a3
+              managedHash: sha256:c00d0753629bb6cfe0586b4e659ec048660baf3f66663064f63f96804d678dcb
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/SKILL.md
           excluded: true
           mode: 420
-          outputHash: sha256:4a3f15bde6cb7ccf06d3040cfc077edc98785023ef52cbde4606ce80ee8937a3
+          outputHash: sha256:c00d0753629bb6cfe0586b4e659ec048660baf3f66663064f63f96804d678dcb
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__onboard-repo/SKILL.md
         - entries:
@@ -2434,12 +2382,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:bf697c57a23a590269ed42bf37c60dfb9fd87c41a122823087ab9c707cca728d
+              managedHash: sha256:9c3f4907852e988bb7600e5f074ce49beb7bad07d6c8d6440a9c0a0f4c873852
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/references/rules/context-artifacts.md
           excluded: true
           mode: 420
-          outputHash: sha256:bf697c57a23a590269ed42bf37c60dfb9fd87c41a122823087ab9c707cca728d
+          outputHash: sha256:9c3f4907852e988bb7600e5f074ce49beb7bad07d6c8d6440a9c0a0f4c873852
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__onboard-repo/references/rules/context-artifacts.md
         - entries:
@@ -2447,12 +2395,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:b5ec3e30769c79070584f07001abca37d533cceab323aa574078ac5df798d1f6
+              managedHash: sha256:bedc5ce391c6933d41609a970c18d72406d1ef774a5a031366ed79f7b516a5ae
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/references/rules/skill-authoring.md
           excluded: true
           mode: 420
-          outputHash: sha256:b5ec3e30769c79070584f07001abca37d533cceab323aa574078ac5df798d1f6
+          outputHash: sha256:bedc5ce391c6933d41609a970c18d72406d1ef774a5a031366ed79f7b516a5ae
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__onboard-repo/references/rules/skill-authoring.md
         - entries:
@@ -2473,12 +2421,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:5afd0711616028e013866e44919bdcd85c68bf67cc367f4f2c23f0e155b52bd7
+              managedHash: sha256:cbe78ecadf5d2e581c428861829c0e968260887c640632028c0881f97136ea83
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/setup.sh
           excluded: true
           mode: 493
-          outputHash: sha256:5afd0711616028e013866e44919bdcd85c68bf67cc367f4f2c23f0e155b52bd7
+          outputHash: sha256:cbe78ecadf5d2e581c428861829c0e968260887c640632028c0881f97136ea83
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__onboard-repo/setup.sh
         - entries:
@@ -2577,6 +2525,19 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
+              managedHash: sha256:d8930e2731b657cee5b708fb13f50fee8b9062a1b406508b9f423c135ecd58a3
+              source: github:gamussa/coding-policy
+              sourcePath: skills/onboard-repo/templates/rex-policy.md
+          excluded: true
+          mode: 420
+          outputHash: sha256:d8930e2731b657cee5b708fb13f50fee8b9062a1b406508b9f423c135ecd58a3
+          ownership: generated-only
+          path: .codex/skills/acr__gamussa__coding-policy__onboard-repo/templates/rex-policy.md
+        - entries:
+            - adapter: codex
+              adapterVersion: 1.1.1
+              artifactId: onboard-repo
+              artifactKind: file
               managedHash: sha256:2ceed74dcfa486226d30bc5579b78ba42ebc9fd379e3c8c315d660032a306c6f
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/templates/schema.json
@@ -2585,19 +2546,6 @@ realization:
           outputHash: sha256:2ceed74dcfa486226d30bc5579b78ba42ebc9fd379e3c8c315d660032a306c6f
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__onboard-repo/templates/schema.json
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
-              artifactId: onboard-repo
-              artifactKind: file
-              managedHash: sha256:c8e72ccaea3b2b65a697e4a186b70d3b5ba04b34aa886f3f95414906bcc9e29f
-              source: github:gamussa/coding-policy
-              sourcePath: skills/onboard-repo/tessl-hygiene.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:c8e72ccaea3b2b65a697e4a186b70d3b5ba04b34aa886f3f95414906bcc9e29f
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__onboard-repo/tessl-hygiene.sh
         - entries:
             - adapter: codex
               adapterVersion: 1.1.1
@@ -2681,38 +2629,25 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:0bee26199a093ab1c32c369a4caff76a3ceada49d530fb38c108d44d973d9869
+              managedHash: sha256:a6f94cabc41d006a97a3da2aac3fac656ddff9ed87ae7ceddebdb69b99df2d2b
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/tests/test_setup.sh
           excluded: true
           mode: 420
-          outputHash: sha256:0bee26199a093ab1c32c369a4caff76a3ceada49d530fb38c108d44d973d9869
+          outputHash: sha256:a6f94cabc41d006a97a3da2aac3fac656ddff9ed87ae7ceddebdb69b99df2d2b
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__onboard-repo/tests/test_setup.sh
         - entries:
             - adapter: codex
               adapterVersion: 1.1.1
-              artifactId: onboard-repo
-              artifactKind: file
-              managedHash: sha256:c05d2bc1e08ed56c253449ecbc76647b5898ece39aad0c828651376fb8cf17c3
-              source: github:gamussa/coding-policy
-              sourcePath: skills/onboard-repo/tests/test_tessl_hygiene.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:c05d2bc1e08ed56c253449ecbc76647b5898ece39aad0c828651376fb8cf17c3
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__onboard-repo/tests/test_tessl_hygiene.sh
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:cd30c8e737fab6fabc250f5033ef62b80675f81113894d0d98dd23854200508a
+              managedHash: sha256:76c5f645581fd5cf705da91967803379ceb45934c9def704107f392b5be276ec
               source: github:gamussa/coding-policy
               sourcePath: skills/release/REVIEW_DETAILS.md
           excluded: true
           mode: 420
-          outputHash: sha256:cd30c8e737fab6fabc250f5033ef62b80675f81113894d0d98dd23854200508a
+          outputHash: sha256:76c5f645581fd5cf705da91967803379ceb45934c9def704107f392b5be276ec
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/REVIEW_DETAILS.md
         - entries:
@@ -2720,12 +2655,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:ce02e5a0611e2b26883c6d29433864a04bb2fa7c588acb9758a2a6a7375d1878
+              managedHash: sha256:d2768ffeb852c49d0340dfd5ae78d0f3d410afb47b7057b3d16058c9475e5edf
               source: github:gamussa/coding-policy
               sourcePath: skills/release/SKILL.md
           excluded: true
           mode: 420
-          outputHash: sha256:ce02e5a0611e2b26883c6d29433864a04bb2fa7c588acb9758a2a6a7375d1878
+          outputHash: sha256:d2768ffeb852c49d0340dfd5ae78d0f3d410afb47b7057b3d16058c9475e5edf
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/SKILL.md
         - entries:
@@ -2741,19 +2676,6 @@ realization:
           outputHash: sha256:5d304b538c0fe449b1c6c97439422328a31e0e2b37c46d6e7d7ed4b8b9c9b014
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/assigned-version.sh
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:35fdb72bf7ea96ac73d477c6bd8744a05a4be731c8f868d33c0464a0efed3df0
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/capture-registry-baseline.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:35fdb72bf7ea96ac73d477c6bd8744a05a4be731c8f868d33c0464a0efed3df0
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__release/capture-registry-baseline.sh
         - entries:
             - adapter: codex
               adapterVersion: 1.1.1
@@ -2798,12 +2720,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:69491cfe470f5d9ed440712c73ae8b785ed0d9c7d2fe07ec50e6fabab11c2013
+              managedHash: sha256:ed056ed74e0ea86bf6b9d1ec642a69f099fc6c13108ca7e53acd243f27cc051c
               source: github:gamussa/coding-policy
               sourcePath: skills/release/poll-pr-reviews.sh
           excluded: true
           mode: 493
-          outputHash: sha256:69491cfe470f5d9ed440712c73ae8b785ed0d9c7d2fe07ec50e6fabab11c2013
+          outputHash: sha256:ed056ed74e0ea86bf6b9d1ec642a69f099fc6c13108ca7e53acd243f27cc051c
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/poll-pr-reviews.sh
         - entries:
@@ -2824,14 +2746,27 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:c19174488cd2439b9bd5f391042171bc597d1a6a686b0e85c4ab44c90ce6a08f
+              managedHash: sha256:2b2e4499e2480a02abe3f2acddb341fd1c22f7b629538b497317f3275e9faeae
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/ci-safety-details.md
           excluded: true
           mode: 420
-          outputHash: sha256:c19174488cd2439b9bd5f391042171bc597d1a6a686b0e85c4ab44c90ce6a08f
+          outputHash: sha256:2b2e4499e2480a02abe3f2acddb341fd1c22f7b629538b497317f3275e9faeae
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/references/ci-safety-details.md
+        - entries:
+            - adapter: codex
+              adapterVersion: 1.1.1
+              artifactId: release
+              artifactKind: file
+              managedHash: sha256:9b5bd05d8266c9b7e5eb093a7ddf6294a53f8340bc719e03f1a6999ecaf94a79
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/references/rex-review.md
+          excluded: true
+          mode: 420
+          outputHash: sha256:9b5bd05d8266c9b7e5eb093a7ddf6294a53f8340bc719e03f1a6999ecaf94a79
+          ownership: generated-only
+          path: .codex/skills/acr__gamussa__coding-policy__release/references/rex-review.md
         - entries:
             - adapter: codex
               adapterVersion: 1.1.1
@@ -2876,12 +2811,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:8b700bbc729e77535d9d6d53098497e1bfc22918e7f050b83978de9cb1824d14
+              managedHash: sha256:4b6f4d3ce4976fe1999e91898882f1e2d21088865b15dc56c8d17bd071f54088
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/rules/ci-safety.md
           excluded: true
           mode: 420
-          outputHash: sha256:8b700bbc729e77535d9d6d53098497e1bfc22918e7f050b83978de9cb1824d14
+          outputHash: sha256:4b6f4d3ce4976fe1999e91898882f1e2d21088865b15dc56c8d17bd071f54088
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/references/rules/ci-safety.md
         - entries:
@@ -2954,12 +2889,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:0f0195ba8289bc774e0639fcd76a7ea8c294d699c4c0ac2b18b32d0f50914e9a
+              managedHash: sha256:10c7f96ddd9045eb25d5621764ccd39d9b81bb5a6a953bf8a5fca956ed7b3ab4
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/rules/dependency-management.md
           excluded: true
           mode: 420
-          outputHash: sha256:0f0195ba8289bc774e0639fcd76a7ea8c294d699c4c0ac2b18b32d0f50914e9a
+          outputHash: sha256:10c7f96ddd9045eb25d5621764ccd39d9b81bb5a6a953bf8a5fca956ed7b3ab4
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/references/rules/dependency-management.md
         - entries:
@@ -3149,12 +3084,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:a52a1a0e1e0f3d8b16e8ff1f5ee2d050fcb7909d6b6e48dece535d799a1e7d4d
+              managedHash: sha256:d0079e4097fb4aa53b6eefc2c31cabe76b2320bef84753ef76552933f83a0d80
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/rules/testing-standards.md
           excluded: true
           mode: 420
-          outputHash: sha256:a52a1a0e1e0f3d8b16e8ff1f5ee2d050fcb7909d6b6e48dece535d799a1e7d4d
+          outputHash: sha256:d0079e4097fb4aa53b6eefc2c31cabe76b2320bef84753ef76552933f83a0d80
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/references/rules/testing-standards.md
         - entries:
@@ -3188,19 +3123,6 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:d41dedcc1a3ed636b33a2f07a70f007af9dd61f193f6106e22ffedf0a552ed27
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/registry-version.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:d41dedcc1a3ed636b33a2f07a70f007af9dd61f193f6106e22ffedf0a552ed27
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__release/registry-version.sh
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
               managedHash: sha256:2440eb1276d900cf12fd97d2ec790dbbd7dc864d7f1af1f92da9e8ad0ede337b
               source: github:gamussa/coding-policy
               sourcePath: skills/release/resolve-publish-run.sh
@@ -3227,6 +3149,19 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
+              managedHash: sha256:4453aa6b5d07a2e846a83b180e00d424d39d4345846e7ed85bc543c8cc205f14
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/rex-review.py
+          excluded: true
+          mode: 493
+          outputHash: sha256:4453aa6b5d07a2e846a83b180e00d424d39d4345846e7ed85bc543c8cc205f14
+          ownership: generated-only
+          path: .codex/skills/acr__gamussa__coding-policy__release/rex-review.py
+        - entries:
+            - adapter: codex
+              adapterVersion: 1.1.1
+              artifactId: release
+              artifactKind: file
               managedHash: sha256:89cdc2ec7e8ddb6760a6876ce4212df64e26a139a4b506445eb7f278b733fe9d
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/gh_pin_gate.sh
@@ -3248,19 +3183,6 @@ realization:
           outputHash: sha256:72fc02f49b72f3712116c2b04b5e89c11857f3a0ad770af53ab3cf8ab2a72c9a
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_assigned_version.sh
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:16e902fd3298b275d5c4a59e7d23f67c3cfce6510cd8b3175d129c98c64fa6bd
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_capture_registry_baseline.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:16e902fd3298b275d5c4a59e7d23f67c3cfce6510cd8b3175d129c98c64fa6bd
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_capture_registry_baseline.sh
         - entries:
             - adapter: codex
               adapterVersion: 1.1.1
@@ -3305,12 +3227,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:613e5eb51123cfa1dc00c05f7bb79a01d98cf03f5ac39855d4736e18bc9ef574
+              managedHash: sha256:0c28acdb936a9a86ceb55ee8dae38831f8d5f11a6865814bfd8282b2a5e259cb
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/test_poll_pr_reviews.sh
           excluded: true
           mode: 493
-          outputHash: sha256:613e5eb51123cfa1dc00c05f7bb79a01d98cf03f5ac39855d4736e18bc9ef574
+          outputHash: sha256:0c28acdb936a9a86ceb55ee8dae38831f8d5f11a6865814bfd8282b2a5e259cb
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_poll_pr_reviews.sh
         - entries:
@@ -3331,19 +3253,6 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:0668bdd5023cd17d0ac59bfcfba56e3d44686fc4790cd75c1bfe8d0718b8d2a0
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_registry_version.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:0668bdd5023cd17d0ac59bfcfba56e3d44686fc4790cd75c1bfe8d0718b8d2a0
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_registry_version.sh
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
               managedHash: sha256:bc3673baef650b26b941307e2243ee34d7466cd5fb9d6a24b067b08fd2253372
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/test_resolve_publish_run.sh
@@ -3357,14 +3266,40 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:d9fe4de53269033833cf48247de3df37d0211017b09e1bd0c04df078d7d74930
+              managedHash: sha256:cea89dee1039df19d447c64ca6efe4ee59c875cd0853b1f6c0ce174bf3063c1c
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/test_review_lanes.sh
           excluded: true
           mode: 420
-          outputHash: sha256:d9fe4de53269033833cf48247de3df37d0211017b09e1bd0c04df078d7d74930
+          outputHash: sha256:cea89dee1039df19d447c64ca6efe4ee59c875cd0853b1f6c0ce174bf3063c1c
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_review_lanes.sh
+        - entries:
+            - adapter: codex
+              adapterVersion: 1.1.1
+              artifactId: release
+              artifactKind: file
+              managedHash: sha256:23de1defae3554fae8992e127745148f4407268b1fc0f3cc32a8b2d6be8ad43e
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/tests/test_rex_review.py
+          excluded: true
+          mode: 420
+          outputHash: sha256:23de1defae3554fae8992e127745148f4407268b1fc0f3cc32a8b2d6be8ad43e
+          ownership: generated-only
+          path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_rex_review.py
+        - entries:
+            - adapter: codex
+              adapterVersion: 1.1.1
+              artifactId: release
+              artifactKind: file
+              managedHash: sha256:c18cdd4304c4aa0e8dcbba48b6605fe71bca7a453949f620626b9f1638ac9938
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/tests/test_rex_review.sh
+          excluded: true
+          mode: 420
+          outputHash: sha256:c18cdd4304c4aa0e8dcbba48b6605fe71bca7a453949f620626b9f1638ac9938
+          ownership: generated-only
+          path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_rex_review.sh
         - entries:
             - adapter: codex
               adapterVersion: 1.1.1
@@ -3391,32 +3326,6 @@ realization:
           outputHash: sha256:30822c2b609bde0c8bf01dfdd68582303187889bbbfa7c2d68549096d1840c53
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_verify_merge_ci.sh
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:3c8ce728a02138729e8e20f6382520fb3f2e3698d90276eec0c9f5a0d666026d
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_verify_moderation_cleared.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:3c8ce728a02138729e8e20f6382520fb3f2e3698d90276eec0c9f5a0d666026d
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_verify_moderation_cleared.sh
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:6834935c5d9de653f85886efe60f70bd15583f131347f5b03ac6db67f27c9fba
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_verify_publish_landed.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:6834935c5d9de653f85886efe60f70bd15583f131347f5b03ac6db67f27c9fba
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__release/tests/test_verify_publish_landed.sh
         - entries:
             - adapter: codex
               adapterVersion: 1.1.1
@@ -3474,32 +3383,6 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:688e0d7e4bb9c9a3ef0e2d2c4746e29a990659474cd74398db0f6ee17c39fd6b
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/verify-moderation-cleared.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:688e0d7e4bb9c9a3ef0e2d2c4746e29a990659474cd74398db0f6ee17c39fd6b
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__release/verify-moderation-cleared.sh
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:07d5e75f63fc7c303c05ad2279e487e65cbcc1298bfbb0603ac3fb3245a20ec7
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/verify-publish-landed.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:07d5e75f63fc7c303c05ad2279e487e65cbcc1298bfbb0603ac3fb3245a20ec7
-          ownership: generated-only
-          path: .codex/skills/acr__gamussa__coding-policy__release/verify-publish-landed.sh
-        - entries:
-            - adapter: codex
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
               managedHash: sha256:13b9cdaaa91f68a126328fcd8bc7c827a82c8e6222711ff3df8f3ad4ce60e979
               source: github:gamussa/coding-policy
               sourcePath: skills/release/version-compare.sh
@@ -3513,12 +3396,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:2f092155585b99c833e026221555230176272d7c28c2a0a7e68649e7f38a16f1
+              managedHash: sha256:2a15097c58beaecbde9a5b4ecee7421bde8ee92e9524796db6de75b7649c51f7
               source: github:gamussa/coding-policy
               sourcePath: skills/release/watch-pr-reviews.sh
           excluded: true
           mode: 493
-          outputHash: sha256:2f092155585b99c833e026221555230176272d7c28c2a0a7e68649e7f38a16f1
+          outputHash: sha256:2a15097c58beaecbde9a5b4ecee7421bde8ee92e9524796db6de75b7649c51f7
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__release/watch-pr-reviews.sh
         - entries:
@@ -3526,12 +3409,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:cdb7f2d013004a1371cc021636c48439a99a7b287fdc3fa1054feb291781d7a2
+              managedHash: sha256:5dae61a9d1b833a134ddcfac093330a519460a7f8d1382705f86718902a63902
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/SKILL.md
           excluded: true
           mode: 420
-          outputHash: sha256:cdb7f2d013004a1371cc021636c48439a99a7b287fdc3fa1054feb291781d7a2
+          outputHash: sha256:5dae61a9d1b833a134ddcfac093330a519460a7f8d1382705f86718902a63902
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/SKILL.md
         - entries:
@@ -3539,12 +3422,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:98fd48fe485c1deb0f5a32ee835b3ce44962bea127604db023e377c17a0c9f36
+              managedHash: sha256:030780209620f186bc58c84025899f0e50b77c19d3ba62ce9b5babd38491e170
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/build-rexlead.sh
           excluded: true
           mode: 420
-          outputHash: sha256:98fd48fe485c1deb0f5a32ee835b3ce44962bea127604db023e377c17a0c9f36
+          outputHash: sha256:030780209620f186bc58c84025899f0e50b77c19d3ba62ce9b5babd38491e170
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/build-rexlead.sh
         - entries:
@@ -3552,12 +3435,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:57454e49de671cc8175e6cb49a96c1c0a543df7674f71aa212062f1490221250
+              managedHash: sha256:dfe56b6e9bbc7cc6c503097540aaf6e7edbcb853157f0a1a788ac04f88577147
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/decision-advice.sh
           excluded: true
           mode: 493
-          outputHash: sha256:57454e49de671cc8175e6cb49a96c1c0a543df7674f71aa212062f1490221250
+          outputHash: sha256:dfe56b6e9bbc7cc6c503097540aaf6e7edbcb853157f0a1a788ac04f88577147
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/decision-advice.sh
         - entries:
@@ -3604,12 +3487,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:50c31281ab470f0467f7eda942e5f3bc08f6e205659936770ca69ce70aad24a9
+              managedHash: sha256:3b7aa8e7789a4427a367699f5e84869752c0dc4f2df5adf0564c879ee9ca0ea1
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/board.md
           excluded: true
           mode: 420
-          outputHash: sha256:50c31281ab470f0467f7eda942e5f3bc08f6e205659936770ca69ce70aad24a9
+          outputHash: sha256:3b7aa8e7789a4427a367699f5e84869752c0dc4f2df5adf0564c879ee9ca0ea1
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/references/board.md
         - entries:
@@ -3617,12 +3500,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:05e00ec49b1051716c2446bf1ac0e4118731da06e5920524ab5d36e848131fbe
+              managedHash: sha256:170f1aa7d89c6206366f4bc14947ba8a717509e37902a999c3745c1bc7fc8a4c
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/commands.md
           excluded: true
           mode: 420
-          outputHash: sha256:05e00ec49b1051716c2446bf1ac0e4118731da06e5920524ab5d36e848131fbe
+          outputHash: sha256:170f1aa7d89c6206366f4bc14947ba8a717509e37902a999c3745c1bc7fc8a4c
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/references/commands.md
         - entries:
@@ -3643,12 +3526,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:b95c3daa64afadeb364f1242c06a9dee99e2ca6950ac61d569321dbaf4607945
+              managedHash: sha256:756ef8c3ebb4ce7f2f4705ca6e47adae1a9a494e7d3f7e323952c82d53fc45ef
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/decision-advice.md
           excluded: true
           mode: 420
-          outputHash: sha256:b95c3daa64afadeb364f1242c06a9dee99e2ca6950ac61d569321dbaf4607945
+          outputHash: sha256:756ef8c3ebb4ce7f2f4705ca6e47adae1a9a494e7d3f7e323952c82d53fc45ef
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/references/decision-advice.md
         - entries:
@@ -3682,12 +3565,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:af1acf6821161f94457034cdbd7bf95e23787af7f393ac64afac5800b88dc06b
+              managedHash: sha256:2064069a9aea249c8089e02fbce2f235426a550055e730bb755bf3f82dd81879
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/rules/agent-team-operation.md
           excluded: true
           mode: 420
-          outputHash: sha256:af1acf6821161f94457034cdbd7bf95e23787af7f393ac64afac5800b88dc06b
+          outputHash: sha256:2064069a9aea249c8089e02fbce2f235426a550055e730bb755bf3f82dd81879
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/references/rules/agent-team-operation.md
         - entries:
@@ -3721,12 +3604,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:00cb1df4e3df656e6cf2a92c544ac868abe8dbaab0eb38e259095b495dd67c43
+              managedHash: sha256:ae73560504c3364079f3d66c302830fff5443b3f48a9d89ff782847fbc176cf9
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rex-team.sh
           excluded: true
           mode: 493
-          outputHash: sha256:00cb1df4e3df656e6cf2a92c544ac868abe8dbaab0eb38e259095b495dd67c43
+          outputHash: sha256:ae73560504c3364079f3d66c302830fff5443b3f48a9d89ff782847fbc176cf9
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rex-team.sh
         - entries:
@@ -3773,12 +3656,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:2425dfe6bf503f94ab2bf0a9aa235802043f0143f6d761e022810eaeb5ea48e2
+              managedHash: sha256:ccd7424af7e3b30873d4819cadd24cca2f8c0023f4cd9d36a4f1510a42ea0426
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/board.rs
           excluded: true
           mode: 420
-          outputHash: sha256:2425dfe6bf503f94ab2bf0a9aa235802043f0143f6d761e022810eaeb5ea48e2
+          outputHash: sha256:ccd7424af7e3b30873d4819cadd24cca2f8c0023f4cd9d36a4f1510a42ea0426
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/board.rs
         - entries:
@@ -3786,12 +3669,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:9c31f894702f1c4cb76b992ac04d3677dbcdf6075db6c8023b50b12220974f1d
+              managedHash: sha256:5d7a40e45d41d5bf4835bef4ca928504d3626f1f9f44229a33df07522cf2592e
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/cli.rs
           excluded: true
           mode: 420
-          outputHash: sha256:9c31f894702f1c4cb76b992ac04d3677dbcdf6075db6c8023b50b12220974f1d
+          outputHash: sha256:5d7a40e45d41d5bf4835bef4ca928504d3626f1f9f44229a33df07522cf2592e
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/cli.rs
         - entries:
@@ -3799,12 +3682,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:72f753b599ef5865cce14e7efbeb76b12d39828c621e47a01db8251a2b5cd766
+              managedHash: sha256:6ac338e242ce05df69bbb7726174865ff314022260bd2c7831e963d246adaa79
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/commands/gate.rs
           excluded: true
           mode: 420
-          outputHash: sha256:72f753b599ef5865cce14e7efbeb76b12d39828c621e47a01db8251a2b5cd766
+          outputHash: sha256:6ac338e242ce05df69bbb7726174865ff314022260bd2c7831e963d246adaa79
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/commands/gate.rs
         - entries:
@@ -3825,12 +3708,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:b2042a31d1f509f9a02e67256733d37b0503e308a2ee122dc97c2769cac74eb9
+              managedHash: sha256:dd290263846fc93ef9e47912e30a4eb30778b32959ea224e7be5a24ca634cdf5
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/commands/gate/check.rs
           excluded: true
           mode: 420
-          outputHash: sha256:b2042a31d1f509f9a02e67256733d37b0503e308a2ee122dc97c2769cac74eb9
+          outputHash: sha256:dd290263846fc93ef9e47912e30a4eb30778b32959ea224e7be5a24ca634cdf5
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/commands/gate/check.rs
         - entries:
@@ -4085,12 +3968,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:9910f6ada4c6ba47898cfdc90bff0b8cb7acfec696c0ec6892cf3a97dba78107
+              managedHash: sha256:b6cec9a090746e1a1b8b7054639f79225593e437550a1fb73f2a00b2986661fb
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/lib.rs
           excluded: true
           mode: 420
-          outputHash: sha256:9910f6ada4c6ba47898cfdc90bff0b8cb7acfec696c0ec6892cf3a97dba78107
+          outputHash: sha256:b6cec9a090746e1a1b8b7054639f79225593e437550a1fb73f2a00b2986661fb
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/lib.rs
         - entries:
@@ -4171,6 +4054,19 @@ realization:
           outputHash: sha256:280351627c37f9f6a891802cdb81ae7f0afa12f4d74a46b4d8547a1f7474736e
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/regular.rs
+        - entries:
+            - adapter: codex
+              adapterVersion: 1.1.1
+              artifactId: rex-teamlead
+              artifactKind: file
+              managedHash: sha256:0da1357a0a77a1500d8d19d0ebdb425807bc8c475badde905228f1e44fab4d1c
+              source: github:gamussa/coding-policy
+              sourcePath: skills/rex-teamlead/rexlead/src/round_view.rs
+          excluded: true
+          mode: 420
+          outputHash: sha256:0da1357a0a77a1500d8d19d0ebdb425807bc8c475badde905228f1e44fab4d1c
+          ownership: generated-only
+          path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/round_view.rs
         - entries:
             - adapter: codex
               adapterVersion: 1.1.1
@@ -4267,12 +4163,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:e8cddf30eab353fea968b0aa71172cf194f384d4f7cacb68c9793a4de202cf99
+              managedHash: sha256:dc2db1c9cb10686865422e45ee6d42a397d36418a6fe83452dd65581e6ef58e3
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/tests/check.rs
           excluded: true
           mode: 420
-          outputHash: sha256:e8cddf30eab353fea968b0aa71172cf194f384d4f7cacb68c9793a4de202cf99
+          outputHash: sha256:dc2db1c9cb10686865422e45ee6d42a397d36418a6fe83452dd65581e6ef58e3
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/tests/check.rs
         - entries:
@@ -4280,12 +4176,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:4772e8edf691e969108339780b10968a3b9db81387eefd1a89bfdeb7d8372d34
+              managedHash: sha256:d989b999cf1b184223592935da502c2d248c87106c597ebf167ddeb17e82fa26
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/tests/cli.rs
           excluded: true
           mode: 420
-          outputHash: sha256:4772e8edf691e969108339780b10968a3b9db81387eefd1a89bfdeb7d8372d34
+          outputHash: sha256:d989b999cf1b184223592935da502c2d248c87106c597ebf167ddeb17e82fa26
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/tests/cli.rs
         - entries:
@@ -4410,12 +4306,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:334041eb5e5b79e2feb8730b4cbd56d37c8653ab6422f117926e6be6c971408e
+              managedHash: sha256:5c8fad06283ea6a0d4797902c1ab73cb4a29d20ac5ac0400727ec784501e18f5
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/tests/registered.rs
           excluded: true
           mode: 420
-          outputHash: sha256:334041eb5e5b79e2feb8730b4cbd56d37c8653ab6422f117926e6be6c971408e
+          outputHash: sha256:5c8fad06283ea6a0d4797902c1ab73cb4a29d20ac5ac0400727ec784501e18f5
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/tests/registered.rs
         - entries:
@@ -4540,12 +4436,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:7bad967dc200a71a0a1cc1c704058030c49a3645e551c000506c2bee6fe3cf6b
+              managedHash: sha256:c3560aee5aca00d62d7a1cb90748310a1c7a7ebcf6f88c8a2264979ec56604f6
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/state-schema.md
           excluded: true
           mode: 420
-          outputHash: sha256:7bad967dc200a71a0a1cc1c704058030c49a3645e551c000506c2bee6fe3cf6b
+          outputHash: sha256:c3560aee5aca00d62d7a1cb90748310a1c7a7ebcf6f88c8a2264979ec56604f6
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/state-schema.md
         - entries:
@@ -4657,12 +4553,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:d340e88df71cc2e46cb3975f2418284371785a6f59bf66eadc56ca0648589dc1
+              managedHash: sha256:4fec9cc50c7981de3e94865120ece745752cd47fecba61f32593fae59afc4243
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/tests/test_build_rexlead.sh
           excluded: true
           mode: 420
-          outputHash: sha256:d340e88df71cc2e46cb3975f2418284371785a6f59bf66eadc56ca0648589dc1
+          outputHash: sha256:4fec9cc50c7981de3e94865120ece745752cd47fecba61f32593fae59afc4243
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/tests/test_build_rexlead.sh
         - entries:
@@ -4670,12 +4566,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:96141915c2e9e3230c2ab4c139677bde06ffcfdb8cc9cd73f14c7ce0b2070ed6
+              managedHash: sha256:2f2a95ae651321baee2fd11b22a1fd3fbef1a153a26b5308e75d8612933211e2
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/tests/test_decision_advice.sh
           excluded: true
           mode: 493
-          outputHash: sha256:96141915c2e9e3230c2ab4c139677bde06ffcfdb8cc9cd73f14c7ce0b2070ed6
+          outputHash: sha256:2f2a95ae651321baee2fd11b22a1fd3fbef1a153a26b5308e75d8612933211e2
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/tests/test_decision_advice.sh
         - entries:
@@ -4709,12 +4605,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:ce99712ea9324c75375da83c2bfa80891281ad8fca47e2faf6b4c872f59bfdbd
+              managedHash: sha256:11d324222e64da8292950253133346cb4e67b90e85fc8a8bdc9d28ae2ee9ee80
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/tests/test_rex_team_launcher.sh
           excluded: true
           mode: 420
-          outputHash: sha256:ce99712ea9324c75375da83c2bfa80891281ad8fca47e2faf6b4c872f59bfdbd
+          outputHash: sha256:11d324222e64da8292950253133346cb4e67b90e85fc8a8bdc9d28ae2ee9ee80
           ownership: generated-only
           path: .codex/skills/acr__gamussa__coding-policy__rex-teamlead/tests/test_rex_team_launcher.sh
         - entries:
@@ -4722,12 +4618,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: agent-team-operation
               artifactKind: file
-              managedHash: sha256:a144f3a03e426ae3e6b6b27b622d1a7dd3c25075ffe8593aa556dd2dd18f5bbb
+              managedHash: sha256:0b43049f677b9887f76ccbf2f0fc686d2dc4f6dfda166b6d8527b13d3e7b54d7
               source: github:gamussa/coding-policy
               sourcePath: rules/agent-team-operation.md
           excluded: true
           mode: 420
-          outputHash: sha256:a144f3a03e426ae3e6b6b27b622d1a7dd3c25075ffe8593aa556dd2dd18f5bbb
+          outputHash: sha256:0b43049f677b9887f76ccbf2f0fc686d2dc4f6dfda166b6d8527b13d3e7b54d7
           ownership: generated-only
           path: .cursor/rules/acr__gamussa__coding-policy__agent-team-operation.mdc
         - entries:
@@ -4774,12 +4670,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: ci-safety
               artifactKind: file
-              managedHash: sha256:3ae63d924ab67bbb9bff6152cd6e9c6cedf1e245e6d55ecbb518936e5aef8c1b
+              managedHash: sha256:5a934075ceda49d0ea49d6ccb53c301648a53eda4b4edc55ba684ce2081684b4
               source: github:gamussa/coding-policy
               sourcePath: rules/ci-safety.md
           excluded: true
           mode: 420
-          outputHash: sha256:3ae63d924ab67bbb9bff6152cd6e9c6cedf1e245e6d55ecbb518936e5aef8c1b
+          outputHash: sha256:5a934075ceda49d0ea49d6ccb53c301648a53eda4b4edc55ba684ce2081684b4
           ownership: generated-only
           path: .cursor/rules/acr__gamussa__coding-policy__ci-safety.mdc
         - entries:
@@ -4826,12 +4722,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: context-artifacts
               artifactKind: file
-              managedHash: sha256:f0d56fd7dae2bda078f3f4cfce859c98f5f8aa28b47031d138aef6cfd92701aa
+              managedHash: sha256:bc7007822795c186ab521aaed770d6cb0fbb152e4bffc66095486fcd1a6b2028
               source: github:gamussa/coding-policy
               sourcePath: rules/context-artifacts.md
           excluded: true
           mode: 420
-          outputHash: sha256:f0d56fd7dae2bda078f3f4cfce859c98f5f8aa28b47031d138aef6cfd92701aa
+          outputHash: sha256:bc7007822795c186ab521aaed770d6cb0fbb152e4bffc66095486fcd1a6b2028
           ownership: generated-only
           path: .cursor/rules/acr__gamussa__coding-policy__context-artifacts.mdc
         - entries:
@@ -5034,12 +4930,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: skill-authoring
               artifactKind: file
-              managedHash: sha256:f803afffa172c5ae4676d07781be8b6e4584711f43a08a2d4958b4d24ea8421c
+              managedHash: sha256:b53b9d065f3e2fe78d3f8a430e6f2d88e1ae428a027dd383c5265ad2882713e5
               source: github:gamussa/coding-policy
               sourcePath: rules/skill-authoring.md
           excluded: true
           mode: 420
-          outputHash: sha256:f803afffa172c5ae4676d07781be8b6e4584711f43a08a2d4958b4d24ea8421c
+          outputHash: sha256:b53b9d065f3e2fe78d3f8a430e6f2d88e1ae428a027dd383c5265ad2882713e5
           ownership: generated-only
           path: .cursor/rules/acr__gamussa__coding-policy__skill-authoring.mdc
         - entries:
@@ -5151,12 +5047,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:4a3f15bde6cb7ccf06d3040cfc077edc98785023ef52cbde4606ce80ee8937a3
+              managedHash: sha256:c00d0753629bb6cfe0586b4e659ec048660baf3f66663064f63f96804d678dcb
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/SKILL.md
           excluded: true
           mode: 420
-          outputHash: sha256:4a3f15bde6cb7ccf06d3040cfc077edc98785023ef52cbde4606ce80ee8937a3
+          outputHash: sha256:c00d0753629bb6cfe0586b4e659ec048660baf3f66663064f63f96804d678dcb
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__onboard-repo/SKILL.md
         - entries:
@@ -5177,12 +5073,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:d4bae45edfc5007d41a9462c9bd83e8602ddb7301d08975d0adf61023a94dcad
+              managedHash: sha256:488be63ca7e66da1224161246785309034d2f38dda6c2b86e61d937dd566009d
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/references/rules/context-artifacts.md
           excluded: true
           mode: 420
-          outputHash: sha256:d4bae45edfc5007d41a9462c9bd83e8602ddb7301d08975d0adf61023a94dcad
+          outputHash: sha256:488be63ca7e66da1224161246785309034d2f38dda6c2b86e61d937dd566009d
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__onboard-repo/references/rules/context-artifacts.md
         - entries:
@@ -5190,12 +5086,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:62b07e525baf45965ab53584af7984d75a94fee239396fa3b1969c756bd9a230
+              managedHash: sha256:1b62fbe7f6386409f71729d5b955d0d42f4f7d08052ae0ebb7b0e31d86cfe1d6
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/references/rules/skill-authoring.md
           excluded: true
           mode: 420
-          outputHash: sha256:62b07e525baf45965ab53584af7984d75a94fee239396fa3b1969c756bd9a230
+          outputHash: sha256:1b62fbe7f6386409f71729d5b955d0d42f4f7d08052ae0ebb7b0e31d86cfe1d6
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__onboard-repo/references/rules/skill-authoring.md
         - entries:
@@ -5216,12 +5112,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:5afd0711616028e013866e44919bdcd85c68bf67cc367f4f2c23f0e155b52bd7
+              managedHash: sha256:cbe78ecadf5d2e581c428861829c0e968260887c640632028c0881f97136ea83
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/setup.sh
           excluded: true
           mode: 493
-          outputHash: sha256:5afd0711616028e013866e44919bdcd85c68bf67cc367f4f2c23f0e155b52bd7
+          outputHash: sha256:cbe78ecadf5d2e581c428861829c0e968260887c640632028c0881f97136ea83
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__onboard-repo/setup.sh
         - entries:
@@ -5320,6 +5216,19 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
+              managedHash: sha256:d8930e2731b657cee5b708fb13f50fee8b9062a1b406508b9f423c135ecd58a3
+              source: github:gamussa/coding-policy
+              sourcePath: skills/onboard-repo/templates/rex-policy.md
+          excluded: true
+          mode: 420
+          outputHash: sha256:d8930e2731b657cee5b708fb13f50fee8b9062a1b406508b9f423c135ecd58a3
+          ownership: generated-only
+          path: .cursor/skills/acr__gamussa__coding-policy__onboard-repo/templates/rex-policy.md
+        - entries:
+            - adapter: cursor
+              adapterVersion: 1.1.1
+              artifactId: onboard-repo
+              artifactKind: file
               managedHash: sha256:2ceed74dcfa486226d30bc5579b78ba42ebc9fd379e3c8c315d660032a306c6f
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/templates/schema.json
@@ -5328,19 +5237,6 @@ realization:
           outputHash: sha256:2ceed74dcfa486226d30bc5579b78ba42ebc9fd379e3c8c315d660032a306c6f
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__onboard-repo/templates/schema.json
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
-              artifactId: onboard-repo
-              artifactKind: file
-              managedHash: sha256:c8e72ccaea3b2b65a697e4a186b70d3b5ba04b34aa886f3f95414906bcc9e29f
-              source: github:gamussa/coding-policy
-              sourcePath: skills/onboard-repo/tessl-hygiene.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:c8e72ccaea3b2b65a697e4a186b70d3b5ba04b34aa886f3f95414906bcc9e29f
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__onboard-repo/tessl-hygiene.sh
         - entries:
             - adapter: cursor
               adapterVersion: 1.1.1
@@ -5424,38 +5320,25 @@ realization:
               adapterVersion: 1.1.1
               artifactId: onboard-repo
               artifactKind: file
-              managedHash: sha256:0bee26199a093ab1c32c369a4caff76a3ceada49d530fb38c108d44d973d9869
+              managedHash: sha256:a6f94cabc41d006a97a3da2aac3fac656ddff9ed87ae7ceddebdb69b99df2d2b
               source: github:gamussa/coding-policy
               sourcePath: skills/onboard-repo/tests/test_setup.sh
           excluded: true
           mode: 420
-          outputHash: sha256:0bee26199a093ab1c32c369a4caff76a3ceada49d530fb38c108d44d973d9869
+          outputHash: sha256:a6f94cabc41d006a97a3da2aac3fac656ddff9ed87ae7ceddebdb69b99df2d2b
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__onboard-repo/tests/test_setup.sh
         - entries:
             - adapter: cursor
               adapterVersion: 1.1.1
-              artifactId: onboard-repo
-              artifactKind: file
-              managedHash: sha256:8866cb7a661300bd204cf8ea2c2456efbca063ffef9ee6147d79b18c9861b462
-              source: github:gamussa/coding-policy
-              sourcePath: skills/onboard-repo/tests/test_tessl_hygiene.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:8866cb7a661300bd204cf8ea2c2456efbca063ffef9ee6147d79b18c9861b462
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__onboard-repo/tests/test_tessl_hygiene.sh
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:d4914d51fe453e241e707b77b4903e9a4e0e88762fee9f31a29a955d28bea9d7
+              managedHash: sha256:4293e425c2a251c3129de15c3f0cedcc9d0c7b8ea1854598a83c12f33acad9cb
               source: github:gamussa/coding-policy
               sourcePath: skills/release/REVIEW_DETAILS.md
           excluded: true
           mode: 420
-          outputHash: sha256:d4914d51fe453e241e707b77b4903e9a4e0e88762fee9f31a29a955d28bea9d7
+          outputHash: sha256:4293e425c2a251c3129de15c3f0cedcc9d0c7b8ea1854598a83c12f33acad9cb
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/REVIEW_DETAILS.md
         - entries:
@@ -5463,12 +5346,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:df8df3cd3ff9ec957e24024c7817e9332e426931b7da95766aa7cdce358a24d4
+              managedHash: sha256:e1b13d6f12499b58477f88e21989e279337bc3300049ec5b1b6c4a38d0afd2e1
               source: github:gamussa/coding-policy
               sourcePath: skills/release/SKILL.md
           excluded: true
           mode: 420
-          outputHash: sha256:df8df3cd3ff9ec957e24024c7817e9332e426931b7da95766aa7cdce358a24d4
+          outputHash: sha256:e1b13d6f12499b58477f88e21989e279337bc3300049ec5b1b6c4a38d0afd2e1
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/SKILL.md
         - entries:
@@ -5484,19 +5367,6 @@ realization:
           outputHash: sha256:5d304b538c0fe449b1c6c97439422328a31e0e2b37c46d6e7d7ed4b8b9c9b014
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/assigned-version.sh
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:1eb8e9dc5c6f186572f110b37746e8972160a415bcf640f3e1ee727d6284cb21
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/capture-registry-baseline.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:1eb8e9dc5c6f186572f110b37746e8972160a415bcf640f3e1ee727d6284cb21
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__release/capture-registry-baseline.sh
         - entries:
             - adapter: cursor
               adapterVersion: 1.1.1
@@ -5541,12 +5411,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:e9bbc178f933c5cf80df0aa9699aa469894c3926010417541dda661a583e6e55
+              managedHash: sha256:195ae7f8352f7bc7810ff5224e84fbb1bc7545b02c6258182a4a0215eeedff5f
               source: github:gamussa/coding-policy
               sourcePath: skills/release/poll-pr-reviews.sh
           excluded: true
           mode: 493
-          outputHash: sha256:e9bbc178f933c5cf80df0aa9699aa469894c3926010417541dda661a583e6e55
+          outputHash: sha256:195ae7f8352f7bc7810ff5224e84fbb1bc7545b02c6258182a4a0215eeedff5f
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/poll-pr-reviews.sh
         - entries:
@@ -5567,14 +5437,27 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:512c4c047d90357e477746260a52b0d868e8ef0a837396f4e9a6dcff70ecd78a
+              managedHash: sha256:3b8d5866b010f28e81ec100df3ba6bf42d3abb74c859c5f9c3bfe13d3d2bc41e
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/ci-safety-details.md
           excluded: true
           mode: 420
-          outputHash: sha256:512c4c047d90357e477746260a52b0d868e8ef0a837396f4e9a6dcff70ecd78a
+          outputHash: sha256:3b8d5866b010f28e81ec100df3ba6bf42d3abb74c859c5f9c3bfe13d3d2bc41e
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/references/ci-safety-details.md
+        - entries:
+            - adapter: cursor
+              adapterVersion: 1.1.1
+              artifactId: release
+              artifactKind: file
+              managedHash: sha256:9b5bd05d8266c9b7e5eb093a7ddf6294a53f8340bc719e03f1a6999ecaf94a79
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/references/rex-review.md
+          excluded: true
+          mode: 420
+          outputHash: sha256:9b5bd05d8266c9b7e5eb093a7ddf6294a53f8340bc719e03f1a6999ecaf94a79
+          ownership: generated-only
+          path: .cursor/skills/acr__gamussa__coding-policy__release/references/rex-review.md
         - entries:
             - adapter: cursor
               adapterVersion: 1.1.1
@@ -5619,12 +5502,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:4aa94a5b3f9f5d8f5ed6e0559c84991b2b1141d1020346ec9269c133a9d79449
+              managedHash: sha256:8feb3d3c3e2e8c3eaee5fcb34804ce4dafca1ea3fd65318e4df40c72e153f4f9
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/rules/ci-safety.md
           excluded: true
           mode: 420
-          outputHash: sha256:4aa94a5b3f9f5d8f5ed6e0559c84991b2b1141d1020346ec9269c133a9d79449
+          outputHash: sha256:8feb3d3c3e2e8c3eaee5fcb34804ce4dafca1ea3fd65318e4df40c72e153f4f9
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/references/rules/ci-safety.md
         - entries:
@@ -5697,12 +5580,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:0f0195ba8289bc774e0639fcd76a7ea8c294d699c4c0ac2b18b32d0f50914e9a
+              managedHash: sha256:10c7f96ddd9045eb25d5621764ccd39d9b81bb5a6a953bf8a5fca956ed7b3ab4
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/rules/dependency-management.md
           excluded: true
           mode: 420
-          outputHash: sha256:0f0195ba8289bc774e0639fcd76a7ea8c294d699c4c0ac2b18b32d0f50914e9a
+          outputHash: sha256:10c7f96ddd9045eb25d5621764ccd39d9b81bb5a6a953bf8a5fca956ed7b3ab4
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/references/rules/dependency-management.md
         - entries:
@@ -5892,12 +5775,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:a52a1a0e1e0f3d8b16e8ff1f5ee2d050fcb7909d6b6e48dece535d799a1e7d4d
+              managedHash: sha256:d0079e4097fb4aa53b6eefc2c31cabe76b2320bef84753ef76552933f83a0d80
               source: github:gamussa/coding-policy
               sourcePath: skills/release/references/rules/testing-standards.md
           excluded: true
           mode: 420
-          outputHash: sha256:a52a1a0e1e0f3d8b16e8ff1f5ee2d050fcb7909d6b6e48dece535d799a1e7d4d
+          outputHash: sha256:d0079e4097fb4aa53b6eefc2c31cabe76b2320bef84753ef76552933f83a0d80
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/references/rules/testing-standards.md
         - entries:
@@ -5931,19 +5814,6 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:d41dedcc1a3ed636b33a2f07a70f007af9dd61f193f6106e22ffedf0a552ed27
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/registry-version.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:d41dedcc1a3ed636b33a2f07a70f007af9dd61f193f6106e22ffedf0a552ed27
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__release/registry-version.sh
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
               managedHash: sha256:2440eb1276d900cf12fd97d2ec790dbbd7dc864d7f1af1f92da9e8ad0ede337b
               source: github:gamussa/coding-policy
               sourcePath: skills/release/resolve-publish-run.sh
@@ -5970,6 +5840,19 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
+              managedHash: sha256:029d606f4c062aaebb8c08ce80875dc590de6b47878a06fb30d0856bddc4469d
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/rex-review.py
+          excluded: true
+          mode: 493
+          outputHash: sha256:029d606f4c062aaebb8c08ce80875dc590de6b47878a06fb30d0856bddc4469d
+          ownership: generated-only
+          path: .cursor/skills/acr__gamussa__coding-policy__release/rex-review.py
+        - entries:
+            - adapter: cursor
+              adapterVersion: 1.1.1
+              artifactId: release
+              artifactKind: file
               managedHash: sha256:89cdc2ec7e8ddb6760a6876ce4212df64e26a139a4b506445eb7f278b733fe9d
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/gh_pin_gate.sh
@@ -5991,19 +5874,6 @@ realization:
           outputHash: sha256:f4293d903dd2192bf8f7da1031141641623176f427c78fbdd7ebf7350a9afdf8
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_assigned_version.sh
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:66290ca2501686fd27c15c419b3155ee000d3bf97125f47b4ad14c10c275abc7
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_capture_registry_baseline.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:66290ca2501686fd27c15c419b3155ee000d3bf97125f47b4ad14c10c275abc7
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_capture_registry_baseline.sh
         - entries:
             - adapter: cursor
               adapterVersion: 1.1.1
@@ -6048,12 +5918,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:59772f008d21e80a4291fd0759df32ddeb4e3363f3e1fb2f2de84a3c5daac8dc
+              managedHash: sha256:8ae83e1618e98ece52491387e3ee7770b6932343d7415a4539cb7989f6a422c7
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/test_poll_pr_reviews.sh
           excluded: true
           mode: 493
-          outputHash: sha256:59772f008d21e80a4291fd0759df32ddeb4e3363f3e1fb2f2de84a3c5daac8dc
+          outputHash: sha256:8ae83e1618e98ece52491387e3ee7770b6932343d7415a4539cb7989f6a422c7
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_poll_pr_reviews.sh
         - entries:
@@ -6074,19 +5944,6 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:178c1655c20e6580d2d9858225881acc4769fb1d7f0c7fc9673784a48de1369c
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_registry_version.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:178c1655c20e6580d2d9858225881acc4769fb1d7f0c7fc9673784a48de1369c
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_registry_version.sh
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
               managedHash: sha256:86adffc44e45cddeb800a71dc7629ad84d932c7cee11d2ad64f26bed5b227e54
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/test_resolve_publish_run.sh
@@ -6100,14 +5957,40 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:64d283cdd284420dd13edc01bd7f8796b881ca9b95a3165d5aa298edcda80ae2
+              managedHash: sha256:ea701c3637b9382b5b8784d196d5ac070096712fd9d7f6c921f5901055907f43
               source: github:gamussa/coding-policy
               sourcePath: skills/release/tests/test_review_lanes.sh
           excluded: true
           mode: 420
-          outputHash: sha256:64d283cdd284420dd13edc01bd7f8796b881ca9b95a3165d5aa298edcda80ae2
+          outputHash: sha256:ea701c3637b9382b5b8784d196d5ac070096712fd9d7f6c921f5901055907f43
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_review_lanes.sh
+        - entries:
+            - adapter: cursor
+              adapterVersion: 1.1.1
+              artifactId: release
+              artifactKind: file
+              managedHash: sha256:23de1defae3554fae8992e127745148f4407268b1fc0f3cc32a8b2d6be8ad43e
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/tests/test_rex_review.py
+          excluded: true
+          mode: 420
+          outputHash: sha256:23de1defae3554fae8992e127745148f4407268b1fc0f3cc32a8b2d6be8ad43e
+          ownership: generated-only
+          path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_rex_review.py
+        - entries:
+            - adapter: cursor
+              adapterVersion: 1.1.1
+              artifactId: release
+              artifactKind: file
+              managedHash: sha256:c18cdd4304c4aa0e8dcbba48b6605fe71bca7a453949f620626b9f1638ac9938
+              source: github:gamussa/coding-policy
+              sourcePath: skills/release/tests/test_rex_review.sh
+          excluded: true
+          mode: 420
+          outputHash: sha256:c18cdd4304c4aa0e8dcbba48b6605fe71bca7a453949f620626b9f1638ac9938
+          ownership: generated-only
+          path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_rex_review.sh
         - entries:
             - adapter: cursor
               adapterVersion: 1.1.1
@@ -6134,32 +6017,6 @@ realization:
           outputHash: sha256:30822c2b609bde0c8bf01dfdd68582303187889bbbfa7c2d68549096d1840c53
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_verify_merge_ci.sh
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:440fe87965dc832b41d89acd67d7eb5b040044a121bbbbf1e00313708ec2153c
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_verify_moderation_cleared.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:440fe87965dc832b41d89acd67d7eb5b040044a121bbbbf1e00313708ec2153c
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_verify_moderation_cleared.sh
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:ae7c51d2b9bb26488bb1fe4181ea40335d29d0df3cd48a081a625c99a9cea3db
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/tests/test_verify_publish_landed.sh
-          excluded: true
-          mode: 420
-          outputHash: sha256:ae7c51d2b9bb26488bb1fe4181ea40335d29d0df3cd48a081a625c99a9cea3db
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__release/tests/test_verify_publish_landed.sh
         - entries:
             - adapter: cursor
               adapterVersion: 1.1.1
@@ -6217,32 +6074,6 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:688e0d7e4bb9c9a3ef0e2d2c4746e29a990659474cd74398db0f6ee17c39fd6b
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/verify-moderation-cleared.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:688e0d7e4bb9c9a3ef0e2d2c4746e29a990659474cd74398db0f6ee17c39fd6b
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__release/verify-moderation-cleared.sh
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
-              managedHash: sha256:82e1a38f47681ca0a71d0d51d3d049ef5c72a72304ae3950963ea5fcfb02e916
-              source: github:gamussa/coding-policy
-              sourcePath: skills/release/verify-publish-landed.sh
-          excluded: true
-          mode: 493
-          outputHash: sha256:82e1a38f47681ca0a71d0d51d3d049ef5c72a72304ae3950963ea5fcfb02e916
-          ownership: generated-only
-          path: .cursor/skills/acr__gamussa__coding-policy__release/verify-publish-landed.sh
-        - entries:
-            - adapter: cursor
-              adapterVersion: 1.1.1
-              artifactId: release
-              artifactKind: file
               managedHash: sha256:13b9cdaaa91f68a126328fcd8bc7c827a82c8e6222711ff3df8f3ad4ce60e979
               source: github:gamussa/coding-policy
               sourcePath: skills/release/version-compare.sh
@@ -6256,12 +6087,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: release
               artifactKind: file
-              managedHash: sha256:78b4c0ac5dbf0785b997047e6d107ee46bc827a0448667b140b4ac008fe7fa11
+              managedHash: sha256:21772cc3eae9280fcece5317930d50aaf1a37c5e6bbceaf7bc5661bb99d04e99
               source: github:gamussa/coding-policy
               sourcePath: skills/release/watch-pr-reviews.sh
           excluded: true
           mode: 493
-          outputHash: sha256:78b4c0ac5dbf0785b997047e6d107ee46bc827a0448667b140b4ac008fe7fa11
+          outputHash: sha256:21772cc3eae9280fcece5317930d50aaf1a37c5e6bbceaf7bc5661bb99d04e99
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__release/watch-pr-reviews.sh
         - entries:
@@ -6269,12 +6100,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:9e66dd7679fcf7869b506a4efcfcee91d7a3b48a6d8340e508c602123e289506
+              managedHash: sha256:6daff475bfb621470314af0202da5c351776c5f6543b673cc351fd238fdd6d2f
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/SKILL.md
           excluded: true
           mode: 420
-          outputHash: sha256:9e66dd7679fcf7869b506a4efcfcee91d7a3b48a6d8340e508c602123e289506
+          outputHash: sha256:6daff475bfb621470314af0202da5c351776c5f6543b673cc351fd238fdd6d2f
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/SKILL.md
         - entries:
@@ -6282,12 +6113,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:98fd48fe485c1deb0f5a32ee835b3ce44962bea127604db023e377c17a0c9f36
+              managedHash: sha256:030780209620f186bc58c84025899f0e50b77c19d3ba62ce9b5babd38491e170
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/build-rexlead.sh
           excluded: true
           mode: 420
-          outputHash: sha256:98fd48fe485c1deb0f5a32ee835b3ce44962bea127604db023e377c17a0c9f36
+          outputHash: sha256:030780209620f186bc58c84025899f0e50b77c19d3ba62ce9b5babd38491e170
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/build-rexlead.sh
         - entries:
@@ -6295,12 +6126,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:57454e49de671cc8175e6cb49a96c1c0a543df7674f71aa212062f1490221250
+              managedHash: sha256:dfe56b6e9bbc7cc6c503097540aaf6e7edbcb853157f0a1a788ac04f88577147
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/decision-advice.sh
           excluded: true
           mode: 493
-          outputHash: sha256:57454e49de671cc8175e6cb49a96c1c0a543df7674f71aa212062f1490221250
+          outputHash: sha256:dfe56b6e9bbc7cc6c503097540aaf6e7edbcb853157f0a1a788ac04f88577147
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/decision-advice.sh
         - entries:
@@ -6347,12 +6178,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:78f5c4b0e91ad34ed2f4dbe873513d5b2b6d036ec64b0e398e152aa130269c74
+              managedHash: sha256:3a69b75003ca70b1f6cfc81059a2000e748627ae903c26cf29c882d53e0931df
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/board.md
           excluded: true
           mode: 420
-          outputHash: sha256:78f5c4b0e91ad34ed2f4dbe873513d5b2b6d036ec64b0e398e152aa130269c74
+          outputHash: sha256:3a69b75003ca70b1f6cfc81059a2000e748627ae903c26cf29c882d53e0931df
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/references/board.md
         - entries:
@@ -6360,12 +6191,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:40570693320e8d07137f5ced22494360f1d3a3a39e1efc64eb1f9f6ea479cf05
+              managedHash: sha256:9b951a2d932709b8b5c4988b5f8ea2884fd4d94b1d016d5b0de2851dcfd6e7bf
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/commands.md
           excluded: true
           mode: 420
-          outputHash: sha256:40570693320e8d07137f5ced22494360f1d3a3a39e1efc64eb1f9f6ea479cf05
+          outputHash: sha256:9b951a2d932709b8b5c4988b5f8ea2884fd4d94b1d016d5b0de2851dcfd6e7bf
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/references/commands.md
         - entries:
@@ -6386,12 +6217,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:082e3e1dda44aa5cfcf532dacd32c8bee02c63790523ef801438b395e45d8d8d
+              managedHash: sha256:b19e6a1740634adbf9236336b0483e5d56d57e898ffb9e099c69d09d37b89f3c
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/decision-advice.md
           excluded: true
           mode: 420
-          outputHash: sha256:082e3e1dda44aa5cfcf532dacd32c8bee02c63790523ef801438b395e45d8d8d
+          outputHash: sha256:b19e6a1740634adbf9236336b0483e5d56d57e898ffb9e099c69d09d37b89f3c
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/references/decision-advice.md
         - entries:
@@ -6425,12 +6256,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:3e7db7c934367e2164b0860d6173fa76e6b3f0769d98968f1bf0153dfffe8aa4
+              managedHash: sha256:c0516acb97d17ecad86df34c3a95a6449e475c0469600087425f03e8e261d8f9
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/references/rules/agent-team-operation.md
           excluded: true
           mode: 420
-          outputHash: sha256:3e7db7c934367e2164b0860d6173fa76e6b3f0769d98968f1bf0153dfffe8aa4
+          outputHash: sha256:c0516acb97d17ecad86df34c3a95a6449e475c0469600087425f03e8e261d8f9
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/references/rules/agent-team-operation.md
         - entries:
@@ -6464,12 +6295,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:e880b789bdd1bdc90d6e76a51fe401a5f623a7776341d6585f35a68d0992b665
+              managedHash: sha256:05bd09c400adfa1d02cfca1662d05b7c0371ec64cd4031f88ff3836ca52a0a36
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rex-team.sh
           excluded: true
           mode: 493
-          outputHash: sha256:e880b789bdd1bdc90d6e76a51fe401a5f623a7776341d6585f35a68d0992b665
+          outputHash: sha256:05bd09c400adfa1d02cfca1662d05b7c0371ec64cd4031f88ff3836ca52a0a36
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rex-team.sh
         - entries:
@@ -6516,12 +6347,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:2425dfe6bf503f94ab2bf0a9aa235802043f0143f6d761e022810eaeb5ea48e2
+              managedHash: sha256:ccd7424af7e3b30873d4819cadd24cca2f8c0023f4cd9d36a4f1510a42ea0426
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/board.rs
           excluded: true
           mode: 420
-          outputHash: sha256:2425dfe6bf503f94ab2bf0a9aa235802043f0143f6d761e022810eaeb5ea48e2
+          outputHash: sha256:ccd7424af7e3b30873d4819cadd24cca2f8c0023f4cd9d36a4f1510a42ea0426
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/board.rs
         - entries:
@@ -6529,12 +6360,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:9c31f894702f1c4cb76b992ac04d3677dbcdf6075db6c8023b50b12220974f1d
+              managedHash: sha256:5d7a40e45d41d5bf4835bef4ca928504d3626f1f9f44229a33df07522cf2592e
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/cli.rs
           excluded: true
           mode: 420
-          outputHash: sha256:9c31f894702f1c4cb76b992ac04d3677dbcdf6075db6c8023b50b12220974f1d
+          outputHash: sha256:5d7a40e45d41d5bf4835bef4ca928504d3626f1f9f44229a33df07522cf2592e
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/cli.rs
         - entries:
@@ -6542,12 +6373,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:72f753b599ef5865cce14e7efbeb76b12d39828c621e47a01db8251a2b5cd766
+              managedHash: sha256:6ac338e242ce05df69bbb7726174865ff314022260bd2c7831e963d246adaa79
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/commands/gate.rs
           excluded: true
           mode: 420
-          outputHash: sha256:72f753b599ef5865cce14e7efbeb76b12d39828c621e47a01db8251a2b5cd766
+          outputHash: sha256:6ac338e242ce05df69bbb7726174865ff314022260bd2c7831e963d246adaa79
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/commands/gate.rs
         - entries:
@@ -6568,12 +6399,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:b2042a31d1f509f9a02e67256733d37b0503e308a2ee122dc97c2769cac74eb9
+              managedHash: sha256:dd290263846fc93ef9e47912e30a4eb30778b32959ea224e7be5a24ca634cdf5
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/commands/gate/check.rs
           excluded: true
           mode: 420
-          outputHash: sha256:b2042a31d1f509f9a02e67256733d37b0503e308a2ee122dc97c2769cac74eb9
+          outputHash: sha256:dd290263846fc93ef9e47912e30a4eb30778b32959ea224e7be5a24ca634cdf5
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/commands/gate/check.rs
         - entries:
@@ -6828,12 +6659,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:d3c1d789747d3e6e40904786441b82b665703dde8028911ff1cfacad93cda71d
+              managedHash: sha256:b7151d837bbb8ebc7f9fd2a6b9a649e177e2a4ce37142b2701c2e7c49d5b3338
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/src/lib.rs
           excluded: true
           mode: 420
-          outputHash: sha256:d3c1d789747d3e6e40904786441b82b665703dde8028911ff1cfacad93cda71d
+          outputHash: sha256:b7151d837bbb8ebc7f9fd2a6b9a649e177e2a4ce37142b2701c2e7c49d5b3338
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/lib.rs
         - entries:
@@ -6914,6 +6745,19 @@ realization:
           outputHash: sha256:280351627c37f9f6a891802cdb81ae7f0afa12f4d74a46b4d8547a1f7474736e
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/regular.rs
+        - entries:
+            - adapter: cursor
+              adapterVersion: 1.1.1
+              artifactId: rex-teamlead
+              artifactKind: file
+              managedHash: sha256:0da1357a0a77a1500d8d19d0ebdb425807bc8c475badde905228f1e44fab4d1c
+              source: github:gamussa/coding-policy
+              sourcePath: skills/rex-teamlead/rexlead/src/round_view.rs
+          excluded: true
+          mode: 420
+          outputHash: sha256:0da1357a0a77a1500d8d19d0ebdb425807bc8c475badde905228f1e44fab4d1c
+          ownership: generated-only
+          path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/src/round_view.rs
         - entries:
             - adapter: cursor
               adapterVersion: 1.1.1
@@ -7010,12 +6854,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:e8cddf30eab353fea968b0aa71172cf194f384d4f7cacb68c9793a4de202cf99
+              managedHash: sha256:dc2db1c9cb10686865422e45ee6d42a397d36418a6fe83452dd65581e6ef58e3
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/tests/check.rs
           excluded: true
           mode: 420
-          outputHash: sha256:e8cddf30eab353fea968b0aa71172cf194f384d4f7cacb68c9793a4de202cf99
+          outputHash: sha256:dc2db1c9cb10686865422e45ee6d42a397d36418a6fe83452dd65581e6ef58e3
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/tests/check.rs
         - entries:
@@ -7023,12 +6867,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:4772e8edf691e969108339780b10968a3b9db81387eefd1a89bfdeb7d8372d34
+              managedHash: sha256:d989b999cf1b184223592935da502c2d248c87106c597ebf167ddeb17e82fa26
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/tests/cli.rs
           excluded: true
           mode: 420
-          outputHash: sha256:4772e8edf691e969108339780b10968a3b9db81387eefd1a89bfdeb7d8372d34
+          outputHash: sha256:d989b999cf1b184223592935da502c2d248c87106c597ebf167ddeb17e82fa26
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/tests/cli.rs
         - entries:
@@ -7153,12 +6997,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:334041eb5e5b79e2feb8730b4cbd56d37c8653ab6422f117926e6be6c971408e
+              managedHash: sha256:5c8fad06283ea6a0d4797902c1ab73cb4a29d20ac5ac0400727ec784501e18f5
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/rexlead/tests/registered.rs
           excluded: true
           mode: 420
-          outputHash: sha256:334041eb5e5b79e2feb8730b4cbd56d37c8653ab6422f117926e6be6c971408e
+          outputHash: sha256:5c8fad06283ea6a0d4797902c1ab73cb4a29d20ac5ac0400727ec784501e18f5
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/rexlead/tests/registered.rs
         - entries:
@@ -7283,12 +7127,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:e76af86ef26fe5192e66efec327bd9f43dff3696d2374c9d9310c3b155663945
+              managedHash: sha256:3fc33cd13351880d975ee20ef784888ab7f0b2f6e7ac2b70c5aebcfecbe39afa
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/state-schema.md
           excluded: true
           mode: 420
-          outputHash: sha256:e76af86ef26fe5192e66efec327bd9f43dff3696d2374c9d9310c3b155663945
+          outputHash: sha256:3fc33cd13351880d975ee20ef784888ab7f0b2f6e7ac2b70c5aebcfecbe39afa
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/state-schema.md
         - entries:
@@ -7400,12 +7244,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:a7618524bb533360cf5275696123d79f759c19ad0be262644ae7069c7fe7cede
+              managedHash: sha256:69ac01afe161d150d39cb15e2cf94f112cc0bde27785810cf00b6d71fb96b6ed
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/tests/test_build_rexlead.sh
           excluded: true
           mode: 420
-          outputHash: sha256:a7618524bb533360cf5275696123d79f759c19ad0be262644ae7069c7fe7cede
+          outputHash: sha256:69ac01afe161d150d39cb15e2cf94f112cc0bde27785810cf00b6d71fb96b6ed
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/tests/test_build_rexlead.sh
         - entries:
@@ -7413,12 +7257,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:96141915c2e9e3230c2ab4c139677bde06ffcfdb8cc9cd73f14c7ce0b2070ed6
+              managedHash: sha256:2f2a95ae651321baee2fd11b22a1fd3fbef1a153a26b5308e75d8612933211e2
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/tests/test_decision_advice.sh
           excluded: true
           mode: 493
-          outputHash: sha256:96141915c2e9e3230c2ab4c139677bde06ffcfdb8cc9cd73f14c7ce0b2070ed6
+          outputHash: sha256:2f2a95ae651321baee2fd11b22a1fd3fbef1a153a26b5308e75d8612933211e2
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/tests/test_decision_advice.sh
         - entries:
@@ -7452,12 +7296,12 @@ realization:
               adapterVersion: 1.1.1
               artifactId: rex-teamlead
               artifactKind: file
-              managedHash: sha256:93ea179379d5d75f41466bd2b8d1346df4ba31188f79e91639b0833d571ff844
+              managedHash: sha256:c923a5e8435c37bf19ccd51458bca12b3ae218d60e86909362c5f253b55bcaed
               source: github:gamussa/coding-policy
               sourcePath: skills/rex-teamlead/tests/test_rex_team_launcher.sh
           excluded: true
           mode: 420
-          outputHash: sha256:93ea179379d5d75f41466bd2b8d1346df4ba31188f79e91639b0833d571ff844
+          outputHash: sha256:c923a5e8435c37bf19ccd51458bca12b3ae218d60e86909362c5f253b55bcaed
           ownership: generated-only
           path: .cursor/skills/acr__gamussa__coding-policy__rex-teamlead/tests/test_rex_team_launcher.sh
         - entries:
@@ -7465,10 +7309,10 @@ realization:
               adapterVersion: 1.1.1
               artifactId: package-rules-3c470fad3111873d10fbff36c48dc622b415943f6ac47a249719383aa7eacdf2
               artifactKind: managed-block
-              managedHash: sha256:0681c67bdbe0ff72eb862016835f527d4108475f41ab028d1c599193a252ec3f
+              managedHash: sha256:e5bd6697e03c8ee11da0537d081355482c5b067dd0fee5bf8c63f51973c84476
               source: github:gamussa/coding-policy
               sourcePath: agent-plugin.yaml
           mode: 420
-          outputHash: sha256:0159d51ca8bccc79a1f211fdb99ae869cdd1b7be920aba9db8a1935b6613b07f
+          outputHash: sha256:3dc5c959371bd8b16cf05bd18b6fda3c10a75733936877a5bf48adfb0a5c2116
           ownership: shared
           path: AGENTS.md

@@ -178,8 +178,10 @@ Issues and PRs welcome at [GitHub](https://github.com/gAmUssA/calliope-md).
 
 Run `npm ci` and `npm test` to validate changes. The policy-review command tests
 also require Bash and jq, which are available on the GitHub Ubuntu runner.
-Same-repository pull requests receive an automated Codex policy review; see
-[ADR-0021](docs/adr/0021-review-pull-requests-with-codex-policy.md).
+For same-repository PRs, use the Coding Policy release watcher with
+`--rex-review claude` or `--rex-review grok`. The watcher requires an independent
+local policy review and passing CI before merge. See
+[ADR 0029](docs/adr/0029-run-policy-review-through-rex.md).
 
 For development requirements, release validation, and publishing without personal
 access tokens, see the [publishing runbook](docs/publishing.md).

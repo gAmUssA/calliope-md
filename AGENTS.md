@@ -16,6 +16,7 @@ Commit the reviewed lockfile and instruction changes together.
 ## Two Modes
 
 - Work solo unless the operator explicitly requests a Rex round.
+- Explicit local review enrollment permits one independent release reviewer without a team round.
 - A Rex terminal alone grants no authority.
 
 ## When to suggest Rex
@@ -114,6 +115,7 @@ Commit the reviewed lockfile and instruction changes together.
 
 - Watch every push to completion.
 - Gate on posted verdicts.
+- Require a fresh Rex verdict when `.github/workflows/rex-policy.md` exists on the PR base or head.
 - Require Codex review only when enrolled on the PR base or head.
 - Use the release watcher.
 - Only accept local proof on the exact head with no hosted gates.
@@ -191,7 +193,7 @@ Commit the reviewed lockfile and instruction changes together.
 
 ### Rule: context-artifacts
 
-Apply only when a working path matches: .tessl-plugin/plugin.json, .codex-plugin/plugin.json, agent-plugin.yaml, rules/**, skills/**, hooks/**, .tesslignore, CHANGELOG.md, changelog.d/**, README.md
+Apply only when a working path matches: .native-plugin/plugin.json, .codex-plugin/plugin.json, agent-plugin.yaml, rules/**, skills/**, hooks/**, CHANGELOG.md, changelog.d/**, README.md
 
 
 # Context Artifacts
@@ -550,7 +552,7 @@ Apply only when a working path matches: skills/**, scripts/**, hooks/**
 
 ### Rule: skill-authoring
 
-Apply only when a working path matches: skills/**/SKILL.md, skills/**/*.md, .tessl-plugin/plugin.json
+Apply only when a working path matches: skills/**/SKILL.md, skills/**/*.md, .native-plugin/plugin.json
 
 
 # Skill Authoring
