@@ -22,3 +22,6 @@ out/
 .agents/*
 !.agents/.gitignore
 !.agents/registry.lock
+/.codex/skills/acr__gamussa__coding-policy__*/
+/.cursor/skills/acr__gamussa__coding-policy__*/
+/.cursor/rules/acr__gamussa__coding-policy__*.mdc
