@@ -26,13 +26,15 @@ These were reconstructed from the `openspec/` change archive and verified agains
 | [0019](0019-scope-mermaid-caches-by-document-and-theme.md) | Key mermaid caches by document, theme and content | Accepted | 2026-07-06 |
 | [0018](0018-bundle-one-copy-of-beautiful-mermaid.md) | Load beautiful-mermaid through a single specifier and minify on prepublish | Superseded by ADR-0024 | 2026-08-20 |
 | [0020](0020-publish-with-github-actions-trusted-identity.md) | Publish one VSIX through GitHub Actions trusted identity | Accepted | 2026-12-07 |
-| [0021](0021-review-pull-requests-with-codex-policy.md) | Review pull requests against coding-policy with Codex | Accepted | 2026-12-07 |
+| [0021](0021-review-pull-requests-with-codex-policy.md) | Review pull requests against coding-policy with Codex | Superseded by ADR-0028 and ADR-0029 | 2026-12-07 |
 | [0022](0022-share-yaml-and-toml-frontmatter-detection.md) | Share YAML and TOML frontmatter detection | Accepted | 2026-12-07 |
 | [0023](0023-type-check-with-typescript-7.md) | Type-check with TypeScript 7 | Accepted | 2026-12-08 |
 | [0024](0024-import-mermaid-esm-renderers.md) | Import both Mermaid renderers from the ESM entry | Accepted | 2026-12-08 |
 | [0025](0025-render-and-resolve-basic-wikilinks.md) | Render and resolve basic Wikilinks through the link pipeline | Accepted | 2026-12-08 |
 | [0026](0026-render-callouts-with-native-folding.md) | Render callouts with native folding | Accepted | 2026-12-08 |
 | [0027](0027-distribute-calliope-paper-as-a-standalone-theme.md) | Distribute Calliope Paper as a standalone theme | Accepted | 2026-12-08 |
+| [0028](0028-install-coding-policy-with-acr.md) | Install coding policy with ACR | Accepted | 2026-12-17 |
+| [0029](0029-run-policy-review-through-rex.md) | Run policy review through Rex | Accepted | 2026-12-17 |
 
 ## Threads worth following
 

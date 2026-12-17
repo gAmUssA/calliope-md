@@ -1,6 +1,6 @@
 # 21. Review pull requests against coding-policy with Codex
 
-- **Status:** Accepted. [ADR 0028](0028-install-coding-policy-with-acr.md) supersedes the local installation choice.
+- **Status:** Superseded by [ADR 0029](0029-run-policy-review-through-rex.md) for policy review. [ADR 0028](0028-install-coding-policy-with-acr.md) supersedes the local installation choice.
 - **Date:** 2026-12-07
 
 ## Context
