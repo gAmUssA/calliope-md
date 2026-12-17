@@ -20,7 +20,7 @@ docs/**
 .mcp.json
 AGENTS.md
 CLAUDE.md
-tessl.json
+agents.yaml
 .env.example
 .beans/**
 .beans.yml
