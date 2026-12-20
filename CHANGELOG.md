@@ -5,6 +5,19 @@ All notable changes to the Calliope extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.0] - 2026-12-20
+
+### Added
+
+- Style a bounded subset of single-line HTML using the existing inline renderers. Support emphasis, keyboard hints, code, headings, web/mail links and images. Keep image loading opt-in and unsupported markup literal.
+- Color keywords, strings, numbers and comments in explicitly prefixed JavaScript, TypeScript and Python inline code. Cache token ranges and cap snippet size and visible token count. See [ADR 0030](docs/adr/0030-bound-html-and-inline-code-rendering.md).
+
+### Fixed
+
+- Calculate Markdown link positions from the link's start instead of rescanning the document for each range. This removes repeated work in documents containing many links.
+- Clear inline token and language-prefix decorations when inline-code rendering is disabled.
+- Preserve full multi-backtick delimiters and use source offsets when detecting inline-code language prefixes.
+
 ## [0.13.0] - 2026-12-08
 
 ### Added

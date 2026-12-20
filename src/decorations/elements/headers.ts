@@ -80,6 +80,11 @@ export function createHeaderDecorations(
     } else if (visibility === 'ghost') {
       result.syntaxGhost.push(syntaxDecoration);
     }
+    if (header.closeSyntaxRange && visibility !== 'raw') {
+      const close = header.closeSyntaxRange;
+      const decoration = { range: new vscode.Range(close.start.line - 1, close.start.column - 1, close.end.line - 1, close.end.column - 1) };
+      (visibility === 'rendered' ? result.syntaxHidden : result.syntaxGhost).push(decoration);
+    }
     // 'raw' state: no decoration on syntax, shows at full opacity
   }
 

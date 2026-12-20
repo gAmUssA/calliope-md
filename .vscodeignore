@@ -33,6 +33,7 @@ test/**
 out/parser/**
 out/providers/**
 out/decorations/**
+out/reading/**
 1.flink.sql
 Makefile
 images/icon-source.png

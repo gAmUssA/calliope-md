@@ -23,7 +23,10 @@ export interface DecorationTypes {
 
   // Inline code
   inlineCode: vscode.TextEditorDecorationType;
-  inlineCodeTypescript: vscode.TextEditorDecorationType;
+  inlineCodeKeyword: vscode.TextEditorDecorationType;
+  inlineCodeString: vscode.TextEditorDecorationType;
+  inlineCodeNumber: vscode.TextEditorDecorationType;
+  inlineCodeComment: vscode.TextEditorDecorationType;
   inlineCodeLanguagePrefix: vscode.TextEditorDecorationType;
 
   // Links
@@ -183,11 +186,10 @@ export function createDecorationTypes(ghostOpacity: number): DecorationTypes {
       backgroundColor: new vscode.ThemeColor('textCodeBlock.background'),
       borderRadius: '3px',
     }),
-    inlineCodeTypescript: vscode.window.createTextEditorDecorationType({
-      backgroundColor: new vscode.ThemeColor('textCodeBlock.background'),
-      color: new vscode.ThemeColor('variable.other.readwrite.ts'),
-      borderRadius: '3px',
-    }),
+    inlineCodeKeyword: vscode.window.createTextEditorDecorationType({ color: new vscode.ThemeColor('symbolIcon.keywordForeground') }),
+    inlineCodeString: vscode.window.createTextEditorDecorationType({ color: new vscode.ThemeColor('symbolIcon.stringForeground') }),
+    inlineCodeNumber: vscode.window.createTextEditorDecorationType({ color: new vscode.ThemeColor('symbolIcon.numberForeground') }),
+    inlineCodeComment: vscode.window.createTextEditorDecorationType({ color: new vscode.ThemeColor('descriptionForeground'), fontStyle: 'italic' }),
     inlineCodeLanguagePrefix: vscode.window.createTextEditorDecorationType({
       backgroundColor: new vscode.ThemeColor('textCodeBlock.background'),
       opacity: '0.5',

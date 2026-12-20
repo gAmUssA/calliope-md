@@ -31,7 +31,7 @@ Calliope brings Ulysses-style hybrid WYSIWYG editing to VS Code. Write in Markdo
 | `*italic*`           | *italic*                               |
 | `~~strike~~`         | ~~strike~~                             |
 | `` `code` ``         | `code` with background                 |
-| `` `ts:code` ``      | TypeScript-highlighted code            |
+| `` `ts:code` `` / `` `js:code` `` / `` `py:code` `` | Colored keywords, strings, numbers and comments |
 | `[link](url)`        | [link](#) (clickable, URL hidden)      |
 | `[[note]]` / `[[note\|Label]]` | Clickable note name or label, brackets hidden |
 | `- [ ] task`         | ☐ task (clickable checkbox)            |
@@ -49,6 +49,24 @@ Calliope brings Ulysses-style hybrid WYSIWYG editing to VS Code. Write in Markdo
 1. **Rendered** — Cursor elsewhere: syntax completely hidden
 2. **Ghost** — Cursor on line: syntax at 30% opacity (hint it exists)
 3. **Raw** — Cursor inside: full syntax visible for editing
+
+### HTML and inline code
+
+Calliope styles single-line `<b>`, `<strong>`, `<i>`, `<em>`, `<s>`, `<del>`,
+`<strike>`, `<code>`, `<kbd>` and `<h1>` through `<h6>` elements. It also handles
+`<a href="https://example.com">` links and `<img src="./image.png" alt="Description">`
+images. Existing rendering settings apply; images remain off by default.
+
+HTML links accept HTTP, HTTPS and mailto targets. Images accept HTTP, HTTPS and
+relative paths. Only quoted `href`/`title` attributes on links and `src`/`alt`/`title`
+attributes on images are supported. Multiline blocks, layout attributes, styles,
+scripts and malformed tag groups stay visible as source.
+
+Prefix inline code with `ts:`, `js:` or `py:` for token colors. The long names
+`typescript:`, `javascript:` and `python:` work too. Snippets over 4096 characters
+or 256 tokens keep their code background without added token colors. Calliope
+caps colored tokens at 2048 per visible update and reuses them while the cursor
+moves. See [rendering measurements and limits](docs/rendering-performance.md).
 
 ### Wikilinks
 
@@ -108,7 +126,7 @@ bodies separately. Custom types and inline collapse buttons are not supported.
 ### From VSIX
 
 ```bash
-code --install-extension calliope-md-0.13.0.vsix
+code --install-extension calliope-md-0.14.0.vsix
 ```
 
 ## Commands
@@ -152,7 +170,7 @@ code --install-extension calliope-md-0.13.0.vsix
 - **Hover mermaid code blocks** in ASCII mode to view the ASCII diagram
 - **Presentation mode** — Increases font size, hides UI chrome, applies clean background for demos
 - Use `Calliope: Toggle` to quickly switch between rendered and raw view
-- **TypeScript highlighting** — Add `ts:` prefix to inline code for language-specific highlighting (e.g., `` `ts:const x: number = 5` ``)
+- **Inline token colors**: Add a language prefix to color keywords, strings, numbers and comments, for example `` `ts:const x: number = 5` ``.
   - Supported prefixes: `ts:`, `typescript:`, `js:`, `javascript:`, `py:`, `python:`
 
 **Note on ASCII mode**: Due to VS Code decoration API limitations, ASCII diagrams cannot be rendered inline. They appear as an indicator with hover tooltip support.

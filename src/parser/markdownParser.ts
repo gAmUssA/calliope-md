@@ -5,6 +5,7 @@ import { visit, SKIP } from 'unist-util-visit';
 import type { Node, Parent } from 'unist';
 import { detectFrontmatter, maskFrontmatter } from './frontmatter';
 import { parseWikiLinks, type OffsetRange } from './wikiLinks';
+import { parseHtml } from './html';
 import type {
   ParsedDocument,
   HeaderElement,
@@ -54,7 +55,9 @@ export function parseMarkdown(text: string): ParsedDocument {
   const markdownText = maskFrontmatter(text, frontmatter);
   const tree = parser.parse(markdownText) as MdastNode;
   const excluded: OffsetRange[] = [];
+  const htmlRanges: SourceRange[] = [];
   visit(tree, (node: MdastNode) => {
+    if (node.type === 'html' && node.position) htmlRanges.push(node.position as SourceRange);
     if (node.position && ['code', 'inlineCode', 'html', 'link', 'linkReference', 'image', 'imageReference', 'definition'].includes(node.type)) {
       excluded.push({ start: node.position.start.offset, end: node.position.end.offset });
       return SKIP;
@@ -127,16 +130,28 @@ export function parseMarkdown(text: string): ParsedDocument {
     }
   });
 
+  const html = parseHtml(text, htmlRanges);
+  const literal = html.inlineCodes.sort((a, b) => a.range.start.offset - b.range.start.offset);
+  const outsideHtmlCode = (element: { range: SourceRange }): boolean => {
+    let low = 0;
+    let high = literal.length;
+    while (low < high) {
+      const mid = (low + high) >>> 1;
+      if (literal[mid].range.start.offset <= element.range.start.offset) low = mid + 1;
+      else high = mid;
+    }
+    return low === 0 || element.range.end.offset > literal[low - 1].range.end.offset;
+  };
   return {
-    headers,
-    emphasis,
+    headers: [...headers, ...html.headers],
+    emphasis: [...emphasis.filter(outsideHtmlCode), ...html.emphasis],
     taskLists,
-    inlineCodes,
-    links: links.sort((a, b) => a.range.start.offset - b.range.start.offset),
+    inlineCodes: [...inlineCodes.filter(outsideHtmlCode), ...html.inlineCodes],
+    links: [...links.filter(outsideHtmlCode), ...html.links].sort((a, b) => a.range.start.offset - b.range.start.offset),
     blockquotes,
     horizontalRules,
     fencedCodes,
-    images,
+    images: [...images.filter(outsideHtmlCode), ...html.images],
     listItems,
     metadata,
     tables,
@@ -311,13 +326,13 @@ function extractInlineCode(node: MdastNode, text: string, inlineCodes: InlineCod
   if (!node.position) return;
 
   const pos = node.position;
-  const value = node.value || '';
-  
-  // Check for language prefix: `ts:code`, `js:code`, etc.
+  const markerLength = text.slice(pos.start.offset, pos.end.offset).match(/^`+/)![0].length;
+  const value = text.slice(pos.start.offset + markerLength, pos.end.offset - markerLength);
+
+  // Match the source prefix; remark normalizes spaces and line breaks in value.
   const langMatch = value.match(/^(ts|typescript|js|javascript|py|python):/i);
   const language = langMatch ? langMatch[1].toLowerCase() : undefined;
-  
-  // Adjust content range if language prefix exists
+
   const prefixLength = langMatch ? langMatch[0].length : 0;
 
   inlineCodes.push({
@@ -329,15 +344,15 @@ function extractInlineCode(node: MdastNode, text: string, inlineCodes: InlineCod
     },
     openMarkerRange: {
       start: { line: pos.start.line, column: pos.start.column, offset: pos.start.offset },
-      end: { line: pos.start.line, column: pos.start.column + 1, offset: pos.start.offset + 1 },
+      end: { line: pos.start.line, column: pos.start.column + markerLength, offset: pos.start.offset + markerLength },
     },
     closeMarkerRange: {
-      start: { line: pos.end.line, column: pos.end.column - 1, offset: pos.end.offset - 1 },
+      start: { line: pos.end.line, column: pos.end.column - markerLength, offset: pos.end.offset - markerLength },
       end: { line: pos.end.line, column: pos.end.column, offset: pos.end.offset },
     },
     contentRange: {
-      start: { line: pos.start.line, column: pos.start.column + 1 + prefixLength, offset: pos.start.offset + 1 + prefixLength },
-      end: { line: pos.end.line, column: pos.end.column - 1, offset: pos.end.offset - 1 },
+      start: { line: pos.start.line, column: pos.start.column + markerLength + prefixLength, offset: pos.start.offset + markerLength + prefixLength },
+      end: { line: pos.end.line, column: pos.end.column - markerLength, offset: pos.end.offset - markerLength },
     },
   });
 }
@@ -373,9 +388,9 @@ function extractLink(node: MdastNode, text: string, links: LinkElement[]): void 
 
   // Calculate line/column for positions
   const getLineCol = (offset: number) => {
-    let line = 1;
-    let lastNewline = -1;
-    for (let i = 0; i < offset; i++) {
+    let line = pos.start.line;
+    let lastNewline = pos.start.offset - pos.start.column;
+    for (let i = pos.start.offset; i < offset; i++) {
       if (text[i] === '\n') {
         line++;
         lastNewline = i;
