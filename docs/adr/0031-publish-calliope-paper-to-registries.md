@@ -1,6 +1,6 @@
 # 0031: Publish Calliope Paper to registries
 
-- Status: Accepted
+- Status: superseded by [0032](0032-bootstrap-open-vsx-through-browser-publishing.md)
 - Date: 2026-12-20
 
 ## Context

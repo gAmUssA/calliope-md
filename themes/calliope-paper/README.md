@@ -45,7 +45,8 @@ For a visual check, install the built VSIX into a separate VS Code profile. Sele
 
 The theme has its own version. The shared workflow publishes it when dispatched
 with `extension=calliope-paper`; see the [publishing guide](https://github.com/gAmUssA/calliope-md/blob/main/docs/publishing.md#calliope-paper).
-Open VSX requires a first token-based publication and a separate trusted publisher
-registration for `vikgamov.calliope-paper` before later OIDC releases.
+For the first Open VSX release, upload the verified VSIX through its signed-in
+Publish page. Register a trusted publisher for `vikgamov.calliope-paper` afterward
+so later versions use OIDC.
 
 MIT licensed.
