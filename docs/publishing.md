@@ -112,20 +112,14 @@ select Calliope MD, including the existing Makefile shortcuts.
 
 Open VSX requires an existing active version before accepting a trusted publisher
 registration. For the theme's first publication, download the verified
-`release-theme-vsix` artifact from the exact merged workflow run. From the
-repository root with its locked dependencies installed, publish that VSIX in a
-terminal where the maintainer has set `OVSX_PAT` securely:
-
-```sh
-npx --no-install ovsx publish /path/to/calliope-paper.vsix
-```
-
-Keep that token out of source, logs and workflow secrets. After confirming the
-public version, revoke the bootstrap token and unset `OVSX_PAT`. Register a new
+`release-theme-vsix` artifact from the exact merged workflow run. Sign in to the
+[Open VSX Publish page](https://open-vsx.org/publish), select that VSIX and confirm
+the publication. This browser route does not require creating or handling a PAT.
+Verify the public version and palette against the downloaded artifact. Register a new
 Open VSX trusted publisher for namespace `vikgamov`, extension `calliope-paper`,
 GitHub owner `gAmUssA`, repository `calliope-md`, workflow `publish.yml`, environment
 `marketplace`. The renderer's registration does not cover the theme. Subsequent
-theme versions can use `registry=both` with no PAT. See the
+theme versions can use `registry=both` with no PAT. See [ADR 0032](adr/0032-bootstrap-open-vsx-through-browser-publishing.md) and the
 [Open VSX prerequisites](https://github.com/eclipse-openvsx/openvsx/wiki/Trusted-Publishing#before-you-start).
 
 ## Verify and recover

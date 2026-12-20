@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-20T23:07:41Z
-updated_at: 2026-12-20T23:15:46Z
+updated_at: 2026-12-20T23:20:27Z
 ---
 
 Publish the standalone paper theme with no renderer runtime changes.
@@ -25,3 +25,14 @@ Validation: 271 tests passed; tsc --noEmit, shellcheck and YAML parsing passed; 
 Applied surface, sentence/structure and assignment-preservation copy sweeps. Final mechanical checks had no required hits. Retained contextual low-burstiness matches in README compatibility facts, publishing setup/version/recovery procedures and ADR context/decision/consequences: each sentence conveys a distinct constraint or next action; similar lengths do not establish a rhetorical defect. Existing wording remains outside the scoped edit.
 
 Live Open VSX settings show only the renderer trust registration; Calliope Paper is absent from the extension dropdown, matching the documented existing-version prerequisite. Marketplace can use the publisher-level trust policy. External delivery is tracked by the PR and its publication runs; Open VSX initial publication remains a maintainer setup step.
+
+## First-publication correction
+
+The live Open VSX Publish page accepts a VSIX upload in the signed-in browser. This removes the need to handle a PAT for the first release, despite the trusted-publishing guide describing the CLI bootstrap path.
+
+- [x] Correct first-publication instructions and record the browser route
+- [x] Repackage and verify the corrected 1.0.1 release copy
+
+Version 1.0.1 has not been published to either registry, so reuse its pending release entry.
+
+Correction verification: 271 tests, TypeScript diagnostics, shellcheck and packaging passed; corrected VSIX is 7 files and 6.74 KB. ADR 0032 supersedes only the initial Open VSX procedure. Three copy passes and final mechanical sweeps found no required hits. Retained the README publishing paragraph and publishing-guide browser sequence despite similar sentence lengths: dispatch, first upload and later registration are separate operational steps grounded in the live UI. No palette or runtime changes.
