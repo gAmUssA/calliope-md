@@ -428,7 +428,7 @@ function clearAllDecorations(editor: vscode.TextEditor): void {
   editor.setDecorations(decorationTypes.strikethrough, emptyArray);
   editor.setDecorations(decorationTypes.taskCheckbox, emptyArray);
   editor.setDecorations(decorationTypes.taskCompletedLine, emptyArray);
-  editor.setDecorations(decorationTypes.inlineCode, emptyArray);
+  clearCodeDecorations(editor);
   editor.setDecorations(decorationTypes.linkText, emptyArray);
 
   // Phase 2 elements
@@ -489,6 +489,7 @@ function clearTaskListDecorations(editor: vscode.TextEditor): void {
 function clearCodeDecorations(editor: vscode.TextEditor): void {
   if (!decorationTypes) return;
   editor.setDecorations(decorationTypes.inlineCode, []);
+  for (const key of ['inlineCodeKeyword', 'inlineCodeString', 'inlineCodeNumber', 'inlineCodeComment', 'inlineCodeLanguagePrefix'] as const) editor.setDecorations(decorationTypes[key], []);
 }
 
 function clearLinkDecorations(editor: vscode.TextEditor): void {
