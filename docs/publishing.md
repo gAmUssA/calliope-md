@@ -1,14 +1,16 @@
 # Publish Calliope with GitHub Actions
 
 Calliope's release workflow is `.github/workflows/publish.yml`. It installs the
-lockfile, type-checks, runs tests and packages one VSIX. Separate publishing jobs
-upload that artifact to Visual Studio Marketplace and Open VSX. Pull requests and
-manual runs with `publish=false` only validate and retain the VSIX for 14 days.
+lockfile, type-checks, runs tests and packages the renderer and theme separately.
+The `extension` input selects `calliope-md` by default or `calliope-paper`.
+Separate publishing jobs upload the selected artifact to Visual Studio Marketplace
+and Open VSX. Pull requests and manual runs with `publish=false` only validate and
+retain both VSIX files for 14 days.
 Publishing runs only for an explicit dispatch from `main`.
 
 ## Why replace the local publish commands?
 
-Microsoft says global Azure DevOps PATs retired on December 1, 2026. Its recommended
+Microsoft schedules global Azure DevOps PAT retirement for January 27, 2027. Its recommended
 GitHub Actions flow uses trusted publishing: Marketplace exchanges GitHub's OIDC
 identity for a short-lived publishing credential. `vsce publish --oidc` performs
 the exchange; no `VSCE_PAT` secret or Azure app registration is needed for this
@@ -90,11 +92,49 @@ the version on remote `main`, not local edits, and return before publishing fini
 The old combined bump-and-publish targets are removed: version changes go through
 review first.
 
+## Calliope Paper
+
+The theme's manifest and changelog are under `themes/calliope-paper/`. Bump that
+version for a theme release; the root renderer version stays separate. Run
+`npm test` and `npm run package:theme` to validate and build `calliope-paper.vsix`.
+The website's 1.0.0 download retains the same palette as registry version 1.0.1.
+
+Publish the theme to VS Code Marketplace through the existing publisher policy:
+
+```sh
+gh workflow run publish.yml --repo github.com/gAmUssA/calliope-md --ref main \
+  -f extension=calliope-paper -f publish=true -f registry=vscode
+```
+
+The theme artifact is `release-theme-vsix`. A manual validation run can use the
+same command with `publish=false`. Dispatches that omit `extension` continue to
+select Calliope MD, including the existing Makefile shortcuts.
+
+Open VSX requires an existing active version before accepting a trusted publisher
+registration. For the theme's first publication, download the verified
+`release-theme-vsix` artifact from the exact merged workflow run. From the
+repository root with its locked dependencies installed, publish that VSIX in a
+terminal where the maintainer has set `OVSX_PAT` securely:
+
+```sh
+npx --no-install ovsx publish /path/to/calliope-paper.vsix
+```
+
+Keep that token out of source, logs and workflow secrets. After confirming the
+public version, revoke the bootstrap token and unset `OVSX_PAT`. Register a new
+Open VSX trusted publisher for namespace `vikgamov`, extension `calliope-paper`,
+GitHub owner `gAmUssA`, repository `calliope-md`, workflow `publish.yml`, environment
+`marketplace`. The renderer's registration does not cover the theme. Subsequent
+theme versions can use `registry=both` with no PAT. See the
+[Open VSX prerequisites](https://github.com/eclipse-openvsx/openvsx/wiki/Trusted-Publishing#before-you-start).
+
 ## Verify and recover
 
 Watch the specific dispatched run and verify its commit before treating it as a
 release. Confirm the new version on [Marketplace](https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md)
 and, when selected, [Open VSX](https://open-vsx.org/extension/vikgamov/calliope-md).
+For Calliope Paper, check its [Marketplace](https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-paper)
+and [Open VSX](https://open-vsx.org/extension/vikgamov/calliope-paper) listings instead.
 
 If one registry fails, use **Re-run failed jobs** on that same run within the
 artifact retention window. It reuses the original VSIX while leaving the successful
