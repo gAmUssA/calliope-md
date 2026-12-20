@@ -4,6 +4,18 @@ A light VS Code theme drawn from the writing room at [gamov.io/calliope](https:/
 
 ## Install
 
+Search for **Calliope Paper** by **vikgamov** in VS Code's Extensions view, or run:
+
+```sh
+code --install-extension vikgamov.calliope-paper
+```
+
+Then run **Preferences: Color Theme** and select **Calliope Paper**.
+The [Marketplace listing](https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-paper)
+provides the current registry release.
+
+For a direct download with the same colors:
+
 1. Download **Calliope Paper 1.0.0 (.vsix)** from [the Calliope website](https://gamov.io/calliope/#theme).
 2. In VS Code, run **Extensions: Install from VSIX...** from the Command Palette and select the downloaded file.
 3. Run **Preferences: Color Theme** and choose **Calliope Paper**.
@@ -28,5 +40,12 @@ The output is `calliope-paper.vsix`. This package contains only declarative them
 `npm test` checks syntax and workbench text contrast and the declarative theme registration. CI also packages the theme as the `calliope-paper-vsix` artifact.
 
 For a visual check, install the built VSIX into a separate VS Code profile. Select Calliope Paper, open Markdown and TypeScript files, and inspect the Explorer, tabs, Command Palette, Find, terminal, selections, and diagnostics. Text should remain readable across those surfaces. Confirm that switching to another theme restores its colors and that opening or switching themes does not modify the document.
+
+## Publishing
+
+The theme has its own version. The shared workflow publishes it when dispatched
+with `extension=calliope-paper`; see the [publishing guide](https://github.com/gAmUssA/calliope-md/blob/main/docs/publishing.md#calliope-paper).
+Open VSX requires a first token-based publication and a separate trusted publisher
+registration for `vikgamov.calliope-paper` before later OIDC releases.
 
 MIT licensed.

@@ -2,7 +2,7 @@
   "name": "calliope-paper",
   "displayName": "Calliope Paper",
   "description": "A paper-and-ink light theme inspired by Calliope's writing room at gamov.io/calliope.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "vikgamov",
   "license": "MIT",
   "engines": { "vscode": "^1.96.0" },

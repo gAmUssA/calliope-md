@@ -4,6 +4,11 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      extension:
+        description: Extension to publish
+        type: choice
+        options: [calliope-md, calliope-paper]
+        default: calliope-md
       publish:
         description: Publish the built VSIX (main branch only)
         type: boolean
@@ -40,6 +45,13 @@ jobs:
           path: calliope-md.vsix
           if-no-files-found: error
           retention-days: 14
+      - run: npm run package:theme
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-theme-vsix
+          path: calliope-paper.vsix
+          if-no-files-found: error
+          retention-days: 14
 
   publish-vscode:
     needs: build
@@ -61,10 +73,12 @@ jobs:
       - run: npm ci
       - uses: actions/download-artifact@v8
         with:
-          name: release-vsix
+          name: ${{ inputs.extension == 'calliope-paper' && 'release-theme-vsix' || 'release-vsix' }}
           path: release
       - name: Publish to Visual Studio Marketplace with OIDC
-        run: npx --no-install vsce publish --oidc --packagePath release/calliope-md.vsix
+        run: npx --no-install vsce publish --oidc --packagePath "$PACKAGE_PATH"
+        env:
+          PACKAGE_PATH: ${{ inputs.extension == 'calliope-paper' && 'release/calliope-paper.vsix' || 'release/calliope-md.vsix' }}
 
   publish-openvsx:
     needs: build
@@ -86,7 +100,9 @@ jobs:
       - run: npm ci
       - uses: actions/download-artifact@v8
         with:
-          name: release-vsix
+          name: ${{ inputs.extension == 'calliope-paper' && 'release-theme-vsix' || 'release-vsix' }}
           path: release
       - name: Publish to Open VSX with OIDC
-        run: npx --no-install ovsx publish release/calliope-md.vsix --trusted-publishing
+        run: npx --no-install ovsx publish "$PACKAGE_PATH" --trusted-publishing
+        env:
+          PACKAGE_PATH: ${{ inputs.extension == 'calliope-paper' && 'release/calliope-paper.vsix' || 'release/calliope-md.vsix' }}

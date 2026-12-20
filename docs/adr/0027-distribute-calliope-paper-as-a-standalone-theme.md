@@ -1,6 +1,6 @@
 # 0027: Distribute Calliope Paper as a standalone theme
 
-- Status: Accepted
+- Status: Superseded in distribution scope by [ADR 0031](0031-publish-calliope-paper-to-registries.md)
 - Date: 2026-12-08
 
 ## Context
