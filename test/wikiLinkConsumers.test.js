@@ -21,13 +21,18 @@ describe('Wikilink consumers', () => {
   let decorate;
   let formatOspl;
   let files;
+  let stats;
+  let listings;
   let fsFailure;
+  let listingFailure;
   let uriFailure;
   let revision = 0;
 
   beforeEach(() => {
+    stats = listings = 0;
     files = { '/vault/note-1.md': 1, '/vault/about.md': 1, '/vault/folder': 2, '/vault/folder/Nested.md': 1 };
     fsFailure = undefined;
+    listingFailure = undefined;
     uriFailure = undefined;
     mock('vscode', {
       Uri: { parse: value => { if (uriFailure) throw uriFailure; return Uri.parse(value); }, joinPath: Uri.joinPath },
@@ -44,11 +49,14 @@ describe('Wikilink consumers', () => {
         getWorkspaceFolder: () => ({ uri: Uri.parse('file:///vault') }),
         fs: {
           stat: async uri => {
+            stats++;
             if (fsFailure) throw fsFailure;
             if (!files[uri.path]) throw new FileSystemError('FileNotFound');
             return { type: files[uri.path] };
           },
           readDirectory: async uri => {
+            listings++;
+            if (listingFailure) throw listingFailure;
             if (fsFailure) throw fsFailure;
             if (uri.path !== '/vault' && files[uri.path] !== 2) throw new FileSystemError('FileNotFound');
             return Object.entries(files).filter(([p]) => path.dirname(p) === uri.path).map(([p, type]) => [path.basename(p), type]);
@@ -109,6 +117,36 @@ describe('Wikilink consumers', () => {
     files['/vault/100% Ready.md'] = 1;
     const [link] = await provider.provideDocumentLinks(document('[[100% Ready]]'), {});
     assert.equal(link.target.path, '/vault/100% Ready.md');
+  });
+
+  it('shares lookups only within one request and preserves each alias range', async () => {
+    const doc = document(Array(100).fill('[[Missing]]').join(' ') + ' [[Missing|Alias]] [[Other]]');
+    const links = await provider.provideDocumentLinks(doc, {});
+    assert.equal(links.length, 102);
+    assert.notEqual(links[0].range.start.character, links[100].range.start.character);
+    assert.equal(stats, 2);
+    assert.equal(listings, 1);
+    files['/vault/missing.md'] = 1;
+    const updated = await provider.provideDocumentLinks(doc, {});
+    assert.equal(updated[0].target.path, '/vault/missing.md');
+    assert.equal(listings, 2);
+  });
+
+  it('stops after a cancelled stat before requesting a directory', async () => {
+    const token = { get isCancellationRequested() { return stats > 0; } };
+    assert.deepEqual(await provider.provideDocumentLinks(document('[[Missing]] [[Other]]'), token), []);
+    assert.equal(stats, 1);
+    assert.equal(listings, 0);
+  });
+
+  it('shares a missing directory result and propagates unexpected listing errors', async () => {
+    listingFailure = new FileSystemError('FileNotFound');
+    const doc = document('[[Missing]] [[Other]]');
+    const links = await provider.provideDocumentLinks(doc, {});
+    assert.deepEqual(links.map(link => link.target.path), ['/vault/Missing.md', '/vault/Other.md']);
+    assert.equal(listings, 1);
+    listingFailure = new Error('directory unavailable');
+    await assert.rejects(() => provider.provideDocumentLinks(doc, {}), /directory unavailable/);
   });
 
   it('keeps unresolved notes as predictable relative paths', async () => {

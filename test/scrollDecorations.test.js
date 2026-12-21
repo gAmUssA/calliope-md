@@ -81,6 +81,84 @@ describe('scroll decoration coverage', () => {
     });
   }
 
+  it('refills the latest viewport during a continuous scroll without touching the other split', () => {
+    const doc = document();
+    const target = editor(doc, 0, 20);
+    const other = editor(doc, 0, 20);
+    manager.updateDecorationsImmediate(target);
+    target.setDecorations.resetHistory();
+    for (let line = 300; line <= 750; line += 150) {
+      target.visibleRanges = [new Range(line, 0, line + 20, 0)];
+      manager.triggerUpdateDecorationsIfViewportChanged(target);
+      clock.tick(4);
+    }
+    const hidden = target.setDecorations.getCalls().filter(c => c.args[0] === types.syntaxHidden);
+    assert.equal(hidden.length, 1);
+    assert.ok(hidden[0].args[1].some(d => d.range.start.line === 600));
+    assert.equal(other.setDecorations.called, false);
+  });
+
+  it('decorates both sides of a fold without filling the hidden gap', () => {
+    const target = editor(document(), 0, 20);
+    manager.updateDecorationsImmediate(target);
+    target.setDecorations.resetHistory();
+    target.visibleRanges = [new Range(0, 0, 0, 0), new Range(800, 0, 823, 0)];
+    manager.triggerUpdateDecorationsIfViewportChanged(target);
+    clock.tick(16);
+    const hidden = target.setDecorations.getCalls().find(c => c.args[0] === types.syntaxHidden);
+    const lines = hidden.args[1].map(d => d.range.start.line);
+    assert.ok(lines.includes(1) && lines.includes(823));
+    assert.ok(!lines.includes(400));
+    target.setDecorations.resetHistory();
+    manager.triggerUpdateDecorationsIfViewportChanged(target);
+    clock.tick(200);
+    assert.equal(target.setDecorations.called, false);
+  });
+
+  for (const reason of ['close', 'dispose', 'hidden', 'switch']) {
+    it(`drops a queued viewport refresh on ${reason}`, () => {
+      const target = editor(document(), 0, 20);
+      manager.triggerUpdateDecorationsIfViewportChanged(target);
+      if (reason === 'close') manager.cancelUpdatesForDocument(target.document.uri.toString());
+      if (reason === 'dispose') manager.disposeDecorations();
+      if (reason === 'hidden') editors = [];
+      if (reason === 'switch') target.document = document(10, 'file:///next.md');
+      clock.tick(200);
+      assert.equal(target.setDecorations.called, false);
+    });
+  }
+
+  it('keeps newly typed text outside hidden marker edges during the debounce', () => {
+    assert.equal(types.syntaxHidden.options.rangeBehavior, 1);
+  });
+
+  it('leaves a pending edit intact when one pane jumps outside coverage', () => {
+    const doc = document();
+    const first = editor(doc, 0, 25);
+    const other = editor(doc, 0, 25);
+    manager.updateDecorationsImmediate(first);
+    first.setDecorations.resetHistory();
+    doc.version++;
+    manager.triggerUpdateDecorationsForDocument(doc);
+    first.visibleRanges = [new Range(700, 0, 725, 0)];
+    manager.triggerUpdateDecorationsIfViewportChanged(first);
+    clock.tick(16);
+    assert.ok(first.setDecorations.called);
+    assert.equal(other.setDecorations.called, false);
+    clock.tick(150);
+    assert.ok(other.setDecorations.called);
+  });
+
+  it('waits for a visible span before a viewport refresh', () => {
+    const target = editor(document(), 0, 20);
+    target.visibleRanges = [];
+    manager.triggerUpdateDecorationsIfViewportChanged(target);
+    clock.tick(200);
+    assert.equal(target.setDecorations.called, false);
+    scroll(target, 10, 30);
+    assert.ok(target.setDecorations.called);
+  });
+
   it('does not rewrite a short document already covered in full', () => {
     const target = editor(document(6), 0, 5);
     manager.updateDecorationsImmediate(target);

@@ -3,12 +3,7 @@ const mock = require('mock-require');
 const sinon = require('sinon');
 const assert = require('assert').strict;
 
-// A markdown document open in two editor groups. Editing through one group must
-// re-decorate both: decorations are applied per editor and default to OpenOpen,
-// so a group that never recomputes keeps ranges that grow over newly typed text.
-// A stale syntaxHidden range is zero-width, so that text disappears in the group
-// that was skipped.
-
+// Each group owns its decoration ranges, even when they share a parse.
 const DOC_TEXT = ['# Heading', '', 'Some **bold** text.', '', '- [ ] a task', ''].join('\n');
 
 function makeDocument(uriString) {
@@ -159,6 +154,38 @@ describe('text edits re-decorate every editor showing the document', () => {
     clock.restore();
     mock.stopAll();
     sinon.restore();
+  });
+
+  function typeCharacter() {
+    doc.version++;
+    state.handlers.textChange({ document: doc, contentChanges: [{}] });
+    state.handlers.selection({ textEditor: editorA, kind: 1 });
+    state.handlers.visibleRanges({ textEditor: editorA });
+  }
+
+  it('parses only the latest edit in a burst and refreshes both splits', () => {
+    const reads = sinon.spy(doc, 'getText');
+    for (let i = 0; i < 10; i++) {
+      typeCharacter();
+      clock.tick(45);
+    }
+    assert.equal(reads.callCount, 0);
+    assert.equal(editorA.setDecorations.called, false);
+    clock.tick(150);
+    assert.equal(reads.callCount, 1);
+    assert.ok(editorA.setDecorations.called && editorB.setDecorations.called);
+    editorA.setDecorations.resetHistory();
+    state.handlers.selection({ textEditor: editorA, kind: 1 });
+    assert.ok(editorA.setDecorations.called);
+    assert.equal(reads.callCount, 1);
+  });
+
+  it('bounds the wait for a refresh while typing continuously', () => {
+    for (let i = 0; i < 15; i++) {
+      typeCharacter();
+      clock.tick(45);
+    }
+    assert.ok(editorB.setDecorations.called);
   });
 
   it('registers a text-change handler', () => {

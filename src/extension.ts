@@ -7,6 +7,7 @@ import {
   triggerUpdateDecorationsForDocument,
   triggerUpdateDecorationsIfViewportChanged,
   updateDecorationsImmediate,
+  updateDecorationsForSelection,
   cancelUpdatesForDocument,
   toggleEnabled,
 } from './decorations/decorationManager';
@@ -60,9 +61,7 @@ export function activate(context: vscode.ExtensionContext): void {
   initializePresentationMode(context);
 
   // Set up cursor change callback for visibility updates
-  setCursorChangeCallback((editor) => {
-    updateDecorationsImmediate(editor);
-  });
+  setCursorChangeCallback(updateDecorationsForSelection);
 
   registerCalloutFolding(context);
 
@@ -71,11 +70,7 @@ export function activate(context: vscode.ExtensionContext): void {
     triggerUpdateDecorations(vscode.window.activeTextEditor);
   }
 
-  // Document changes - re-parse and re-decorate every editor showing the
-  // changed document. Keying off activeTextEditor missed the other groups when
-  // a file was split across two, leaving them with ranges that were never
-  // recomputed; stale syntaxHidden ranges are zero-width, so text typed beside
-  // one vanished in the group that did not refresh.
+  // Decorations belong to individual panes, even when their document is shared.
   context.subscriptions.push(
     vscode.workspace.onDidChangeTextDocument((event) => {
       if (event.document.languageId === 'markdown') {
@@ -112,9 +107,7 @@ export function activate(context: vscode.ExtensionContext): void {
   );
 
   // Theme changes - mermaid SVGs bake theme colors in at render time, so the
-  // caches must be cleared and visible editors re-rendered. Immediate updates:
-  // the debounce timer is shared, so debounced calls in a loop would cancel
-  // each other and only the last editor would refresh.
+  // caches must be cleared and visible editors re-rendered.
   context.subscriptions.push(
     vscode.window.onDidChangeActiveColorTheme(() => {
       clearMermaidCaches();
@@ -153,9 +146,6 @@ export function activate(context: vscode.ExtensionContext): void {
         disposeDecorations();
         initializeDecorations();
 
-        // Re-apply to every visible markdown editor, not just the active one —
-        // disposing the decoration types stripped them all. Immediate updates
-        // because the shared debounce timer would drop all but the last.
         for (const editor of vscode.window.visibleTextEditors) {
           if (editor.document.languageId === 'markdown') {
             updateDecorationsImmediate(editor);

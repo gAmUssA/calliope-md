@@ -15,37 +15,56 @@ async function isFile(uri: vscode.Uri): Promise<boolean> {
   }
 }
 
-async function findCaseInsensitive(base: vscode.Uri, target: string): Promise<vscode.Uri | undefined> {
+type DirectoryCache = Map<string, [string, vscode.FileType][]>;
+
+async function findCaseInsensitive(
+  base: vscode.Uri,
+  target: string,
+  directories: DirectoryCache,
+  token: vscode.CancellationToken
+): Promise<vscode.Uri | undefined> {
   let current = base;
   for (const segment of target.split('/')) {
+    if (token.isCancellationRequested) return undefined;
     if (!segment || segment === '.' || segment === '..') {
       current = vscode.Uri.joinPath(current, segment);
       continue;
     }
-    let entries: [string, vscode.FileType][];
-    try {
-      entries = await vscode.workspace.fs.readDirectory(current);
-    } catch (error) {
-      if (isMissingFile(error)) return undefined;
-      throw error;
+    const key = current.toString();
+    let entries = directories.get(key);
+    if (!entries) {
+      try {
+        entries = await vscode.workspace.fs.readDirectory(current);
+      } catch (error) {
+        if (!isMissingFile(error)) throw error;
+        entries = [];
+      }
+      directories.set(key, entries);
     }
     const exact = entries.find(([name]) => name === segment);
     const matches = exact ? [exact] : entries.filter(([name]) => name.toLowerCase() === segment.toLowerCase());
     if (matches.length !== 1) return undefined;
     current = vscode.Uri.joinPath(current, matches[0][0]);
   }
+  if (token.isCancellationRequested) return undefined;
   return await isFile(current) ? current : undefined;
 }
 
-async function resolveWikiLink(document: vscode.TextDocument, target: string): Promise<vscode.Uri | undefined> {
+async function resolveWikiLink(
+  document: vscode.TextDocument,
+  target: string,
+  directories: DirectoryCache,
+  token: vscode.CancellationToken
+): Promise<vscode.Uri | undefined> {
   if (document.uri.scheme === 'untitled') return undefined;
   const parent = vscode.Uri.joinPath(document.uri, '..');
   const root = vscode.workspace.getWorkspaceFolder(document.uri)?.uri;
   const bases = root && root.toString() !== parent.toString() ? [parent, root] : [parent];
   for (const base of bases) {
+    if (token.isCancellationRequested) return undefined;
     const exact = vscode.Uri.joinPath(base, target);
     if (await isFile(exact)) return exact;
-    const matched = await findCaseInsensitive(base, target);
+    const matched = await findCaseInsensitive(base, target, directories, token);
     if (matched) return matched;
   }
   return vscode.Uri.joinPath(parent, target);
@@ -56,7 +75,10 @@ export class MarkdownLinkProvider implements vscode.DocumentLinkProvider {
     document: vscode.TextDocument,
     token: vscode.CancellationToken
   ): Promise<vscode.DocumentLink[]> {
+    if (token.isCancellationRequested) return [];
     const parsed = getParsedDocument(document);
+    const directories: DirectoryCache = new Map();
+    const targets = new Map<string, vscode.Uri | undefined>();
     const links: vscode.DocumentLink[] = [];
 
     for (const link of parsed.links) {
@@ -70,7 +92,12 @@ export class MarkdownLinkProvider implements vscode.DocumentLinkProvider {
 
       let uri: vscode.Uri | undefined;
       if (link.syntax === 'wiki') {
-        uri = await resolveWikiLink(document, link.url);
+        if (!targets.has(link.url)) {
+          const target = await resolveWikiLink(document, link.url, directories, token);
+          if (token.isCancellationRequested) return links;
+          targets.set(link.url, target);
+        }
+        uri = targets.get(link.url);
       } else {
         try {
           uri = vscode.Uri.parse(link.url);
