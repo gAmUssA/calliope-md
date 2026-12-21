@@ -32,6 +32,37 @@ describe('reading settings clear decorations', () => {
   });
   afterEach(() => { manager.disposeDecorations(); mock.stopAll(); });
 
+  it('bounds long table decorations to merged spans and preserves actual table edges', () => {
+    settings.renderTables = true;
+    const lines = ['intro', '', '| A | B |', '| --- | --- |', ...Array(1200).fill('| a | b |')];
+    editor.document.lineCount = lines.length;
+    editor.document.lineAt = i => ({ text: lines[i] });
+    editor.document.getText = () => lines.join('\n');
+    editor.selections[0].active.line = 0;
+    const types = manager.getDecorationTypes();
+    const rendered = key => applied.get(types[key]).map(d => d.range.start.line);
+    const show = (...starts) => {
+      editor.visibleRanges = starts.map(line => ({ start: { line }, end: { line: line + 10 } }));
+      manager.updateDecorationsImmediate(editor);
+    };
+
+    show(0, 20);
+    assert.equal(applied.get(types.tableLabel)[0].renderOptions.after.contentText.trim().endsWith('2 × 1201'), true);
+    assert.deepEqual(rendered('tableHeaderBorder'), [2]);
+    assert.deepEqual(rendered('syntaxHidden'), [3]);
+    assert.equal(rendered('tableBodyCell').length, 2 * (230 - 3));
+    assert.deepEqual(rendered('tableLastRowBorder'), []);
+
+    editor.selections[0].active.line = 500;
+    show(500, 1193);
+    assert.deepEqual(rendered('tableLabel'), []);
+    assert.deepEqual(rendered('tableHeaderBorder'), []);
+    assert.deepEqual(rendered('syntaxGhost'), []);
+    assert.deepEqual(rendered('tableLastRowBorder'), [1203]);
+    assert.ok(rendered('tableRowLine').includes(501));
+    assert.ok(rendered('tablePipeHidden').every(line => line !== 500 && line >= 300 && (line <= 710 || line >= 993)));
+  });
+
   for (const setting of ['renderInlineCode', 'enabled']) {
     it(`clears token and prefix ranges when ${setting} is disabled`, () => {
       manager.updateDecorationsImmediate(editor);

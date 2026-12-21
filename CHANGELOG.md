@@ -5,6 +5,14 @@ All notable changes to the Calliope extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.2] - 2026-12-20
+
+### Fixed
+
+- Group rapid edits into fewer Markdown parses and refresh every split showing the document.
+- Keep formatting in view during fast scrolling and when folding long sections.
+- Limit table rendering to rows near the viewport and reuse repeated wikilink lookups within each request.
+
 ## [0.14.1] - 2026-12-20
 
 ### Fixed

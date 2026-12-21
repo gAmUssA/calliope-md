@@ -150,6 +150,7 @@ export function createDecorationTypes(ghostOpacity: number): DecorationTypes {
     syntaxHidden: vscode.window.createTextEditorDecorationType({
       opacity: '0',
       letterSpacing: '-1000px',
+      rangeBehavior: vscode.DecorationRangeBehavior.ClosedClosed,
     }),
 
     // Syntax ghost: subtle hint that markup exists

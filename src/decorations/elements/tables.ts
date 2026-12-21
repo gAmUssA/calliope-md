@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { TableElement, TableAlignType } from '../../parser/types';
+import type { TableElement, TableRowElement } from '../../parser/types';
 import type { DecorationTypes } from '../decorationTypes';
 import { getCursorPositions } from '../visibilityState';
 
@@ -23,9 +23,26 @@ export interface TableDecorations {
   syntaxGhost: vscode.DecorationOptions[];
 }
 
+// Rows are in source order, with the separator stored separately.
+function* bufferedRows(rows: TableRowElement[], ranges: vscode.Range[]): Iterable<TableRowElement> {
+  for (const range of ranges) {
+    let low = 0;
+    let high = rows.length;
+    while (low < high) {
+      const mid = (low + high) >>> 1;
+      if (rows[mid].range.start.line - 1 < range.start.line) low = mid + 1;
+      else high = mid;
+    }
+    for (let i = low; i < rows.length && rows[i].range.start.line - 1 <= range.end.line; i++) {
+      yield rows[i];
+    }
+  }
+}
+
 export function createTableDecorations(
   tables: TableElement[],
-  editor: vscode.TextEditor
+  editor: vscode.TextEditor,
+  ranges: vscode.Range[]
 ): TableDecorations {
   const result: TableDecorations = {
     tableHeaderCell: [],
@@ -49,21 +66,14 @@ export function createTableDecorations(
       c => c.line >= tableStartLine && c.line <= tableEndLine
     );
 
-    // Table label badge: "Table" on the left, "cols × rows" on the right
-    // Placed on the blank line above the table for clean separation
-    if (!cursorInTable) {
+    const includesLine = (line: number) => ranges.some(r => r.start.line <= line && line <= r.end.line);
+    const labelLine = Math.max(0, tableStartLine - 1);
+    if (!cursorInTable && includesLine(labelLine)) {
       const numCols = table.align.length;
-      const numBodyRows = table.rows.filter(r => !r.isHeader).length;
-      const labelLine = tableStartLine > 0 ? tableStartLine - 1 : tableStartLine;
       const labelRange = new vscode.Range(labelLine, 0, labelLine, 0);
-      // Compute table width in characters for spacing
-      const headerRow = table.rows.find(r => r.isHeader);
-      const tableLineText = headerRow 
-        ? editor.document.lineAt(headerRow.range.start.line - 1).text 
-        : '';
-      const tableWidth = tableLineText.length;
+      const tableWidth = editor.document.lineAt(tableStartLine).text.length;
       const leftText = 'Table';
-      const rightText = `${numCols} × ${numBodyRows + 1}`;
+      const rightText = `${numCols} × ${table.rows.length}`;
       // Fill middle with spaces so dimensions appear right-aligned
       const middleSpaces = Math.max(2, tableWidth - leftText.length - rightText.length);
       const labelText = leftText + ' '.repeat(middleSpaces) + rightText;
@@ -89,7 +99,7 @@ export function createTableDecorations(
     const sepLine = table.separatorRange.start.line - 1;
     const cursorOnSep = cursorPositions.some(c => c.line === sepLine);
 
-    if (!cursorOnSep) {
+    if (!cursorOnSep && includesLine(sepLine)) {
       const sepRange = new vscode.Range(
         table.separatorRange.start.line - 1,
         table.separatorRange.start.column - 1,
@@ -105,27 +115,18 @@ export function createTableDecorations(
       }
     }
 
-    // Data rows
-    for (const row of table.rows) {
+    const lastRow = table.rows.at(-1);
+    for (const row of bufferedRows(table.rows, ranges)) {
       const rowLine = row.range.start.line - 1;
-      const cursorOnRow = cursorPositions.some(c => c.line === rowLine);
+      if (cursorPositions.some(c => c.line === rowLine)) continue;
 
-      // Whole-line bottom border for clean row separation
-      // Header gets a thicker border, last body row gets thick bottom frame, others get thin
-      if (!cursorOnRow) {
-        const lineRange = new vscode.Range(rowLine, 0, rowLine, 0);
-        if (row.isHeader) {
-          result.tableHeaderBorder.push({ range: lineRange });
-        } else {
-          // Check if this is the last data row in the table
-          const bodyRows = table.rows.filter(r => !r.isHeader);
-          const lastBodyRow = bodyRows[bodyRows.length - 1];
-          if (lastBodyRow && row.range.start.line === lastBodyRow.range.start.line) {
-            result.tableLastRowBorder.push({ range: lineRange });
-          } else {
-            result.tableRowLine.push({ range: lineRange });
-          }
-        }
+      const lineRange = new vscode.Range(rowLine, 0, rowLine, 0);
+      if (row.isHeader) {
+        result.tableHeaderBorder.push({ range: lineRange });
+      } else if (row === lastRow) {
+        result.tableLastRowBorder.push({ range: lineRange });
+      } else {
+        result.tableRowLine.push({ range: lineRange });
       }
 
       for (let cellIdx = 0; cellIdx < row.cells.length; cellIdx++) {
@@ -139,29 +140,26 @@ export function createTableDecorations(
           cell.contentRange.end.column - 1
         );
 
-        // Style cells when cursor is not on this row
-        if (!cursorOnRow) {
-          if (row.isHeader) {
-            const decoration: vscode.DecorationOptions = {
-              range: contentRange,
+        if (row.isHeader) {
+          const decoration: vscode.DecorationOptions = {
+            range: contentRange,
+          };
+
+          // Add alignment indicator on header cells (only for non-default alignment)
+          if (cellAlign && ALIGN_INDICATORS[cellAlign]) {
+            decoration.renderOptions = {
+              after: {
+                contentText: ALIGN_INDICATORS[cellAlign],
+                color: new vscode.ThemeColor('editorLineNumber.foreground'),
+                fontStyle: 'normal',
+                fontWeight: 'normal',
+              },
             };
-
-            // Add alignment indicator on header cells (only for non-default alignment)
-            if (cellAlign && ALIGN_INDICATORS[cellAlign]) {
-              decoration.renderOptions = {
-                after: {
-                  contentText: ALIGN_INDICATORS[cellAlign],
-                  color: new vscode.ThemeColor('editorLineNumber.foreground'),
-                  fontStyle: 'normal',
-                  fontWeight: 'normal',
-                },
-              };
-            }
-
-            result.tableHeaderCell.push(decoration);
-          } else {
-            result.tableBodyCell.push({ range: contentRange });
           }
+
+          result.tableHeaderCell.push(decoration);
+        } else {
+          result.tableBodyCell.push({ range: contentRange });
         }
 
         // Pipe delimiter visibility
@@ -172,12 +170,8 @@ export function createTableDecorations(
           cell.pipeRange.end.column - 1
         );
 
-        if (cursorOnRow) {
-          // raw: pipes fully visible for editing
-        } else {
-          // Hide pipes with opacity:0 — preserves character width for column alignment
-          result.tablePipeHidden.push({ range: pipeRange });
-        }
+        // Preserve pipe width for column alignment.
+        result.tablePipeHidden.push({ range: pipeRange });
       }
 
       // Trailing pipe
@@ -188,12 +182,7 @@ export function createTableDecorations(
           const pipeCol = trimmed.length - 1;
           const trailingRange = new vscode.Range(rowLine, pipeCol, rowLine, pipeCol + 1);
 
-          if (cursorOnRow) {
-            // raw: visible for editing
-          } else {
-            // Hide trailing pipe with opacity:0
-            result.tablePipeHidden.push({ range: trailingRange });
-          }
+          result.tablePipeHidden.push({ range: trailingRange });
         }
       }
     }

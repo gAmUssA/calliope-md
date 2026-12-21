@@ -21,17 +21,18 @@ import { createTableDecorations, applyTableDecorations, clearTableDecorations } 
 
 let decorationTypes: DecorationTypes | undefined;
 
-// Debounce timers, one per document URI rather than one global. A single
-// shared timer meant that scheduling an update for a second editor cancelled
-// the first, so a loop over visible editors only ever refreshed the last one.
-const updateTimeouts = new Map<string, NodeJS.Timeout>();
-
+const updateTimeouts = new Map<string, { timer: NodeJS.Timeout; started: number }>();
+const viewportTimeouts = new Map<vscode.TextEditor, NodeJS.Timeout>();
 const DEBOUNCE_MS = 150;
+const MAX_WAIT_MS = 600;
+const VIEWPORT_DELAY_MS = 12;
+const BUFFER_LINES = 200;
+const PREFETCH_LINES = 50;
 let isEnabled = true;
 let bufferedEditors = new WeakMap<vscode.TextEditor, {
   document: vscode.TextDocument;
   version: number;
-  range: vscode.Range;
+  ranges: vscode.Range[];
 }>();
 
 export function initializeDecorations(): DecorationTypes {
@@ -50,10 +51,12 @@ export function disposeDecorations(): void {
     disposeDecorationTypes(decorationTypes);
     decorationTypes = undefined;
   }
-  for (const timer of updateTimeouts.values()) {
+  for (const { timer } of updateTimeouts.values()) {
     clearTimeout(timer);
   }
   updateTimeouts.clear();
+  for (const timer of viewportTimeouts.values()) clearTimeout(timer);
+  viewportTimeouts.clear();
   bufferedEditors = new WeakMap();
 }
 
@@ -74,47 +77,25 @@ export function isDecorationEnabled(): boolean {
  * Triggers a debounced decoration update.
  */
 export function triggerUpdateDecorations(editor: vscode.TextEditor): void {
-  const uri = editor.document.uri.toString();
-  cancelPendingUpdate(uri);
-
-  updateTimeouts.set(
-    uri,
-    setTimeout(() => {
-      updateTimeouts.delete(uri);
-      updateEditorsForDocument(uri, editor);
-    }, DEBOUNCE_MS)
-  );
+  scheduleUpdate(editor.document.uri.toString(), editor);
 }
 
-/**
- * Debounced update for every editor currently showing `document`.
- *
- * The same document can be open in several editor groups. Decorations are
- * applied per editor, so refreshing only the active one leaves the other
- * groups holding ranges that were never recomputed — and because decorations
- * default to `OpenOpen`, those stale ranges grow over text typed next to them.
- * A stale `syntaxHidden` range is both invisible and zero-width, so the text
- * swallowed by it disappears in that group until it is refreshed.
- */
 export function triggerUpdateDecorationsForDocument(document: vscode.TextDocument): void {
-  const uri = document.uri.toString();
-  cancelPendingUpdate(uri);
-
-  updateTimeouts.set(
-    uri,
-    setTimeout(() => {
-      updateTimeouts.delete(uri);
-      updateEditorsForDocument(uri);
-    }, DEBOUNCE_MS)
-  );
+  scheduleUpdate(document.uri.toString());
 }
 
-function cancelPendingUpdate(uri: string): void {
+function scheduleUpdate(uri: string, fallback?: vscode.TextEditor): void {
   const pending = updateTimeouts.get(uri);
-  if (pending) {
-    clearTimeout(pending);
+  if (pending) clearTimeout(pending.timer);
+  // Continuous typing must still refresh hidden markers in every split.
+  const now = performance.now();
+  const started = pending?.started ?? now;
+  const delay = Math.min(DEBOUNCE_MS, Math.max(0, MAX_WAIT_MS - (now - started)));
+  const timer = setTimeout(() => {
     updateTimeouts.delete(uri);
-  }
+    updateEditorsForDocument(uri, fallback);
+  }, delay);
+  updateTimeouts.set(uri, { timer, started });
 }
 
 /**
@@ -142,46 +123,52 @@ function updateEditorsForDocument(uri: string, fallback?: vscode.TextEditor): vo
  * a document closes so timers do not fire against editors that are gone.
  */
 export function cancelUpdatesForDocument(uri: string): void {
-  cancelPendingUpdate(uri);
+  const pending = updateTimeouts.get(uri);
+  if (pending) clearTimeout(pending.timer);
+  updateTimeouts.delete(uri);
+  for (const editor of viewportTimeouts.keys()) {
+    if (editor.document.uri.toString() === uri) cancelViewportUpdate(editor);
+  }
 }
 
-/**
- * Triggers a decoration update only if the editor's visible range has moved
- * outside the previously rendered buffered range. Used for scroll events to
- * avoid flicker from rebuilding decorations that are already in place.
- */
-export function triggerUpdateDecorationsIfViewportChanged(editor: vscode.TextEditor): void {
-  if (editor.visibleRanges.length === 0) {
-    triggerUpdateDecorations(editor);
-    return;
-  }
+function cancelViewportUpdate(editor: vscode.TextEditor): void {
+  const timer = viewportTimeouts.get(editor);
+  if (timer) clearTimeout(timer);
+  viewportTimeouts.delete(editor);
+}
 
+export function updateDecorationsForSelection(editor: vscode.TextEditor): void {
   const buffered = bufferedEditors.get(editor);
-  if (!buffered || buffered.document !== editor.document || buffered.version !== editor.document.version) {
-    triggerUpdateDecorations(editor);
-    return;
-  }
-
-  const visible = editor.visibleRanges[0];
-  const margin = 10;
-  // A buffer clamped to a document edge has no more content to prefetch there.
-  const safeStart = buffered.range.start.line === 0 ? 0 : buffered.range.start.line + margin;
-  const safeEnd = buffered.range.end.line === editor.document.lineCount - 1
-    ? buffered.range.end.line : buffered.range.end.line - margin;
-
-  if (visible.start.line >= safeStart && visible.end.line <= safeEnd) {
-    return;
-  }
-
-  triggerUpdateDecorations(editor);
+  // Typing also moves the selection. Let the pending edit refresh every pane.
+  if (updateTimeouts.has(editor.document.uri.toString()) &&
+      buffered?.document === editor.document && buffered.version !== editor.document.version) return;
+  updateDecorationsImmediate(editor);
 }
 
-/**
- * Updates decorations immediately (for cursor movement).
- * Also cancels any pending debounced update to prevent double-application.
- */
+export function triggerUpdateDecorationsIfViewportChanged(editor: vscode.TextEditor): void {
+  if (!editor.visibleRanges.length || viewportTimeouts.has(editor)) return;
+  const document = editor.document;
+  const buffered = bufferedEditors.get(editor);
+  if (buffered?.document === document) {
+    const pending = updateTimeouts.has(document.uri.toString());
+    if ((buffered.version === document.version || pending) && editor.visibleRanges.every(visible => {
+      const range = firstIntersecting(buffered.ranges, visible.start.line);
+      if (!range) return false;
+      const start = range.start.line === 0 ? 0 : range.start.line + PREFETCH_LINES;
+      const end = range.end.line === document.lineCount - 1 ? range.end.line : range.end.line - PREFETCH_LINES;
+      return visible.start.line >= start && visible.end.line <= end;
+    })) return;
+  }
+
+  // Sample the latest viewport at a fixed deadline, even during continuous motion.
+  viewportTimeouts.set(editor, setTimeout(() => {
+    viewportTimeouts.delete(editor);
+    if (editor.document === document && editor.visibleRanges.length &&
+        vscode.window.visibleTextEditors.includes(editor)) updateDecorations(editor);
+  }, VIEWPORT_DELAY_MS));
+}
+
 export function updateDecorationsImmediate(editor: vscode.TextEditor): void {
-  cancelPendingUpdate(editor.document.uri.toString());
   updateDecorations(editor);
 }
 
@@ -189,6 +176,7 @@ export function updateDecorationsImmediate(editor: vscode.TextEditor): void {
  * Main decoration update function.
  */
 function updateDecorations(editor: vscode.TextEditor): void {
+  cancelViewportUpdate(editor);
   if (!decorationTypes) {
     return;
   }
@@ -200,7 +188,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   }
 
   const config = getConfig();
-  const visibleRange = getVisibleRangeWithBuffer(editor);
+  const ranges = bufferedRanges(editor);
 
   // Get parsed document (from cache if available)
   const parsed = getParsedDocument(editor.document);
@@ -212,7 +200,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Headers
   if (config.renderHeaders) {
     const headerDecos = createHeaderDecorations(
-      filterByVisibleRange(parsed.headers, visibleRange),
+      filterByVisibleRange(parsed.headers, ranges),
       editor
     );
     applyHeaderDecorations(editor, decorationTypes, headerDecos);
@@ -225,7 +213,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Emphasis
   if (config.renderEmphasis) {
     const emphasisDecos = createEmphasisDecorations(
-      filterByVisibleRange(parsed.emphasis, visibleRange),
+      filterByVisibleRange(parsed.emphasis, ranges),
       editor
     );
     applyEmphasisDecorations(editor, decorationTypes, emphasisDecos);
@@ -238,7 +226,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Task Lists
   if (config.renderTaskLists) {
     const taskDecos = createTaskListDecorations(
-      filterByVisibleRange(parsed.taskLists, visibleRange),
+      filterByVisibleRange(parsed.taskLists, ranges),
       editor
     );
     applyTaskListDecorations(editor, decorationTypes, taskDecos);
@@ -251,7 +239,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Inline Code
   if (config.renderInlineCode) {
     const codeDecos = createCodeDecorations(
-      filterByVisibleRange(parsed.inlineCodes, visibleRange),
+      filterByVisibleRange(parsed.inlineCodes, ranges),
       editor
     );
     applyCodeDecorations(editor, decorationTypes, codeDecos);
@@ -264,7 +252,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Links
   if (config.renderLinks) {
     const linkDecos = createLinkDecorations(
-      filterByVisibleRange(parsed.links, visibleRange),
+      filterByVisibleRange(parsed.links, ranges),
       editor
     );
     applyLinkDecorations(editor, decorationTypes, linkDecos);
@@ -277,7 +265,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Blockquotes
   if (config.renderBlockquotes) {
     const blockquoteDecos = createBlockquoteDecorations(
-      filterByVisibleRange(parsed.blockquotes, visibleRange),
+      filterByVisibleRange(parsed.blockquotes, ranges),
       editor,
       config.italicBlockquotes,
       config.renderCallouts
@@ -292,7 +280,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Horizontal Rules
   if (config.renderHorizontalRules) {
     const hrDecos = createHorizontalRuleDecorations(
-      filterByVisibleRange(parsed.horizontalRules, visibleRange),
+      filterByVisibleRange(parsed.horizontalRules, ranges),
       editor
     );
     applyHorizontalRuleDecorations(editor, decorationTypes, hrDecos);
@@ -305,7 +293,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Fenced Code Blocks
   if (config.renderCodeBlocks) {
     const codeBlockDecos = createCodeBlockDecorations(
-      filterByVisibleRange(parsed.fencedCodes, visibleRange),
+      filterByVisibleRange(parsed.fencedCodes, ranges),
       editor
     );
     applyCodeBlockDecorations(editor, decorationTypes, codeBlockDecos);
@@ -317,7 +305,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Images
   if (config.renderImages) {
     const imageDecos = createImageDecorations(
-      filterByVisibleRange(parsed.images, visibleRange),
+      filterByVisibleRange(parsed.images, ranges),
       editor
     );
     applyImageDecorations(editor, decorationTypes, imageDecos);
@@ -330,7 +318,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
   // Lists
   if (config.renderLists) {
     const listDecos = createListDecorations(
-      filterByVisibleRange(parsed.listItems, visibleRange),
+      filterByVisibleRange(parsed.listItems, ranges),
       editor
     );
     applyListDecorations(editor, decorationTypes, listDecos);
@@ -344,8 +332,9 @@ function updateDecorations(editor: vscode.TextEditor): void {
   if (config.renderTables && parsed.tables.length > 0) {
     try {
       const tableDecos = createTableDecorations(
-        filterByVisibleRange(parsed.tables, visibleRange),
-        editor
+        filterByVisibleRange(parsed.tables, ranges),
+        editor,
+        ranges
       );
       applyTableDecorations(editor, decorationTypes, tableDecos);
       // Tables use syntaxHidden for pipes/separator and syntaxGhost for dimmed hints
@@ -361,7 +350,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
 
   if (config.renderMetadata) {
     const metadataDecos = createMetadataDecorations(
-      filterByVisibleRange(parsed.metadata, visibleRange),
+      filterByVisibleRange(parsed.metadata, ranges),
       editor
     );
     applyMetadataDecorations(metadataDecos, editor, decorationTypes);
@@ -377,40 +366,46 @@ function updateDecorations(editor: vscode.TextEditor): void {
   bufferedEditors.set(editor, {
     document: editor.document,
     version: editor.document.version,
-    range: visibleRange,
+    ranges,
   });
 }
 
-/**
- * Gets visible range with a buffer of lines above and below.
- */
-function getVisibleRangeWithBuffer(editor: vscode.TextEditor): vscode.Range {
-  if (editor.visibleRanges.length === 0) {
-    return new vscode.Range(0, 0, editor.document.lineCount - 1, 0);
+function bufferedRanges(editor: vscode.TextEditor): vscode.Range[] {
+  const last = editor.document.lineCount - 1;
+  const ranges: vscode.Range[] = [];
+  for (const visible of editor.visibleRanges) {
+    let start = Math.max(0, visible.start.line - BUFFER_LINES);
+    let end = Math.min(last, visible.end.line + BUFFER_LINES);
+    const previous = ranges.at(-1);
+    if (previous && start <= previous.end.line + 1) {
+      start = previous.start.line;
+      end = Math.max(previous.end.line, end);
+      ranges.pop();
+    }
+    ranges.push(new vscode.Range(start, 0, end, Number.MAX_SAFE_INTEGER));
   }
-
-  const visible = editor.visibleRanges[0];
-  const buffer = 200;
-
-  return new vscode.Range(
-    Math.max(0, visible.start.line - buffer),
-    0,
-    Math.min(editor.document.lineCount - 1, visible.end.line + buffer),
-    Number.MAX_SAFE_INTEGER
-  );
+  return ranges;
 }
 
-/**
- * Filters parsed elements to only those within the visible range.
- */
+// Find the first buffer ending at or after the element starts, even across large folds.
+function firstIntersecting(ranges: vscode.Range[], line: number): vscode.Range | undefined {
+  let low = 0;
+  let high = ranges.length;
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+    if (ranges[mid].end.line < line) low = mid + 1;
+    else high = mid;
+  }
+  return ranges[low];
+}
+
 function filterByVisibleRange<T extends { range: { start: { line: number }; end: { line: number } } }>(
   elements: T[],
-  visibleRange: vscode.Range
+  ranges: vscode.Range[]
 ): T[] {
   return elements.filter(el => {
-    const startLine = el.range.start.line - 1; // Convert to 0-indexed
-    const endLine = el.range.end.line - 1;
-    return endLine >= visibleRange.start.line && startLine <= visibleRange.end.line;
+    const buffer = firstIntersecting(ranges, el.range.start.line - 1);
+    return buffer && buffer.start.line <= el.range.end.line - 1;
   });
 }
 
