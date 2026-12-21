@@ -5,10 +5,10 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-20T23:49:39Z
-updated_at: 2026-12-20T23:57:47Z
+updated_at: 2026-12-21T01:35:25Z
 ---
 
-Investigate only; do not implement or release a fix.
+Investigation completed; the user subsequently authorized implementing and shipping the fix.
 
 - [x] Exercise README scrolling in VS Code; reproduce wrapped table layout and redundant refreshes, with transient flicker still unconfirmed
 - [x] Trace viewport and decoration updates; verify boundary scheduling with real VS Code traces and a deterministic manager probe; distinguish paint hypotheses
@@ -59,4 +59,23 @@ Acceptance should include real editor scrolling at the user's font size and them
 
 ## Summary of Changes
 
-Recorded investigation evidence and a bounded fix recommendation. No renderer, dependency, workflow, or release changes were made. No PR or remote publication is part of this investigation.
+Recorded the original investigation, then implemented the authorized fix: edge-aware per-editor coverage and one combined marker write per refresh. Added 14 regression tests and prepared version 0.14.1. Verification evidence is below; remote review and merge outcomes are tracked in the delivery PR.
+
+
+## Fix delivery
+
+- [x] Add regression tests and demonstrate failures before the fix (6 passed, 8 failed on original code; all 14 pass after fix)
+- [x] Fix edge containment and per-editor coverage; apply shared markers once
+- [x] Run full checks and verify scrolling in VS Code (285 tests, clean types/shellcheck/ACR, packaged VSIX, real editor trace)
+- [x] Prepare the verified fix for delivery; track independent review, merge, and main CI in the PR
+
+
+## Fix verification
+
+- Added 14 manager regression tests using real parsing and a VS Code boundary spy. Before the fix: 6 passed and 8 failed. After the fix: all 14 passed. Covered document edges, a fully covered short document, interior/prefetch/outside ranges, split editors, new editors, changed document/version, disposal/clearing, and combined hidden/ghost markers.
+- `npm test`: 285 passed. `npx --no-install tsc --noEmit`, `shellcheck .github/codex-review/*.sh`, `git diff --check`, and `acr check`: passed. ACR retained its existing unselected-adapter warnings.
+- `npm run package -- --out /tmp/calliope-md-0.14.1.vsix`: passed (8 files, about 803 KB). Package warnings note the existing 1.78 MB bundle.
+- Real VS Code host with the fixed build: one initial 45-call pass, one combined hidden-marker write, then six viewport events including top 0–12, the original 2–15 reproduction, table 12–31, bottom 213–213, and 208–213 with no further decoration calls. This directly eliminates the previously measured redundant refresh. Table wrapping remains an existing layout limitation; no claim that all possible compositor glitches are eliminated.
+- Table rendering was also disabled in the temporary workspace. Jumping from bottom coverage back to the top correctly caused a refill; the shared hidden-marker type was written once. Temporary settings were restored and the inspected diagnostic window was closed. Two hosts shared the log late in this comparison, so no aggregate timing claim is made for that segment.
+- `npm run bench` before/after, three trials each on the same machine: 5,000-line cursor median ranges 0.072–0.084 ms before and 0.080–0.081 ms after; edit medians 103.530–104.579 ms before and 103.250–109.075 ms after. Cursor p95 ranges 0.076–0.099 ms before and 0.087–0.159 ms after. These noisy construction-only timings are not compositor measurements; the exact improvement is fewer decoration API writes, with no new parsing on scroll.
+- Prepared patch version 0.14.1 for the Markdown extension only. Calliope Paper is unchanged. No dependency, workflow or public setting changes. This preserves the existing buffered-decoration architecture, so no new ADR is required.
