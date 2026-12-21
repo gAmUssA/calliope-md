@@ -5,6 +5,13 @@ All notable changes to the Calliope extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.1] - 2026-12-20
+
+### Fixed
+
+- Avoid redundant decoration refreshes while scrolling near document edges. Track rendered coverage per editor so split views refresh only when their own buffer needs updating.
+- Apply combined hidden and ghost Markdown markers once per refresh, removing the intermediate headings-only state that could cause layout churn.
+
 ## [0.14.0] - 2026-12-20
 
 ### Added

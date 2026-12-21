@@ -28,8 +28,11 @@ const updateTimeouts = new Map<string, NodeJS.Timeout>();
 
 const DEBOUNCE_MS = 150;
 let isEnabled = true;
-let lastBufferedRange: vscode.Range | undefined;
-let lastBufferedDocUri: string | undefined;
+let bufferedEditors = new WeakMap<vscode.TextEditor, {
+  document: vscode.TextDocument;
+  version: number;
+  range: vscode.Range;
+}>();
 
 export function initializeDecorations(): DecorationTypes {
   const config = getConfig();
@@ -51,8 +54,7 @@ export function disposeDecorations(): void {
     clearTimeout(timer);
   }
   updateTimeouts.clear();
-  lastBufferedRange = undefined;
-  lastBufferedDocUri = undefined;
+  bufferedEditors = new WeakMap();
 }
 
 export function toggleEnabled(): boolean {
@@ -154,21 +156,21 @@ export function triggerUpdateDecorationsIfViewportChanged(editor: vscode.TextEdi
     return;
   }
 
-  if (lastBufferedDocUri !== editor.document.uri.toString()) {
+  const buffered = bufferedEditors.get(editor);
+  if (!buffered || buffered.document !== editor.document || buffered.version !== editor.document.version) {
     triggerUpdateDecorations(editor);
     return;
   }
 
-  if (lastBufferedRange) {
-    const visible = editor.visibleRanges[0];
-    const margin = 10;
-    const viewportInsideBuffer =
-      visible.start.line >= lastBufferedRange.start.line + margin &&
-      visible.end.line <= lastBufferedRange.end.line - margin;
+  const visible = editor.visibleRanges[0];
+  const margin = 10;
+  // A buffer clamped to a document edge has no more content to prefetch there.
+  const safeStart = buffered.range.start.line === 0 ? 0 : buffered.range.start.line + margin;
+  const safeEnd = buffered.range.end.line === editor.document.lineCount - 1
+    ? buffered.range.end.line : buffered.range.end.line - margin;
 
-    if (viewportInsideBuffer) {
-      return;
-    }
+  if (visible.start.line >= safeStart && visible.end.line <= safeEnd) {
+    return;
   }
 
   triggerUpdateDecorations(editor);
@@ -193,8 +195,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
 
   if (!isEnabled || editor.document.languageId !== 'markdown') {
     clearAllDecorations(editor);
-    lastBufferedRange = undefined;
-    lastBufferedDocUri = undefined;
+    bufferedEditors.delete(editor);
     return;
   }
 
@@ -373,8 +374,11 @@ function updateDecorations(editor: vscode.TextEditor): void {
   editor.setDecorations(decorationTypes.syntaxGhost, allSyntaxGhost);
 
   // Record what we just decorated so scroll events can skip redundant rebuilds.
-  lastBufferedRange = visibleRange;
-  lastBufferedDocUri = editor.document.uri.toString();
+  bufferedEditors.set(editor, {
+    document: editor.document,
+    version: editor.document.version,
+    range: visibleRange,
+  });
 }
 
 /**

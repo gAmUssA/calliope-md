@@ -102,6 +102,4 @@ export function applyHeaderDecorations(
   editor.setDecorations(types.h4Content, decorations.h4Content);
   editor.setDecorations(types.h5Content, decorations.h5Content);
   editor.setDecorations(types.h6Content, decorations.h6Content);
-  editor.setDecorations(types.syntaxHidden, decorations.syntaxHidden);
-  editor.setDecorations(types.syntaxGhost, decorations.syntaxGhost);
 }
