@@ -215,7 +215,7 @@
     "mock-require": "^3.0.3",
     "ovsx": "^1.4.0",
     "sinon": "^22.1.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "beautiful-mermaid": "^1.1.3",
